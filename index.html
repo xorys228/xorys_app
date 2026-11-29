@@ -1863,24 +1863,31 @@
         
         <div class="games-container">
             <!-- Бесплатная рулетка за друзей -->
-            <div class="game-card-row" onclick="openRefRouletteGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <circle cx="46" cy="62" r="50" fill="#050507" stroke="#ffffff" stroke-width="4"/>
-                        <circle cx="46" cy="62" r="45" fill="#111216" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.35"/>
-                        <circle cx="46" cy="62" r="18" fill="#050507" stroke="#ffffff" stroke-width="2.5"/>
-                        <text x="46" y="66" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle">0⭐️</text>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-gift"></i> БЕСПЛАТНО</span>
-                    <span class="game-name">РУЛЕТКА FREE</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge" id="lobbyRefBadge"><i class="fa-solid fa-user-group"></i> 0 / 3 друзей</div>
-                        <button class="card-action-btn">КРУТИТЬ</button>
-                    </div>
-                </div>
-            </div>
+            <div class="game-visual-left">
+    <svg viewBox="0 0 110 110" fill="none">
+        <defs>
+            <linearGradient id="freeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8">
+                    <animate attributeName="stop-color" values="#38bdf8;#bae6fd;#0284c7;#38bdf8" dur="3.5s" repeatCount="indefinite"/>
+                </stop>
+                <stop offset="100%" stop-color="#0f172a">
+                    <animate attributeName="stop-color" values="#0f172a;#1e3a5f;#0f172a" dur="3.5s" repeatCount="indefinite"/>
+                </stop>
+            </linearGradient>
+            <linearGradient id="iceRim1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0f2fe">
+                    <animate attributeName="stop-color" values="#e0f2fe;#38bdf8;#7dd3fc;#e0f2fe" dur="3s" repeatCount="indefinite"/>
+                </stop>
+                <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+        </defs>
+        <circle cx="46" cy="55" r="46" fill="#0d1522" stroke="url(#iceRim1)" stroke-width="4.5"/>
+        <circle cx="46" cy="55" r="35" fill="url(#freeGrad)" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="10 6"/>
+        <circle cx="46" cy="55" r="20" fill="#09101c" stroke="url(#iceRim1)" stroke-width="2.5"/>
+        <path d="M46 43L49.5 50.5L57.5 51.5L51.5 57L53 65L46 61L39 65L40.5 57L34.5 51.5L42.5 50.5Z" fill="url(#iceRim1)"/>
+        <polygon points="88,55 98,49 98,61" fill="#38bdf8"/>
+    </svg>
+</div>
             
             <!-- 1. РАКЕТА -->
             <div class="game-card-row" onclick="openRocketGame()">
