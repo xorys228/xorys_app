@@ -5649,6 +5649,11 @@ function executeCountryPurchase() {
     updateBalanceUI();
     addProfileActivity(`Номер ${item.name} (${item.code})`, `-${item.stars} ★`, 'fa-sim-card');
 
+    pushLiveFeedEvent({
+        type: 'МАРКЕТ',
+        textHtml: `Оформлен номер <strong>${item.code}</strong> (${item.name}) за <strong>${item.stars} ★</strong>`
+    });
+    
     // Закриваємо вікно підтвердження
     document.getElementById('numberConfirmModal').classList.remove('open');
 
@@ -7428,22 +7433,59 @@ function closeConfirmModal(event) {
             { user: 'win_master', game: 'РАКЕТА', amount: 500 }
         ];
 
+const liveFeedQueue = [];
+
+function pushLiveFeedEvent({ type = 'game', textHtml = '' }) {
+    if (!textHtml) return;
+    liveFeedQueue.unshift({ type, textHtml });
+    if (liveFeedQueue.length > 25) liveFeedQueue.length = 25;
+}
+
+function getNextLiveFeedItem() {
+    if (liveFeedQueue.length > 0) {
+        return liveFeedQueue.shift();
+    }
+
+    const demoEvents = [
+        { type: 'ИГРА', textHtml: '<strong>@telegram_star</strong> забрал <strong>50 ★</strong> в «ОРЁЛ И РЕШКА»' },
+        { type: 'МАРКЕТ', textHtml: 'Оформлен номер <strong>+7</strong> за <strong>199 ★</strong>' },
+        { type: 'ИГРА', textHtml: 'Успешный вывод на <strong>x3.2</strong> в «РАКЕТЕ»' },
+        { type: 'МАРКЕТ', textHtml: 'Выдан виртуальный номер <strong>+1</strong> (<strong>50 ★</strong>)' }
+    ];
+
+    return demoEvents[Math.floor(Math.random() * demoEvents.length)];
+}
+
+function renderStyledLiveFeed(containerId, item) {
+    const el = document.getElementById(containerId);
+    if (!el || !item) return;
+
+    el.classList.add('xorys-live-pill');
+    el.innerHTML = `
+        <span class="xorys-live-tag">${item.type}</span>
+        <span class="xorys-live-text is-switching">${item.textHtml}</span>
+    `;
+
+    const textNode = el.querySelector('.xorys-live-text');
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            textNode?.classList.remove('is-switching');
+        });
+    });
+}
+        
         let liveFeedInterval = null;
         function startLiveFeedTicker() {
-            const feedEl = document.getElementById('liveFeedText');
-            if (!feedEl) return;
-            if (liveFeedInterval) clearInterval(liveFeedInterval);
+    const feedEl = document.getElementById('liveFeedText');
+    if (!feedEl) return;
+    if (liveFeedInterval) clearInterval(liveFeedInterval);
 
-            liveFeedInterval = setInterval(() => {
-                const randomItem = liveFeedItems[Math.floor(Math.random() * liveFeedItems.length)];
-                feedEl.style.opacity = '0';
-                
-                setTimeout(() => {
-                    feedEl.innerText = `@${randomItem.user} выиграл ${randomItem.amount} ★ в игре «${randomItem.game}»`;
-                    feedEl.style.opacity = '1';
-                }, 300);
-            }, 4500);
-        }
+    renderStyledLiveFeed('liveFeedText', getNextLiveFeedItem());
+
+    liveFeedInterval = setInterval(() => {
+        renderStyledLiveFeed('liveFeedText', getNextLiveFeedItem());
+    }, 4500);
+}
 
    function loadUserHistoryFromServer() {
     const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
