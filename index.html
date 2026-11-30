@@ -4098,34 +4098,142 @@
     55%, 100% { left: 135%; }
 }
 </style>
-                <!-- 4. USDT -->
-                <div class="game-card-row" onclick="openMarketCategory('USDT')">
-                    <div class="game-visual-left">
-                        <svg viewBox="0 0 120 120" fill="none">
-                            <defs>
-                                <radialGradient id="usdtCoinMono" cx="30%" cy="30%" r="70%">
-                                    <stop offset="0%" stop-color="#ffffff"/>
-                                    <stop offset="65%" stop-color="#d4d4d8"/>
-                                    <stop offset="100%" stop-color="#71717a"/>
-                                </radialGradient>
-                            </defs>
-                            <circle cx="44" cy="62" r="44" fill="#050507" stroke="#ffffff" stroke-width="3"/>
-                            <circle cx="48" cy="62" r="40" fill="url(#usdtCoinMono)" stroke="#27272a" stroke-width="2"/>
-                            <rect x="33" y="43" width="30" height="6.5" rx="2" fill="#050507"/>
-                            <rect x="44.5" y="46" width="7" height="33" rx="2" fill="#050507"/>
-                        </svg>
-                    </div>
-                    <div class="game-info-right">
-                        <span class="game-category-tag"><i class="fa-solid fa-coins"></i> КРИПТОВАЛЮТА TON / TRC20</span>
-                        <span class="game-name">USDT</span>
-                        <div class="game-bottom-bar">
-                            <div class="game-stats-badge"><i class="fa-solid fa-wrench"></i> В разработке</div>
-                            <button class="card-action-btn dev-btn">В РАЗРАБОТКЕ</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+             <!-- 4. USDT -->
+<div class="game-card-row mkt-card-usdt" onclick="openMarketCategory('USDT')">
+    <div class="game-visual-left mkt-visual-corner">
+        <div class="mkt-glow mkt-glow-usdt"></div>
+        <svg class="mkt-svg mkt-svg-usdt" viewBox="0 0 140 140" fill="none">
+            <defs>
+                <!-- Фирменный зелёный градиент USDT -->
+                <radialGradient id="usdtCoinGrad" cx="35%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#5eead4"/>
+                    <stop offset="45%" stop-color="#26a17b"/>
+                    <stop offset="100%" stop-color="#0f5132"/>
+                </radialGradient>
+                <linearGradient id="usdtRimGrad" x1="20" y1="18" x2="120" y2="122" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#99f6e4"/>
+                    <stop offset="55%" stop-color="#2dd4bf"/>
+                    <stop offset="100%" stop-color="#115e59"/>
+                </linearGradient>
+            </defs>
+
+            <g class="usdt-coin-anim">
+                <!-- Медальон USDT -->
+                <circle cx="70" cy="70" r="46" fill="url(#usdtCoinGrad)" stroke="url(#usdtRimGrad)" stroke-width="3.5"/>
+                <circle cx="70" cy="70" r="40" fill="none" stroke="#ccfbf1" stroke-opacity="0.35" stroke-width="1.2"/>
+
+                <!-- Верхняя перекладина T -->
+                <rect x="43" y="42" width="54" height="10" rx="5" fill="#ffffff"/>
+                <!-- Вертикальная стойка T -->
+                <rect x="64.5" y="48" width="11" height="48" rx="3" fill="#ffffff"/>
+                <!-- Нижняя дуга символа Tether -->
+                <path d="M44 63 C52 68, 88 68, 96 63" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-coins"></i> КРИПТОВАЛЮТА TON / TRC20</span>
+        <span class="game-name">USDT</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> В разработке</div>
+            <button class="card-action-btn mkt-btn-shine">В РАЗРАБОТКЕ</button>
         </div>
+    </div>
+</div>
+
+<style>
+.game-card-row.mkt-card-usdt {
+    position: relative;
+    overflow: hidden;
+}
+
+.mkt-card-usdt .mkt-visual-corner {
+    position: relative;
+    width: 104px;
+    height: 92px;
+    margin-left: -10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Яркое градиентное свечение позади иконки USDT в левом углу */
+.mkt-card-usdt .mkt-glow-usdt {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 44% 46%,
+        rgba(45, 212, 191, 0.82) 0%,
+        rgba(38, 161, 123, 0.48) 50%,
+        rgba(16, 185, 129, 0.24) 72%,
+        rgba(20, 184, 166, 0) 88%
+    );
+    filter: blur(16px);
+    pointer-events: none;
+    z-index: 0;
+    animation: usdtGlowPulse 3s ease-in-out infinite;
+}
+
+.mkt-card-usdt .mkt-svg-usdt {
+    position: relative;
+    z-index: 1;
+    width: 100px;
+    height: 100px;
+    overflow: visible;
+}
+
+.mkt-card-usdt .usdt-coin-anim {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: usdtFloatAnim 3.4s ease-in-out infinite;
+}
+
+.mkt-card-usdt .mkt-btn-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.mkt-card-usdt .mkt-btn-shine::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -75%;
+    width: 45%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: skewX(-22deg);
+    animation: btnSweepShine 2.6s ease-in-out infinite;
+}
+
+@keyframes usdtFloatAnim {
+    0%, 100% {
+        transform: translateY(0px) rotate(-4deg) scale(0.98);
+    }
+    50% {
+        transform: translateY(-4px) rotate(5deg) scale(1.06);
+    }
+}
+
+@keyframes usdtGlowPulse {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.14);
+        opacity: 1;
+    }
+}
+
+@keyframes btnSweepShine {
+    0% { left: -75%; }
+    55%, 100% { left: 135%; }
+}
+</style>
 
         <!-- Подкаталог стран (для Номеров) -->
         <div id="marketDetailView" style="display: none;">
