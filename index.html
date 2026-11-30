@@ -3918,15 +3918,83 @@
     55%, 100% { left: 135%; }
 }
 </style>
-               <!-- 3. ТГ ПРЕМ (с вашей картинкой) -->
+               <!-- 3. ТГ ПРЕМ -->
 <div class="game-card-row mkt-card-prem" onclick="openMarketCategory('ТГ ПРЕМ')">
     <div class="game-visual-left mkt-visual-corner">
         <div class="mkt-glow mkt-glow-prem"></div>
-        <img
-            src="/images/tg-prem-star.png"
-            alt="Telegram Premium"
-            class="mkt-img mkt-img-prem tg-prem-star-anim"
-        />
+        <svg class="mkt-svg mkt-svg-prem" viewBox="0 0 140 140" fill="none">
+            <defs>
+                <linearGradient id="tgPremExactGrad" x1="22" y1="118" x2="118" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#29b6f6"/>
+                    <stop offset="38%" stop-color="#6c63ff"/>
+                    <stop offset="72%" stop-color="#b44cff"/>
+                    <stop offset="100%" stop-color="#f046b8"/>
+                </linearGradient>
+                <linearGradient id="tgPremTopGloss" x1="30" y1="18" x2="110" y2="95" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+                    <stop offset="60%" stop-color="#f5d0fe" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+
+            <g class="tg-prem-star-anim">
+                <path d="M68.5 18.5
+                         C71.8 18.2 74.6 20.1 76 23.1
+                         L88.2 48.8
+                         C89.2 50.9 91.2 52.3 93.5 52.7
+                         L121.4 56.9
+                         C124.7 57.4 126.9 60.5 126.3 63.8
+                         C125.9 65.8 124.6 67.5 122.8 68.4
+                         L98.8 80.2
+                         C96.7 81.2 95.5 83.4 95.8 85.7
+                         L100.4 114.2
+                         C100.9 117.5 98.5 120.5 95.2 120.8
+                         C93.2 121 91.2 120.2 89.8 118.8
+                         L73.2 101.8
+                         C71.5 100.1 68.8 100.1 67.1 101.8
+                         L46.4 119.4
+                         C43.8 121.6 39.9 121.2 37.8 118.5
+                         C36.6 116.9 36.2 114.9 36.7 113
+                         L44.2 86.2
+                         C44.9 83.7 43.9 81 41.8 79.5
+                         L19.4 63.8
+                         C16.6 61.9 16 58.1 17.9 55.3
+                         C19.1 53.6 21.1 52.6 23.2 52.7
+                         L53.8 53.8
+                         C56.2 53.9 58.4 52.6 59.5 50.4
+                         L64.3 23.1
+                         C64.9 20.5 66.5 18.7 68.5 18.5 Z"
+                      fill="url(#tgPremExactGrad)"/>
+
+                <path d="M68.5 18.5
+                         C71.8 18.2 74.6 20.1 76 23.1
+                         L88.2 48.8
+                         C89.2 50.9 91.2 52.3 93.5 52.7
+                         L121.4 56.9
+                         C124.7 57.4 126.9 60.5 126.3 63.8
+                         C125.9 65.8 124.6 67.5 122.8 68.4
+                         L98.8 80.2
+                         C96.7 81.2 95.5 83.4 95.8 85.7
+                         L100.4 114.2
+                         C100.9 117.5 98.5 120.5 95.2 120.8
+                         C93.2 121 91.2 120.2 89.8 118.8
+                         L73.2 101.8
+                         C71.5 100.1 68.8 100.1 67.1 101.8
+                         L46.4 119.4
+                         C43.8 121.6 39.9 121.2 37.8 118.5
+                         C36.6 116.9 36.2 114.9 36.7 113
+                         L44.2 86.2
+                         C44.9 83.7 43.9 81 41.8 79.5
+                         L19.4 63.8
+                         C16.6 61.9 16 58.1 17.9 55.3
+                         C19.1 53.6 21.1 52.6 23.2 52.7
+                         L53.8 53.8
+                         C56.2 53.9 58.4 52.6 59.5 50.4
+                         L64.3 23.1
+                         C64.9 20.5 66.5 18.7 68.5 18.5 Z"
+                      fill="url(#tgPremTopGloss)"/>
+            </g>
+        </svg>
     </div>
 
     <div class="game-info-right">
@@ -3974,16 +4042,16 @@
     animation: tgPremGlowPulse 3s ease-in-out infinite;
 }
 
-.mkt-card-prem .mkt-img-prem {
+.mkt-card-prem .mkt-svg-prem {
     position: relative;
     z-index: 1;
-    width: 96px;
-    height: 96px;
-    object-fit: contain;
-    pointer-events: none;
+    width: 104px;
+    height: 104px;
+    overflow: visible;
 }
 
 .mkt-card-prem .tg-prem-star-anim {
+    transform-box: fill-box;
     transform-origin: center;
     animation: tgPremFloatAnim 3.4s ease-in-out infinite;
 }
