@@ -3918,32 +3918,137 @@
     55%, 100% { left: 135%; }
 }
 </style>
-                <!-- 3. ТГ ПРЕМ -->
-                <div class="game-card-row" onclick="openMarketCategory('ТГ ПРЕМ')">
-                    <div class="game-visual-left">
-                        <svg viewBox="0 0 120 120" fill="none">
-                            <defs>
-                                <linearGradient id="premCrystalMono" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#ffffff"/>
-                                    <stop offset="50%" stop-color="#d4d4d8"/>
-                                    <stop offset="100%" stop-color="#52525b"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="48" cy="64" r="44" fill="#0d0e12" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
-                            <path d="M31 32 L37 22 L48 29 L59 22 L65 32 H31 Z" fill="#ffffff"/>
-                            <path d="M48 37 L69 52 L61 82 H35 L27 52 Z" fill="url(#premCrystalMono)" stroke="#050507" stroke-width="2.5" stroke-linejoin="round"/>
-                            <path d="M48 37 L56 56 L48 82 L40 56 Z" fill="#090a0d" opacity="0.85"/>
-                        </svg>
-                    </div>
-                    <div class="game-info-right">
-                        <span class="game-category-tag"><i class="fa-solid fa-crown"></i> ПОДПИСКА 3 / 6 / 12 МЕС</span>
-                        <span class="game-name">ТГ ПРЕМ</span>
-                        <div class="game-bottom-bar">
-                            <div class="game-stats-badge"><i class="fa-solid fa-clock"></i> Активация 1 мин</div>
-                            <button class="card-action-btn">КУПИТЬ</button>
-                        </div>
-                    </div>
-                </div>
+               <!-- 3. ТГ ПРЕМ -->
+<div class="game-card-row mkt-card-prem" onclick="openMarketCategory('ТГ ПРЕМ')">
+    <div class="game-visual-left mkt-visual-corner">
+        <div class="mkt-glow mkt-glow-prem"></div>
+        <svg class="mkt-svg mkt-svg-prem" viewBox="0 0 140 140" fill="none">
+            <defs>
+                <!-- Фирменный градиент Telegram Premium (голубой -> фиолетовый -> розовый) -->
+                <linearGradient id="tgPremStarGrad" x1="20" y1="18" x2="120" y2="122" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="48%" stop-color="#8b5cf6"/>
+                    <stop offset="100%" stop-color="#ec4899"/>
+                </linearGradient>
+                <!-- Внутренний блик -->
+                <linearGradient id="tgPremStarShine" x1="35" y1="22" x2="105" y2="108" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
+                    <stop offset="55%" stop-color="#e879f9" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+
+            <g class="tg-prem-star-anim">
+                <!-- Звезда Telegram Premium -->
+                <path d="M70 16 L86.5 49.8 L123.8 55.2 L96.8 81.5 L103.2 118.7 L70 101.2 L36.8 118.7 L43.2 81.5 L16.2 55.2 L53.5 49.8 Z" fill="url(#tgPremStarGrad)" stroke="#f5d0fe" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Мягкий объёмный блик внутри звезды -->
+                <path d="M70 22 L83.8 50.2 L115.2 54.8 L92.6 76.8 L98 108 L70 93.3 L42 108 L47.4 76.8 L24.8 54.8 L56.2 50.2 Z" fill="url(#tgPremStarShine)"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-crown"></i> ПОДПИСКА 3 / 6 / 12 МЕС</span>
+        <span class="game-name">ТГ ПРЕМ</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-bolt"></i> Активация 1 мин</div>
+            <button class="card-action-btn mkt-btn-shine">КУПИТЬ</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.game-card-row.mkt-card-prem {
+    position: relative;
+    overflow: hidden;
+}
+
+.mkt-card-prem .mkt-visual-corner {
+    position: relative;
+    width: 104px;
+    height: 92px;
+    margin-left: -10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Яркое градиентное свечение позади звезды Telegram Premium */
+.mkt-card-prem .mkt-glow-prem {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 42% 45%,
+        rgba(168, 85, 247, 0.78) 0%,
+        rgba(56, 189, 248, 0.45) 48%,
+        rgba(236, 72, 153, 0.32) 70%,
+        rgba(37, 99, 235, 0) 88%
+    );
+    filter: blur(16px);
+    pointer-events: none;
+    z-index: 0;
+    animation: tgPremGlowPulse 3s ease-in-out infinite;
+}
+
+.mkt-card-prem .mkt-svg-prem {
+    position: relative;
+    z-index: 1;
+    width: 102px;
+    height: 102px;
+    overflow: visible;
+}
+
+.mkt-card-prem .tg-prem-star-anim {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tgPremFloatAnim 3.4s ease-in-out infinite;
+}
+
+.mkt-card-prem .mkt-btn-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.mkt-card-prem .mkt-btn-shine::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -75%;
+    width: 45%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: skewX(-22deg);
+    animation: btnSweepShine 2.6s ease-in-out infinite;
+}
+
+@keyframes tgPremFloatAnim {
+    0%, 100% {
+        transform: translateY(0px) rotate(-5deg) scale(0.98);
+    }
+    50% {
+        transform: translateY(-4px) rotate(6deg) scale(1.06);
+    }
+}
+
+@keyframes tgPremGlowPulse {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.82;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes btnSweepShine {
+    0% { left: -75%; }
+    55%, 100% { left: 135%; }
+}
+</style>
 
                 <!-- 4. USDT -->
                 <div class="game-card-row" onclick="openMarketCategory('USDT')">
