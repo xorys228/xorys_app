@@ -2431,35 +2431,184 @@
 }
 </style>
 
-            <!-- 4. ПЛИНКО x15 -->
-            <div class="game-card-row" onclick="openPlinkoGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <circle cx="48" cy="24" r="3" fill="#ffffff"/>
-                        <circle cx="38" cy="38" r="3" fill="#ffffff"/>
-                        <circle cx="58" cy="38" r="3" fill="#ffffff"/>
-                        <circle cx="28" cy="52" r="3" fill="#ffffff"/>
-                        <circle cx="48" cy="52" r="3" fill="#a1a1aa"/>
-                        <circle cx="68" cy="52" r="3" fill="#ffffff"/>
-                        <path d="M48 12 L58 38 L58 66 L74 88" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="3 3"/>
-                        <circle cx="74" cy="85" r="7.5" fill="#ffffff" stroke="#050507" stroke-width="2"/>
-                        <rect x="6" y="96" width="22" height="14" rx="4" fill="#ffffff"/>
-                        <text x="17" y="106" fill="#050507" font-size="8" font-weight="900" text-anchor="middle">x15</text>
-                        <rect x="32" y="96" width="22" height="14" rx="4" fill="#18181b" stroke="#ffffff" stroke-width="1"/>
-                        <text x="43" y="106" fill="#ffffff" font-size="8" font-weight="900" text-anchor="middle">x1.2</text>
-                        <rect x="58" y="96" width="22" height="14" rx="4" fill="#ffffff"/>
-                        <text x="69" y="106" fill="#050507" font-size="8" font-weight="900" text-anchor="middle">x15</text>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-circle-dot"></i> АРКАДА</span>
-                    <span class="game-name">ПЛИНКО x15</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 820</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+            <!-- 4. ПЛИНКО x15 (объёмные пины, живой спуск шара, слоты множителей и синее свечение позади) -->
+<div class="game-card-row game-card-plinko" onclick="openPlinkoGame()">
+    <div class="game-visual-left">
+        <div class="plinko-blue-glow"></div>
+        <svg class="game-svg-icon plinko-svg" viewBox="0 0 140 140" fill="none">
+            <defs>
+                <!-- Объёмный шар Плинко -->
+                <radialGradient id="plinkoBallGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="45%" stop-color="#fde047"/>
+                    <stop offset="85%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#d97706"/>
+                </radialGradient>
+                <!-- Слот x15 (изумрудно-бирюзовый акцент) -->
+                <linearGradient id="plinkoHighSlot" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#34d399"/>
+                    <stop offset="100%" stop-color="#059669"/>
+                </linearGradient>
+                <!-- Центральный слот x1.2 -->
+                <linearGradient id="plinkoMidSlot" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <!-- Колышки пирамиды -->
+                <radialGradient id="plinkoPegGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="70%" stop-color="#94a3b8"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Ряды колышков пирамиды -->
+            <g class="plinko-pegs">
+                <!-- Ряд 1 -->
+                <circle cx="70" cy="24" r="4.2" fill="url(#plinkoPegGrad)"/>
+
+                <!-- Ряд 2 -->
+                <circle cx="56" cy="42" r="4.2" fill="url(#plinkoPegGrad)"/>
+                <circle cx="84" cy="42" r="4.2" fill="url(#plinkoPegGrad)"/>
+
+                <!-- Ряд 3 -->
+                <circle cx="42" cy="60" r="4.2" fill="url(#plinkoPegGrad)"/>
+                <circle cx="70" cy="60" r="4.2" fill="url(#plinkoPegGrad)"/>
+                <circle cx="98" cy="60" r="4.2" fill="url(#plinkoPegGrad)"/>
+
+                <!-- Ряд 4 -->
+                <circle cx="28" cy="78" r="4.2" fill="url(#plinkoPegGrad)"/>
+                <circle cx="56" cy="78" r="4.2" fill="url(#plinkoPegGrad)"/>
+                <circle cx="84" cy="78" r="4.2" fill="url(#plinkoPegGrad)"/>
+                <circle cx="112" cy="78" r="4.2" fill="url(#plinkoPegGrad)"/>
+            </g>
+
+            <!-- Анимированный шар, спускающийся по колышкам -->
+            <g class="plinko-ball-drop">
+                <circle cx="70" cy="12" r="10" fill="#fbbf24" opacity="0.28"/>
+                <circle cx="70" cy="12" r="7" fill="url(#plinkoBallGrad)" stroke="#fef9c3" stroke-width="1.2"/>
+            </g>
+
+            <!-- Нижние слоты множителей -->
+            <g class="plinko-slots">
+                <rect x="14" y="98" width="34" height="22" rx="6" fill="url(#plinkoHighSlot)" stroke="#6ee7b7" stroke-width="1.2"/>
+                <text x="31" y="112.5" fill="#042f2e" font-size="11" font-weight="900" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">x15</text>
+
+                <rect x="53" y="98" width="34" height="22" rx="6" fill="url(#plinkoMidSlot)" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="70" y="112.5" fill="#e2e8f0" font-size="10.5" font-weight="800" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">x1.2</text>
+
+                <rect x="92" y="98" width="34" height="22" rx="6" fill="url(#plinkoHighSlot)" stroke="#6ee7b7" stroke-width="1.2"/>
+                <text x="109" y="112.5" fill="#042f2e" font-size="11" font-weight="900" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">x15</text>
+            </g>
+        </svg>
+    </div>
+
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-circle-dot"></i> АРКАДА</span>
+        <span class="game-name">ПЛИНКО x15</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 820</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.game-card-row.game-card-plinko {
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card-plinko .game-visual-left {
+    position: relative;
+    width: 102px;
+    height: 86px;
+    margin-left: -6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Локальное синее свечение позади пирамиды Плинко */
+.game-card-plinko .plinko-blue-glow {
+    position: absolute;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(56, 189, 248, 0.65) 0%,
+        rgba(37, 99, 235, 0.34) 50%,
+        rgba(14, 165, 233, 0) 78%
+    );
+    filter: blur(15px);
+    pointer-events: none;
+    z-index: 0;
+    animation: plinkoBlueGlow 3.2s ease-in-out infinite;
+}
+
+.game-card-plinko .plinko-svg {
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    overflow: visible;
+}
+
+/* Зигзагообразный спуск шара через ряды колышков в слот x15 */
+.game-card-plinko .plinko-ball-drop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: plinkoBallPath 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes plinkoBallPath {
+    0% {
+        transform: translate(0px, 0px);
+        opacity: 0;
+    }
+    10% {
+        transform: translate(0px, 4px);
+        opacity: 1;
+    }
+    28% {
+        transform: translate(14px, 22px);
+        opacity: 1;
+    }
+    48% {
+        transform: translate(28px, 40px);
+        opacity: 1;
+    }
+    68% {
+        transform: translate(36px, 58px);
+        opacity: 1;
+    }
+    86% {
+        transform: translate(39px, 78px);
+        opacity: 1;
+    }
+    96% {
+        transform: translate(39px, 84px);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(39px, 84px);
+        opacity: 0;
+    }
+}
+
+@keyframes plinkoBlueGlow {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.78;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+</style>
 
             <!-- 5. ОРЕЛ И РЕШКА 3D -->
             <div class="game-card-row" onclick="openCoinflipGame()">
