@@ -2036,67 +2036,54 @@
 }
 </style>
 
-<!-- 2. РУЛЕТКА x14 (максимальный размер, сильно размытые края и яркое синее свечение позади) -->
+<!-- 2. РУЛЕТКА x14 (збалансований розмір в один рівень з іншими картками) -->
 <div class="game-card-row game-card-roulette" onclick="openRouletteGame()">
     <div class="game-visual-left">
-        <div class="roulette-ultra-blue-glow"></div>
+        <div class="roulette-balanced-glow"></div>
         <div class="roulette-edge-fade">
-            <svg class="game-svg-icon roulette-svg" viewBox="0 0 180 180" fill="none">
+            <svg class="game-svg-icon roulette-svg" viewBox="0 0 140 140" fill="none">
                 <defs>
-                    <linearGradient id="rlGameRimMax" x1="20" y1="15" x2="160" y2="165" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="rlGameRimBal" x1="20" y1="15" x2="120" y2="125" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#93c5fd"/>
                         <stop offset="50%" stop-color="#38bdf8"/>
                         <stop offset="100%" stop-color="#0284c7"/>
                     </linearGradient>
-                    <linearGradient id="rlGameRedMax" x1="20" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="rlGameRedBal" x1="20" y1="20" x2="120" y2="120" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#ef4444"/>
                         <stop offset="100%" stop-color="#b91c1c"/>
                     </linearGradient>
-                    <linearGradient id="rlGameBlackMax" x1="20" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="rlGameBlackBal" x1="20" y1="20" x2="120" y2="120" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#1e293b"/>
                         <stop offset="100%" stop-color="#090d16"/>
                     </linearGradient>
-                    <linearGradient id="rlGameGreenMax" x1="84" y1="12" x2="104" y2="90" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="rlGameGreenBal" x1="65" y1="12" x2="78" y2="70" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#22c55e"/>
                         <stop offset="100%" stop-color="#15803d"/>
                     </linearGradient>
                 </defs>
 
-                <!-- Вращающееся колесо (12 секторов: 1 узкий зелёный + чередование красного и чёрного) -->
                 <g class="roulette-wheel-spin">
-                    <circle cx="90" cy="90" r="80" fill="#090d16" stroke="url(#rlGameRimMax)" stroke-width="5.5"/>
+                    <circle cx="70" cy="70" r="58" fill="#090d16" stroke="url(#rlGameRimBal)" stroke-width="4.5"/>
 
-                    <!-- Зелёный сектор x14 (узкий, 0°..18°) -->
-                    <path d="M90 90 L90 12 A78 78 0 0 1 114.1 15.8 Z" fill="url(#rlGameGreenMax)"/>
+                    <!-- Зелений сектор x14 -->
+                    <path d="M70 70 L70 14 A56 56 0 0 1 87.3 16.7 Z" fill="url(#rlGameGreenBal)"/>
+                    <!-- Червоний та чорний сектори -->
+                    <path d="M70 70 L87.3 16.7 A56 56 0 0 1 114.1 35.4 Z" fill="url(#rlGameRedBal)"/>
+                    <path d="M70 70 L114.1 35.4 A56 56 0 0 1 125.8 66.1 Z" fill="url(#rlGameBlackBal)"/>
+                    <path d="M70 70 L125.8 66.1 A56 56 0 0 1 118.5 98 Z" fill="url(#rlGameRedBal)"/>
+                    <path d="M70 70 L118.5 98 A56 56 0 0 1 94.6 119.5 Z" fill="url(#rlGameBlackBal)"/>
+                    <path d="M70 70 L94.6 119.5 A56 56 0 0 1 62.2 125.4 Z" fill="url(#rlGameRedBal)"/>
+                    <path d="M70 70 L62.2 125.4 A56 56 0 0 1 32.6 111.4 Z" fill="url(#rlGameBlackBal)"/>
+                    <path d="M70 70 L32.6 111.4 A56 56 0 0 1 15.6 83.6 Z" fill="url(#rlGameRedBal)"/>
+                    <path d="M70 70 L15.6 83.6 A56 56 0 0 1 16.7 50.8 Z" fill="url(#rlGameBlackBal)"/>
+                    <path d="M70 70 L16.7 50.8 A56 56 0 0 1 37 24.7 Z" fill="url(#rlGameRedBal)"/>
+                    <path d="M70 70 L37 24.7 A56 56 0 0 1 70 14 Z" fill="url(#rlGameBlackBal)"/>
 
-                    <!-- Красный -->
-                    <path d="M90 90 L114.1 15.8 A78 78 0 0 1 151.3 41.9 Z" fill="url(#rlGameRedMax)"/>
-                    <!-- Чёрный -->
-                    <path d="M90 90 L151.3 41.9 A78 78 0 0 1 167.6 84.6 Z" fill="url(#rlGameBlackMax)"/>
-                    <!-- Красный -->
-                    <path d="M90 90 L167.6 84.6 A78 78 0 0 1 157.5 129 Z" fill="url(#rlGameRedMax)"/>
-                    <!-- Чёрный -->
-                    <path d="M90 90 L157.5 129 A78 78 0 0 1 124.2 160.2 Z" fill="url(#rlGameBlackMax)"/>
-                    <!-- Красный -->
-                    <path d="M90 90 L124.2 160.2 A78 78 0 0 1 79.1 167.2 Z" fill="url(#rlGameRedMax)"/>
-                    <!-- Чёрный -->
-                    <path d="M90 90 L79.1 167.2 A78 78 0 0 1 37.9 147.6 Z" fill="url(#rlGameBlackMax)"/>
-                    <!-- Красный -->
-                    <path d="M90 90 L37.9 147.6 A78 78 0 0 1 14.3 108.9 Z" fill="url(#rlGameRedMax)"/>
-                    <!-- Чёрный -->
-                    <path d="M90 90 L14.3 108.9 A78 78 0 0 1 15.8 63.3 Z" fill="url(#rlGameBlackMax)"/>
-                    <!-- Красный -->
-                    <path d="M90 90 L15.8 63.3 A78 78 0 0 1 44.2 26.9 Z" fill="url(#rlGameRedMax)"/>
-                    <!-- Чёрный -->
-                    <path d="M90 90 L44.2 26.9 A78 78 0 0 1 90 12 Z" fill="url(#rlGameBlackMax)"/>
-
-                    <!-- Центральный круг с «X» -->
-                    <circle cx="90" cy="90" r="24" fill="#090d16" stroke="#38bdf8" stroke-width="3.5"/>
-                    <text x="90" y="97" fill="#f8fafc" font-size="21" font-weight="800" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">X</text>
+                    <circle cx="70" cy="70" r="18" fill="#090d16" stroke="#38bdf8" stroke-width="2.5"/>
+                    <text x="70" y="75" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">X</text>
                 </g>
 
-                <!-- Голубой треугольный указатель сверху -->
-                <path d="M90 22L82 6H98L90 22Z" fill="#38bdf8"/>
+                <path d="M70 18L64 6H76L70 18Z" fill="#38bdf8"/>
             </svg>
         </div>
     </div>
@@ -2119,65 +2106,62 @@
 
 .game-card-roulette .game-visual-left {
     position: relative;
-    width: 132px;
-    height: 100%;
-    min-height: 104px;
-    margin-left: -26px;
+    width: 102px;
+    height: 86px;
+    margin-left: -14px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Очень яркое многослойное синее свечение за колесом */
-.game-card-roulette .roulette-ultra-blue-glow {
+/* Помірне синє світіння локально за колесом */
+.game-card-roulette .roulette-balanced-glow {
     position: absolute;
-    inset: -28px;
+    width: 108px;
+    height: 108px;
     border-radius: 50%;
     background: radial-gradient(
         circle at 48% 50%,
-        rgba(56, 189, 248, 1) 0%,
-        rgba(37, 99, 235, 0.92) 34%,
-        rgba(29, 78, 216, 0.58) 58%,
-        rgba(14, 165, 233, 0) 82%
+        rgba(56, 189, 248, 0.65) 0%,
+        rgba(37, 99, 235, 0.35) 48%,
+        rgba(14, 165, 233, 0) 76%
     );
-    filter: blur(24px);
+    filter: blur(15px);
     pointer-events: none;
     z-index: 0;
-    animation: rlMaxBluePulse 2.8s ease-in-out infinite;
+    animation: rlBalancedGlow 3s ease-in-out infinite;
 }
 
-/* Сильное размытие краёв колеса, чтобы оно мягко растворялось в синем свечении */
+/* Легке розмиття зовнішнього контуру без з'їдання колеса */
 .game-card-roulette .roulette-edge-fade {
     position: relative;
     z-index: 1;
-    width: 168px;
-    height: 168px;
+    width: 118px;
+    height: 118px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     -webkit-mask-image: radial-gradient(
         circle at 52% 50%,
-        #000000 38%,
-        rgba(0, 0, 0, 0.72) 56%,
-        rgba(0, 0, 0, 0.22) 74%,
-        rgba(0, 0, 0, 0) 88%
+        #000000 58%,
+        rgba(0, 0, 0, 0.72) 74%,
+        rgba(0, 0, 0, 0) 94%
     );
     mask-image: radial-gradient(
         circle at 52% 50%,
-        #000000 38%,
-        rgba(0, 0, 0, 0.72) 56%,
-        rgba(0, 0, 0, 0.22) 74%,
-        rgba(0, 0, 0, 0) 88%
+        #000000 58%,
+        rgba(0, 0, 0, 0.72) 74%,
+        rgba(0, 0, 0, 0) 94%
     );
 }
 
 .game-card-roulette .roulette-svg {
-    width: 168px;
-    height: 168px;
+    width: 118px;
+    height: 118px;
 }
 
-/* Быстрое вращение -> плавная остановка -> пауза -> новый цикл */
 .game-card-roulette .roulette-wheel-spin {
     transform-box: fill-box;
     transform-origin: center;
@@ -2199,13 +2183,13 @@
     }
 }
 
-@keyframes rlMaxBluePulse {
+@keyframes rlBalancedGlow {
     0%, 100% {
-        transform: scale(0.96);
-        opacity: 0.9;
+        transform: scale(0.95);
+        opacity: 0.78;
     }
     50% {
-        transform: scale(1.16);
+        transform: scale(1.1);
         opacity: 1;
     }
 }
