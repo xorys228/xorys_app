@@ -2610,37 +2610,198 @@
 }
 </style>
 
-            <!-- 5. ОРЕЛ И РЕШКА 3D -->
-            <div class="game-card-row" onclick="openCoinflipGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <defs>
-                            <radialGradient id="darkCoinMono" cx="30%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#52525b"/>
-                                <stop offset="55%" stop-color="#27272a"/>
-                                <stop offset="100%" stop-color="#09090b"/>
-                            </radialGradient>
-                            <radialGradient id="whiteCoinMono" cx="30%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="70%" stop-color="#e4e4e7"/>
-                                <stop offset="100%" stop-color="#a1a1aa"/>
-                            </radialGradient>
-                        </defs>
-                        <circle cx="34" cy="48" r="28" fill="#050507" stroke="#a1a1aa" stroke-width="3.5"/>
-                        <circle cx="34" cy="48" r="22" fill="url(#darkCoinMono)"/>
-                        <circle cx="62" cy="72" r="30" fill="#050507" stroke="#ffffff" stroke-width="3.5"/>
-                        <circle cx="62" cy="72" r="24" fill="url(#whiteCoinMono)" stroke="#52525b" stroke-width="2"/>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-coins"></i> 50 / 50 ШАНС</span>
-                    <span class="game-name">ОРЕЛ И РЕШКА 3D</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 254</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+           <!-- 5. ОРЁЛ И РЕШКА 3D (одна монета в полёте с переворачиванием и надписями ОРЁЛ / РЕШКА) -->
+<div class="game-card-row game-card-coinflip" onclick="openCoinflipGame()">
+    <div class="game-visual-left">
+        <div class="coinflip-blue-glow"></div>
+        <div class="coinflip-flight-wrap">
+            <svg class="game-svg-icon coinflip-svg" viewBox="0 0 140 140" fill="none">
+                <defs>
+                    <!-- Золотая монета (ОРЁЛ) -->
+                    <radialGradient id="eagleCoinFace" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="52%" stop-color="#f59e0b"/>
+                        <stop offset="100%" stop-color="#b45309"/>
+                    </radialGradient>
+                    <linearGradient id="eagleCoinRim" x1="20" y1="15" x2="120" y2="125" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fde68a"/>
+                        <stop offset="50%" stop-color="#fbbf24"/>
+                        <stop offset="100%" stop-color="#92400e"/>
+                    </linearGradient>
+
+                    <!-- Изумрудно-бирюзовая монета (РЕШКА) -->
+                    <radialGradient id="tailsCoinFace" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#6ee7b7"/>
+                        <stop offset="55%" stop-color="#10b981"/>
+                        <stop offset="100%" stop-color="#047857"/>
+                    </radialGradient>
+                    <linearGradient id="tailsCoinRim" x1="20" y1="15" x2="120" y2="125" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#a7f3d0"/>
+                        <stop offset="50%" stop-color="#34d399"/>
+                        <stop offset="100%" stop-color="#065f46"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Сторона 1: ОРЁЛ -->
+                <g class="coin-side-eagle">
+                    <circle cx="70" cy="70" r="46" fill="url(#eagleCoinFace)" stroke="url(#eagleCoinRim)" stroke-width="5"/>
+                    <circle cx="70" cy="70" r="39" fill="none" stroke="#fffbeb" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <text x="70" y="65" fill="#fffbeb" font-size="13" font-weight="900" text-anchor="middle" letter-spacing="0.8" font-family="system-ui, -apple-system, sans-serif">ОРЁЛ</text>
+                    <path d="M55 77 L70 72 L85 77 L70 89 Z" fill="#fef9c3" opacity="0.92"/>
+                </g>
+
+                <!-- Сторона 2: РЕШКА -->
+                <g class="coin-side-tails">
+                    <circle cx="70" cy="70" r="46" fill="url(#tailsCoinFace)" stroke="url(#tailsCoinRim)" stroke-width="5"/>
+                    <circle cx="70" cy="70" r="39" fill="none" stroke="#ecfdf5" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <text x="70" y="65" fill="#ecfdf5" font-size="12" font-weight="900" text-anchor="middle" letter-spacing="0.6" font-family="system-ui, -apple-system, sans-serif">РЕШКА</text>
+                    <circle cx="70" cy="81" r="7.5" fill="#d1fae5" opacity="0.9"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-coins"></i> 50 / 50 ШАНС</span>
+        <span class="game-name">ОРЕЛ И РЕШКА 3D</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 254</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.game-card-row.game-card-coinflip {
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card-coinflip .game-visual-left {
+    position: relative;
+    width: 102px;
+    height: 86px;
+    margin-left: -6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Локальное синее свечение позади монеты */
+.game-card-coinflip .coinflip-blue-glow {
+    position: absolute;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(56, 189, 248, 0.65) 0%,
+        rgba(37, 99, 235, 0.34) 50%,
+        rgba(14, 165, 233, 0) 78%
+    );
+    filter: blur(15px);
+    pointer-events: none;
+    z-index: 0;
+    animation: coinflipGlowPulse 3.2s ease-in-out infinite;
+}
+
+/* Подбрасывание и лёгкий наклон как в полёте */
+.game-card-coinflip .coinflip-flight-wrap {
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: coinTossArc 3.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.game-card-coinflip .coinflip-svg {
+    width: 96px;
+    height: 96px;
+    overflow: visible;
+}
+
+/* Переворот стороны ОРЁЛ */
+.game-card-coinflip .coin-side-eagle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flipEagleFace 3.4s ease-in-out infinite;
+}
+
+/* Переворот стороны РЕШКА */
+.game-card-coinflip .coin-side-tails {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flipTailsFace 3.4s ease-in-out infinite;
+}
+
+/* Полёт вверх с лёгким наклоном и возврат */
+@keyframes coinTossArc {
+    0%, 100% {
+        transform: translateY(3px) rotate(-6deg) scale(0.96);
+    }
+    45% {
+        transform: translateY(-9px) rotate(8deg) scale(1.06);
+    }
+    75% {
+        transform: translateY(2px) rotate(-4deg) scale(0.98);
+    }
+}
+
+/* Видна сторона ОРЁЛ в первой половине цикла, затем сжимается к ребру */
+@keyframes flipEagleFace {
+    0%, 22% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    48% {
+        transform: scaleX(0.08);
+        opacity: 0;
+    }
+    52%, 78% {
+        transform: scaleX(0.08);
+        opacity: 0;
+    }
+    96%, 100% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* Вторая половина цикла разворачивает сторону РЕШКА */
+@keyframes flipTailsFace {
+    0%, 48% {
+        transform: scaleX(0.08);
+        opacity: 0;
+    }
+    52% {
+        transform: scaleX(0.08);
+        opacity: 0;
+    }
+    74%, 88% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    96%, 100% {
+        transform: scaleX(0.08);
+        opacity: 0;
+    }
+}
+
+@keyframes coinflipGlowPulse {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.78;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+</style>
 
            <!-- 6. ICE FISHING -->
             <div class="game-card-row" onclick="openFishingGame()">
