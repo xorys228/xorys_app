@@ -2036,57 +2036,59 @@
 }
 </style>
 
-        <!-- 2. РУЛЕТКА x14 (крупная, с выходом за рамки и ярким свечением под ней) -->
+<!-- 2. РУЛЕТКА x14 (внутри рамки, крупнее, красный / чёрный / зелёный + цикл «быстрый спин — остановка») -->
 <div class="game-card-row game-card-roulette" onclick="openRouletteGame()">
-    <div class="game-card-bg"></div>
-
     <div class="game-visual-left">
         <div class="roulette-under-glow"></div>
         <svg class="game-svg-icon roulette-svg" viewBox="0 0 140 140" fill="none">
             <defs>
-                <linearGradient id="rlGoldRim" x1="16" y1="16" x2="124" y2="124" gradientUnits="userSpaceOnUse">
+                <linearGradient id="rlGoldRimV3" x1="18" y1="18" x2="122" y2="122" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#fef08a"/>
-                    <stop offset="45%" stop-color="#f59e0b"/>
+                    <stop offset="50%" stop-color="#f59e0b"/>
                     <stop offset="100%" stop-color="#b45309"/>
                 </linearGradient>
-                <linearGradient id="rlEmerald" x1="65" y1="16" x2="112" y2="52" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#34d399"/>
-                    <stop offset="100%" stop-color="#059669"/>
+                <linearGradient id="rlRedGrad" x1="25" y1="75" x2="72" y2="122" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f87171"/>
+                    <stop offset="100%" stop-color="#dc2626"/>
                 </linearGradient>
-                <linearGradient id="rlCoral" x1="28" y1="88" x2="72" y2="124" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#fb7185"/>
-                    <stop offset="100%" stop-color="#e11d48"/>
+                <linearGradient id="rlGreenGrad" x1="68" y1="18" x2="115" y2="55" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4ade80"/>
+                    <stop offset="100%" stop-color="#16a34a"/>
                 </linearGradient>
-                <radialGradient id="rlCenterCap" cx="35%" cy="35%" r="65%">
+                <linearGradient id="rlBlackGrad" x1="25" y1="25" x2="115" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1f2937"/>
+                    <stop offset="100%" stop-color="#090d16"/>
+                </linearGradient>
+                <radialGradient id="rlHubV3" cx="35%" cy="35%" r="65%">
                     <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="60%" stop-color="#e2e8f0"/>
-                    <stop offset="100%" stop-color="#64748b"/>
+                    <stop offset="55%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#475569"/>
                 </radialGradient>
             </defs>
 
             <!-- Вращающееся колесо -->
             <g class="roulette-wheel-spin">
-                <circle cx="70" cy="70" r="52" fill="#0b1222" stroke="url(#rlGoldRim)" stroke-width="5"/>
+                <circle cx="70" cy="70" r="56" fill="#090d16" stroke="url(#rlGoldRimV3)" stroke-width="5"/>
 
-                <!-- 6 сочных секторов -->
-                <path d="M70 70 L70 20 A50 50 0 0 1 113.3 45 Z" fill="url(#rlEmerald)"/>
-                <path d="M70 70 L113.3 45 A50 50 0 0 1 113.3 95 Z" fill="#f8fafc"/>
-                <path d="M70 70 L113.3 95 A50 50 0 0 1 70 120 Z" fill="#1e293b"/>
-                <path d="M70 70 L70 120 A50 50 0 0 1 26.7 95 Z" fill="url(#rlCoral)"/>
-                <path d="M70 70 L26.7 95 A50 50 0 0 1 26.7 45 Z" fill="#f8fafc"/>
-                <path d="M70 70 L26.7 45 A50 50 0 0 1 70 20 Z" fill="#1e293b"/>
+                <!-- 6 секторов: красный, чёрный, зелёный -->
+                <path d="M70 70 L70 16 A54 54 0 0 1 116.8 43 Z" fill="url(#rlGreenGrad)"/>
+                <path d="M70 70 L116.8 43 A54 54 0 0 1 116.8 97 Z" fill="url(#rlBlackGrad)"/>
+                <path d="M70 70 L116.8 97 A54 54 0 0 1 70 124 Z" fill="url(#rlRedGrad)"/>
+                <path d="M70 70 L70 124 A54 54 0 0 1 23.2 97 Z" fill="url(#rlBlackGrad)"/>
+                <path d="M70 70 L23.2 97 A54 54 0 0 1 23.2 43 Z" fill="url(#rlRedGrad)"/>
+                <path d="M70 70 L23.2 43 A54 54 0 0 1 70 16 Z" fill="url(#rlBlackGrad)"/>
 
-                <!-- Тонкие разделители и центральная ступица -->
-                <line x1="70" y1="20" x2="70" y2="120" stroke="#060913" stroke-width="1.6" opacity="0.65"/>
-                <line x1="26.7" y1="45" x2="113.3" y2="95" stroke="#060913" stroke-width="1.6" opacity="0.65"/>
-                <line x1="113.3" y1="45" x2="26.7" y2="95" stroke="#060913" stroke-width="1.6" opacity="0.65"/>
+                <!-- Разделители и центральный узел -->
+                <line x1="70" y1="16" x2="70" y2="124" stroke="#050811" stroke-width="1.8" opacity="0.75"/>
+                <line x1="23.2" y1="43" x2="116.8" y2="97" stroke="#050811" stroke-width="1.8" opacity="0.75"/>
+                <line x1="116.8" y1="43" x2="23.2" y2="97" stroke="#050811" stroke-width="1.8" opacity="0.75"/>
 
-                <circle cx="70" cy="70" r="16" fill="#060913" stroke="url(#rlGoldRim)" stroke-width="3"/>
-                <circle cx="70" cy="70" r="10" fill="url(#rlCenterCap)"/>
+                <circle cx="70" cy="70" r="17" fill="#060913" stroke="url(#rlGoldRimV3)" stroke-width="3"/>
+                <circle cx="70" cy="70" r="10.5" fill="url(#rlHubV3)"/>
             </g>
 
             <!-- Указатель сверху -->
-            <path d="M70 23L63 9H77L70 23Z" fill="#fde047" stroke="#060913" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M70 20L63 6H77L70 20Z" fill="#fde047" stroke="#060913" stroke-width="1.8" stroke-linejoin="round"/>
         </svg>
     </div>
 
@@ -2103,84 +2105,71 @@
 <style>
 .game-card-row.game-card-roulette {
     position: relative;
-    overflow: visible;
-    z-index: 1;
-}
-
-.game-card-roulette .game-card-bg {
-    position: absolute;
-    inset: 0;
-    border-radius: 18px;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(9, 13, 24, 0.95));
-    border: 1px solid rgba(56, 189, 248, 0.22);
     overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
 }
 
-.game-card-roulette .game-visual-left,
-.game-card-roulette .game-info-right {
-    position: relative;
-    z-index: 1;
-}
-
-/* Выход за верхнюю и нижнюю рамку карточки */
 .game-card-roulette .game-visual-left {
+    position: relative;
     width: 96px;
-    height: 76px;
-    margin: -12px 0 -12px -6px;
+    height: 86px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: visible;
 }
 
 /* Яркое пульсирующее синее свечение под колесом */
 .game-card-roulette .roulette-under-glow {
     position: absolute;
-    bottom: -10px;
+    bottom: 2px;
     left: 50%;
     transform: translateX(-50%);
-    width: 108px;
-    height: 54px;
+    width: 96px;
+    height: 44px;
     border-radius: 999px;
     background: radial-gradient(
         ellipse at center,
-        rgba(56, 189, 248, 0.85) 0%,
-        rgba(37, 99, 235, 0.55) 45%,
+        rgba(56, 189, 248, 0.92) 0%,
+        rgba(37, 99, 235, 0.58) 48%,
         rgba(14, 165, 233, 0) 78%
     );
-    filter: blur(12px);
+    filter: blur(11px);
     pointer-events: none;
     z-index: 0;
-    animation: rlGlowBright 2.4s ease-in-out infinite;
+    animation: rlGlowPulseV3 2.2s ease-in-out infinite;
 }
 
 .game-card-roulette .roulette-svg {
     position: relative;
     z-index: 1;
-    width: 104px;
-    height: 104px;
-    overflow: visible;
-    filter: drop-shadow(0 8px 18px rgba(14, 165, 233, 0.45));
+    width: 84px;
+    height: 84px;
+    filter: drop-shadow(0 6px 14px rgba(14, 165, 233, 0.5));
 }
 
+/* Быстрый разгон, вращение и плавная остановка с паузой */
 .game-card-roulette .roulette-wheel-spin {
     transform-box: fill-box;
     transform-origin: center;
-    animation: rlWheelRotate 11s linear infinite;
+    animation: rlSpinStopCycle 4.6s cubic-bezier(0.16, 0.9, 0.25, 1) infinite;
 }
 
-@keyframes rlWheelRotate {
-    from {
+@keyframes rlSpinStopCycle {
+    0% {
         transform: rotate(0deg);
     }
-    to {
-        transform: rotate(360deg);
+    55% {
+        transform: rotate(1020deg);
+    }
+    72% {
+        transform: rotate(1080deg);
+    }
+    100% {
+        transform: rotate(1080deg);
     }
 }
 
-@keyframes rlGlowBright {
+@keyframes rlGlowPulseV3 {
     0%, 100% {
         transform: translateX(-50%) scale(0.92);
         opacity: 0.78;
