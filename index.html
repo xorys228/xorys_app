@@ -1845,47 +1845,63 @@
             
             <!-- 1. РАКЕТА -->
             <div class="game-card-row" onclick="openRocketGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <defs>
-                            <radialGradient id="radarBgMono" cx="35%" cy="50%" r="65%">
-                                <stop offset="0%" stop-color="#27272a"/>
-                                <stop offset="70%" stop-color="#111216"/>
-                                <stop offset="100%" stop-color="#050507"/>
-                            </radialGradient>
-                            <linearGradient id="sectorGlowMono" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
-                                <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0.08"/>
-                            </linearGradient>
-                            <linearGradient id="rocketTrailMono" x1="0%" y1="100%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.75"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="46" cy="62" r="48" fill="url(#radarBgMono)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-                        <circle cx="46" cy="62" r="34" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
-                        <circle cx="46" cy="62" r="20" fill="#090a0d" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
-                        <path d="M46 62 L24 19 A48 48 0 0 1 68 19 Z" fill="url(#sectorGlowMono)"/>
-                        <path d="M24 19 A48 48 0 0 1 68 19" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-                        <path d="M36 74 Q54 56 72 36" stroke="url(#rocketTrailMono)" stroke-width="6" stroke-linecap="round"/>
-                        <g transform="translate(52, 18) rotate(12)">
-                            <path d="M20 4C12 8 7 15 5 24L15 34C24 32 31 27 34 19C35 14 35 9 34 4C31 3 26 3 20 4Z" fill="#ffffff"/>
-                            <path d="M20 4C26 3 31 3 34 4C35 9 35 14 34 19L27 11L20 4Z" fill="#a1a1aa"/>
-                            <path d="M5 24L0 27L4 33L9 30" fill="#d4d4d8"/>
-                            <path d="M15 34L12 39L6 35L9 30" fill="#d4d4d8"/>
-                            <circle cx="20" cy="18" r="4.5" fill="#090a0d" stroke="#ffffff" stroke-width="2"/>
-                        </g>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-arrow-trend-up"></i> КРАШ ИГРА</span>
-                    <span class="game-name">РАКЕТА</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 340</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+    <div class="game-visual-left">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="radarBgColor" cx="40%" cy="55%" r="65%">
+                    <stop offset="0%" stop-color="#1e3a8a"/>
+                    <stop offset="65%" stop-color="#0f172a"/>
+                    <stop offset="100%" stop-color="#050811"/>
+                </radialGradient>
+                <linearGradient id="sectorGlowColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.06"/>
+                </linearGradient>
+                <linearGradient id="rocketTrailColor" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f97316" stop-opacity="0"/>
+                    <stop offset="55%" stop-color="#facc15" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
+                </linearGradient>
+                <linearGradient id="rocketBodyColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+            </defs>
+
+            <circle cx="46" cy="62" r="48" fill="url(#radarBgColor)" stroke="rgba(56, 189, 248, 0.35)" stroke-width="2"/>
+
+            <g style="transform-origin: 46px 62px; animation: iconSpinSlow 14s linear infinite;">
+                <circle cx="46" cy="62" r="34" stroke="rgba(125, 211, 252, 0.28)" stroke-width="1.5" stroke-dasharray="5 5"/>
+            </g>
+
+            <circle cx="46" cy="62" r="20" fill="#070d1b" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.5"/>
+            <path d="M46 62 L24 19 A48 48 0 0 1 68 19 Z" fill="url(#sectorGlowColor)"/>
+            <path d="M24 19 A48 48 0 0 1 68 19" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+
+            <g style="transform-origin: 64px 36px; animation: iconRocketFly 2.1s ease-in-out infinite;">
+                <path d="M36 74 Q54 56 72 36" stroke="url(#rocketTrailColor)" stroke-width="6" stroke-linecap="round"/>
+                <path d="M44 58 L35 67 L43 68 L45 76 L54 67 Z" fill="#f97316"/>
+                <path d="M47 61 L40 68 L45 69 L47 74 L52 68 Z" fill="#facc15"/>
+
+                <g transform="translate(52, 18) rotate(12)">
+                    <path d="M20 4C12 8 7 15 5 24L15 34C24 32 31 27 34 19C35 14 35 9 34 4C31 3 26 3 20 4Z" fill="url(#rocketBodyColor)"/>
+                    <path d="M20 4C26 3 31 3 34 4C35 9 35 14 34 19L27 11L20 4Z" fill="#ef4444"/>
+                    <path d="M5 24L0 27L4 33L9 30" fill="#38bdf8"/>
+                    <path d="M15 34L12 39L6 35L9 30" fill="#38bdf8"/>
+                    <circle cx="20" cy="18" r="4.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-arrow-trend-up"></i> КРАШ ИГРА</span>
+        <span class="game-name">РАКЕТА</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 340</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
 
             <!-- 2. РУЛЕТКА -->
             <div class="game-card-row" onclick="openRouletteGame()">
