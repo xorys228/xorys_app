@@ -1848,47 +1848,63 @@
     <div class="game-visual-left">
         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <radialGradient id="radarBgColor" cx="40%" cy="55%" r="65%">
-                    <stop offset="0%" stop-color="#1e3a8a"/>
-                    <stop offset="65%" stop-color="#0f172a"/>
-                    <stop offset="100%" stop-color="#050811"/>
+                <radialGradient id="rocketAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#a855f7" stop-opacity="0.38"/>
+                    <stop offset="55%" stop-color="#ec4899" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
                 </radialGradient>
-                <linearGradient id="sectorGlowColor" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
-                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.06"/>
-                </linearGradient>
-                <linearGradient id="rocketTrailColor" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#f97316" stop-opacity="0"/>
-                    <stop offset="55%" stop-color="#facc15" stop-opacity="0.55"/>
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
-                </linearGradient>
-                <linearGradient id="rocketBodyColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="rocketHull" x1="25%" y1="15%" x2="85%" y2="85%">
                     <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="65%" stop-color="#f1f5f9"/>
                     <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+                <linearGradient id="rocketTip" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fb7185"/>
+                    <stop offset="100%" stop-color="#e11d48"/>
+                </linearGradient>
+                <linearGradient id="exhaustFlame" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="45%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="trailGradient" x1="15%" y1="85%" x2="85%" y2="25%">
+                    <stop offset="0%" stop-color="#ec4899" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
                 </linearGradient>
             </defs>
 
-            <circle cx="46" cy="62" r="48" fill="url(#radarBgColor)" stroke="rgba(56, 189, 248, 0.35)" stroke-width="2"/>
+            <!-- Мягкое разноцветное свечение без круглой рамки -->
+            <circle cx="62" cy="58" r="52" fill="url(#rocketAura)"/>
 
-            <g style="transform-origin: 46px 62px; animation: iconSpinSlow 14s linear infinite;">
-                <circle cx="46" cy="62" r="34" stroke="rgba(125, 211, 252, 0.28)" stroke-width="1.5" stroke-dasharray="5 5"/>
-            </g>
+            <!-- Искорки вокруг -->
+            <circle cx="28" cy="34" r="2.2" fill="#38bdf8" style="animation: iconPulseGlow 2s ease-in-out infinite;"/>
+            <circle cx="94" cy="32" r="2.5" fill="#facc15" style="animation: iconPulseGlow 2.4s ease-in-out infinite 0.5s;"/>
+            <circle cx="88" cy="84" r="2" fill="#c084fc" style="animation: iconPulseGlow 2.2s ease-in-out infinite 1s;"/>
 
-            <circle cx="46" cy="62" r="20" fill="#070d1b" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.5"/>
-            <path d="M46 62 L24 19 A48 48 0 0 1 68 19 Z" fill="url(#sectorGlowColor)"/>
-            <path d="M24 19 A48 48 0 0 1 68 19" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+            <!-- Анимированная ракета со следом -->
+            <g style="transform-origin: 62px 58px; animation: iconRocketFly 2.2s ease-in-out infinite;">
+                <path d="M24 94 Q48 72 72 46" stroke="url(#trailGradient)" stroke-width="5.5" stroke-linecap="round"/>
 
-            <g style="transform-origin: 64px 36px; animation: iconRocketFly 2.1s ease-in-out infinite;">
-                <path d="M36 74 Q54 56 72 36" stroke="url(#rocketTrailColor)" stroke-width="6" stroke-linecap="round"/>
-                <path d="M44 58 L35 67 L43 68 L45 76 L54 67 Z" fill="#f97316"/>
-                <path d="M47 61 L40 68 L45 69 L47 74 L52 68 Z" fill="#facc15"/>
+                <g transform="translate(50, 18) rotate(12)">
+                    <!-- Языки пламени -->
+                    <path d="M12 36 C9 46 11 55 15 62 C17 55 18 49 20 54 C23 48 24 41 22 35 Z"
+                          fill="url(#exhaustFlame)" style="transform-origin: 17px 36px; animation: flameFlicker 0.16s infinite alternate;"/>
 
-                <g transform="translate(52, 18) rotate(12)">
-                    <path d="M20 4C12 8 7 15 5 24L15 34C24 32 31 27 34 19C35 14 35 9 34 4C31 3 26 3 20 4Z" fill="url(#rocketBodyColor)"/>
-                    <path d="M20 4C26 3 31 3 34 4C35 9 35 14 34 19L27 11L20 4Z" fill="#ef4444"/>
-                    <path d="M5 24L0 27L4 33L9 30" fill="#38bdf8"/>
-                    <path d="M15 34L12 39L6 35L9 30" fill="#38bdf8"/>
-                    <circle cx="20" cy="18" r="4.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <!-- Крылья -->
+                    <path d="M7 24 L0 31 L5 38 L12 32 Z" fill="#f59e0b"/>
+                    <path d="M23 36 L22 45 L15 43 L18 35 Z" fill="#ec4899"/>
+
+                    <!-- Корпус -->
+                    <path d="M24 4 C14 8 8 15 6 25 L17 36 C27 34 34 28 38 18 C39 12 39 8 38 4 C34 3 29 3 24 4 Z"
+                          fill="url(#rocketHull)"/>
+
+                    <!-- Красный нос -->
+                    <path d="M24 4 C29 3 34 3 38 4 C39 8 39 12 38 18 L29 10 Z" fill="url(#rocketTip)"/>
+
+                    <!-- Голубой иллюминатор -->
+                    <circle cx="24" cy="19" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                    <circle cx="22.5" cy="17.5" r="1.8" fill="#bae6fd"/>
                 </g>
             </g>
         </svg>
