@@ -1670,6 +1670,88 @@
     }
     .btn-cashout-fish:active { transform: scale(0.97); }
     .btn-cashout-fish:disabled { opacity: 0.45; cursor: not-allowed; }
+     /* --- XORYS: ФИЛЬТРЫ КАТАЛОГА, ЗАКАЗЫ И ВЫВОДЫ --- */
+.xorys-catalog-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.xorys-filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.xorys-search-input,
+.xorys-price-select {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    color: #ffffff;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    outline: none;
+}
+
+.xorys-price-select option {
+    background: #0b1120;
+    color: #ffffff;
+}
+
+.xorys-search-input {
+    flex: 1;
+    min-width: 140px;
+}
+
+.xorys-quick-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e5e7eb;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.xorys-quick-chip.is-active {
+    background: linear-gradient(120deg, #1d4ed8, #38bdf8, #2563eb);
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.xorys-order-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #0b1120;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    margin-bottom: 8px;
+}
+
+.xorys-order-meta {
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.68);
+    margin-top: 3px;
+}
+
+.xorys-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.xorys-badge--issued { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+.xorys-badge--pending { background: rgba(234, 179, 8, 0.18); color: #facc15; }
+.xorys-badge--failed { background: rgba(239, 68, 68, 0.18); color: #f87171; }
      <style>
   .game-icons-grid {
     display: grid;
@@ -4236,6 +4318,7 @@
                 <h2 style="font-size: 14px; font-weight: 900; letter-spacing: 0.8px;">ВЫБОР НОМЕРА</h2>
                 <div style="width: 60px;"></div>
             </div>
+            <div id="xorysCatalogToolbarMount"></div>
             <div class="games-container" id="countriesListContainer"></div>
         </div>
     </div>
@@ -4453,6 +4536,38 @@
                 <i class="fa-solid fa-paper-plane" style="margin-right: 6px;"></i> ВЫВЕСТИ ЗВЁЗДЫ
             </button>
         </div>
+
+        <!-- Мои заказы и статусы номеров -->
+<div class="profile-feature-card">
+    <div class="feature-card-header">
+        <div class="feature-title-wrap">
+            <div class="feature-icon-box">
+                <i class="fa-solid fa-sim-card"></i>
+            </div>
+            <div class="feature-title-text">
+                <h3>МОИ ЗАКАЗЫ (НОМЕРА)</h3>
+                <p>Статусы выдачи и SMS-коды</p>
+            </div>
+        </div>
+    </div>
+    <div id="my-orders-list"></div>
+</div>
+
+<!-- Лимиты и история выводов -->
+<div class="profile-feature-card">
+    <div class="feature-card-header">
+        <div class="feature-title-wrap">
+            <div class="feature-icon-box">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+            </div>
+            <div class="feature-title-text">
+                <h3>ЛИМИТЫ И ИСТОРИЯ ВЫВОДОВ</h3>
+                <p>Статусы заявок на вывод звёзд</p>
+            </div>
+        </div>
+    </div>
+    <div id="profile-withdrawals-box"></div>
+</div>
 
         <!-- 4. Ежедневный бонус -->
         <div class="profile-feature-card">
@@ -5264,6 +5379,245 @@ function switchPage(pageId, buttonElement) {
             });
         }
 
+        /* --- XORYS: ФИЛЬТРЫ КАТАЛОГА, ЗАКАЗЫ И ВЫВОДЫ --- */
+const catalogFilterState = {
+    query: '',
+    quickTag: 'all', // 'all' | 'popular' | 'cheap'
+    priceSort: 'default' // 'default' | 'asc' | 'desc'
+};
+
+const POPULAR_COUNTRIES = ['Россия', 'Казахстан', 'Украина', 'США', 'Индия'];
+
+let myNumberOrders = [];
+try {
+    myNumberOrders = JSON.parse(localStorage.getItem('xorys_my_number_orders_' + userId) || '[]');
+} catch (e) {
+    myNumberOrders = [];
+}
+
+let profileWithdrawalsState = {
+    dailyLimit: 500,
+    usedToday: 0,
+    history: []
+};
+try {
+    const savedW = JSON.parse(localStorage.getItem('xorys_withdrawals_' + userId) || 'null');
+    if (savedW && typeof savedW === 'object') {
+        profileWithdrawalsState = {
+            dailyLimit: Number(savedW.dailyLimit ?? 500),
+            usedToday: Number(savedW.usedToday ?? 0),
+            history: Array.isArray(savedW.history) ? savedW.history : []
+        };
+    }
+} catch (e) {}
+
+function saveOrdersAndWithdrawals() {
+    try {
+        localStorage.setItem('xorys_my_number_orders_' + userId, JSON.stringify(myNumberOrders));
+        localStorage.setItem('xorys_withdrawals_' + userId, JSON.stringify(profileWithdrawalsState));
+    } catch (e) {}
+}
+
+function renderCatalogToolbar(mountId, onChange) {
+    const mount = document.getElementById(mountId);
+    if (!mount) return;
+
+    mount.innerHTML = `
+        <div class="xorys-catalog-toolbar">
+            <div class="xorys-filter-row">
+                <input
+                    id="xorys-num-search"
+                    class="xorys-search-input"
+                    type="search"
+                    placeholder="Поиск страны или кода (+7, +380)..."
+                    value="${catalogFilterState.query}"
+                />
+                <select id="xorys-num-price" class="xorys-price-select">
+                    <option value="default" ${catalogFilterState.priceSort === 'default' ? 'selected' : ''}>По умолчанию</option>
+                    <option value="asc" ${catalogFilterState.priceSort === 'asc' ? 'selected' : ''}>Сначала дешевле</option>
+                    <option value="desc" ${catalogFilterState.priceSort === 'desc' ? 'selected' : ''}>Сначала дороже</option>
+                </select>
+            </div>
+            <div class="xorys-filter-row">
+                <button type="button" class="xorys-quick-chip ${catalogFilterState.quickTag === 'all' ? 'is-active' : ''}" data-chip="all">Все</button>
+                <button type="button" class="xorys-quick-chip ${catalogFilterState.quickTag === 'popular' ? 'is-active' : ''}" data-chip="popular">Популярные</button>
+                <button type="button" class="xorys-quick-chip ${catalogFilterState.quickTag === 'cheap' ? 'is-active' : ''}" data-chip="cheap">До 100 ★</button>
+            </div>
+        </div>
+    `;
+
+    const searchInput = mount.querySelector('#xorys-num-search');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            catalogFilterState.query = e.target.value.trim().toLowerCase();
+            onChange();
+        });
+    }
+
+    mount.querySelector('#xorys-num-price')?.addEventListener('change', (e) => {
+        catalogFilterState.priceSort = e.target.value;
+        onChange();
+    });
+
+    mount.querySelectorAll('.xorys-quick-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            catalogFilterState.quickTag = btn.dataset.chip;
+            renderCatalogToolbar(mountId, onChange);
+            onChange();
+        });
+    });
+}
+
+function getFilteredNumbers(items) {
+    let list = items.filter((item) => {
+        const title = String(item.name || '').toLowerCase();
+        const code = String(item.code || '').toLowerCase();
+        const price = Number(item.stars || 0);
+        const isPopular = POPULAR_COUNTRIES.includes(item.name);
+
+        const matchesQuery =
+            !catalogFilterState.query ||
+            title.includes(catalogFilterState.query) ||
+            code.includes(catalogFilterState.query);
+
+        const matchesChip =
+            catalogFilterState.quickTag === 'all' ||
+            (catalogFilterState.quickTag === 'popular' && isPopular) ||
+            (catalogFilterState.quickTag === 'cheap' && price <= 100);
+
+        return matchesQuery && matchesChip;
+    });
+
+    if (catalogFilterState.priceSort === 'asc') {
+        list = [...list].sort((a, b) => Number(a.stars || 0) - Number(b.stars || 0));
+    } else if (catalogFilterState.priceSort === 'desc') {
+        list = [...list].sort((a, b) => Number(b.stars || 0) - Number(a.stars || 0));
+    }
+
+    return list;
+}
+
+function renderCountriesOnlyItems(container) {
+    container.innerHTML = '';
+    const filtered = getFilteredNumbers(countriesList);
+
+    if (!filtered.length) {
+        container.innerHTML = `<div class="xorys-order-meta" style="text-align:center; padding:14px;">По вашему фильтру номера не найдены.</div>`;
+        return;
+    }
+
+    filtered.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'game-card-row';
+        row.style.padding = '12px 14px';
+        row.style.minHeight = '76px';
+        row.onclick = () => buyCountryItem(item);
+        row.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 12px; z-index: 2;">
+                <img src="https://flagcdn.com/w80/${item.code2}.png" alt="${item.name}" style="width: 36px; height: 25px; border-radius: 5px; object-fit: cover; border: 1px solid rgba(255,255,255,0.25);" />
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 14.5px; font-weight: 900; color: #ffffff;">${item.name} ${item.code}</span>
+                    <span style="font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.5);">Код придёт в @xorysbot и сюда</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; z-index: 2;">
+                <div style="text-align: right;">
+                    <div style="font-size: 13px; font-weight: 900; color: #ffffff;">${item.stars} ★</div>
+                    <div style="font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.45);">${item.usd}</div>
+                </div>
+                <button class="card-action-btn" style="padding: 7px 12px; font-size: 10px;">КУПИТЬ</button>
+            </div>
+        `;
+        container.appendChild(row);
+    });
+}
+
+const origRenderCountriesList = renderCountriesList;
+renderCountriesList = function() {
+    const container = document.getElementById('countriesListContainer');
+    if (!container) return;
+    renderCatalogToolbar('xorysCatalogToolbarMount', () => {
+        renderCountriesOnlyItems(container);
+    });
+    renderCountriesOnlyItems(container);
+};
+
+const ORDER_STATUS_MAP = {
+    issued: { label: 'Выдан', cls: 'xorys-badge--issued' },
+    pending: { label: 'Ожидает код', cls: 'xorys-badge--pending' },
+    failed: { label: 'Ошибка / возврат', cls: 'xorys-badge--failed' }
+};
+
+function renderMyOrders(containerId = 'my-orders-list', orders = myNumberOrders) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+
+    if (!orders.length) {
+        el.innerHTML = `<div class="xorys-order-meta">Купленных номеров пока нет.</div>`;
+        return;
+    }
+
+    el.innerHTML = orders
+        .map((order) => {
+            const st = ORDER_STATUS_MAP[order.status] || ORDER_STATUS_MAP.pending;
+            const codeInfo = order.code ? ` • Код: <strong>${order.code}</strong>` : '';
+            const phoneInfo = order.phone ? ` • ${order.phone}` : '';
+            return `
+                <div class="xorys-order-card">
+                    <div>
+                        <div><strong>${order.country || 'Номер'}</strong>${phoneInfo}</div>
+                        <div class="xorys-order-meta">${Number(order.price || 0)} ★${codeInfo}</div>
+                    </div>
+                    <span class="xorys-badge ${st.cls}">${st.label}</span>
+                </div>
+            `;
+        })
+        .join('');
+}
+
+const WITHDRAW_STATUS_MAP = {
+    review: { label: 'На проверке', cls: 'xorys-badge--pending' },
+    paid: { label: 'Выплачено', cls: 'xorys-badge--issued' },
+    rejected: { label: 'Отклонено', cls: 'xorys-badge--failed' }
+};
+
+function renderWithdrawalsSection(containerId = 'profile-withdrawals-box', data = profileWithdrawalsState) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+
+    const dailyLimit = Number(data?.dailyLimit ?? 500);
+    const usedToday = Number(data?.usedToday ?? 0);
+    const remaining = Math.max(0, dailyLimit - usedToday);
+    const history = Array.isArray(data?.history) ? data.history : [];
+
+    const historyHtml = history.length
+        ? history
+              .map((item) => {
+                  const st = WITHDRAW_STATUS_MAP[item.status] || WITHDRAW_STATUS_MAP.review;
+                  return `
+                    <div class="xorys-order-card">
+                        <div>
+                            <div><strong>${Number(item.amount || 0)} ★</strong></div>
+                            <div class="xorys-order-meta">${item.date || ''} ${item.note ? '• ' + item.note : ''}</div>
+                        </div>
+                        <span class="xorys-badge ${st.cls}">${st.label}</span>
+                    </div>
+                  `;
+              })
+              .join('')
+        : `<div class="xorys-order-meta">Заявок на вывод пока нет.</div>`;
+
+    el.innerHTML = `
+        <div class="xorys-order-card">
+            <div>
+                <div><strong>Лимит вывода на сегодня</strong></div>
+                <div class="xorys-order-meta">Использовано ${usedToday} из ${dailyLimit} ★ (остаток: ${remaining} ★)</div>
+            </div>
+        </div>
+        <div>${historyHtml}</div>
+    `;
+}
+
      let pendingCountryItem = null;
 
 // Крок 1: Користувач клікнув на країну — відкриваємо вікно підтвердження
@@ -5323,6 +5677,16 @@ function executeCountryPurchase() {
     .then(res => res.json())
     .then(data => {
         if (data.ok) {
+            myNumberOrders.unshift({
+    id: data.purchase_id,
+    country: `${item.name} (${item.code})`,
+    phone: 'Ожидает выдачи...',
+    code: '',
+    price: item.stars,
+    status: 'pending'
+});
+saveOrdersAndWithdrawals();
+renderMyOrders();
             // Успешная покупка
             const realPurchaseId = data.purchase_id;
             const assignedPhone = "Ожидает выдачи...";
@@ -5762,7 +6126,12 @@ function closeConfirmModal(event) {
         triggerHaptic('notification', 'error');
         return;
     }
-
+   const remainingLimit = Math.max(0, profileWithdrawalsState.dailyLimit - profileWithdrawalsState.usedToday);
+    if (amount > remainingLimit) {
+        showToast(`Превышен дневной лимит! Остаток: ${remainingLimit} ★`);
+        triggerHaptic('notification', 'error');
+        return;
+    }
     try {
         // Укажите ваш адрес сервера/бэкенда, где крутится бот
        const API_URL = 'https://standings-sufficient-saver-britney.trycloudflare.com/withdraw';
@@ -5786,6 +6155,16 @@ function closeConfirmModal(event) {
             starsBalance = Number((starsBalance - amount).toFixed(1));
             updateBalanceUI();
             addProfileActivity('Заявка на вывод звёзд', `-${amount} ★`, 'fa-paper-plane');
+
+            profileWithdrawalsState.usedToday = Number((profileWithdrawalsState.usedToday + amount).toFixed(1));
+    profileWithdrawalsState.history.unshift({
+        amount,
+        status: 'review',
+        date: new Date().toLocaleDateString('ru-RU'),
+        note: 'Заявка отправлена'
+    });
+    saveOrdersAndWithdrawals();
+    renderWithdrawalsSection();
 
             showToast(`Заявка на вывод ${amount} ★ успешно отправлена!`);
             triggerHaptic('notification', 'success');
@@ -7190,6 +7569,8 @@ let _saveBalanceTimer = null;
         updateRocketFreebetUI();
         startLiveFeedTicker();
         syncBalanceFromServer();
+        renderMyOrders();
+        renderWithdrawalsSection();
     </script>
 </body>
 </html>
