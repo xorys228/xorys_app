@@ -1833,24 +1833,43 @@
         
         <div class="games-container">
             <!-- Бесплатная рулетка за друзей -->
-            <div class="game-card-row" onclick="openRefRouletteGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <circle cx="46" cy="62" r="50" fill="#050507" stroke="#ffffff" stroke-width="4"/>
-                        <circle cx="46" cy="62" r="45" fill="#111216" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.35"/>
-                        <circle cx="46" cy="62" r="18" fill="#050507" stroke="#ffffff" stroke-width="2.5"/>
-                        <text x="46" y="66" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle">0⭐️</text>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-gift"></i> БЕСПЛАТНО</span>
-                    <span class="game-name">РУЛЕТКА FREE</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge" id="lobbyRefBadge"><i class="fa-solid fa-user-group"></i> 0 / 3 друзей</div>
-                        <button class="card-action-btn">КРУТИТЬ</button>
-                    </div>
-                </div>
-            </div>
+<div class="game-card-row" onclick="openRefRouletteGame()">
+    <div class="game-visual-left">
+        <svg class="ref-roulette-svg" viewBox="0 0 120 120" fill="none">
+            <style>
+                .ref-wheel-spin {
+                    transform-origin: 54px 60px;
+                    animation: refWheelSpin 9s linear infinite;
+                }
+                .game-card-row:hover .ref-wheel-spin {
+                    animation-duration: 3.5s;
+                }
+                @keyframes refWheelSpin {
+                    from { transform: rotate(0deg); }
+                    to { transform: rotate(360deg); }
+                }
+            </style>
+            <g class="ref-wheel-spin">
+                <circle cx="54" cy="60" r="52" fill="#050507" stroke="#ffffff" stroke-width="4"/>
+                <circle cx="54" cy="60" r="46" fill="#111216" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.35"/>
+                <line x1="54" y1="8" x2="54" y2="38" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+                <line x1="54" y1="82" x2="54" y2="112" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+                <line x1="2" y1="60" x2="32" y2="60" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+                <line x1="76" y1="60" x2="106" y2="60" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+            </g>
+            <circle cx="54" cy="60" r="20" fill="#050507" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="54" y="65" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle">0⭐</text>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-gift"></i> БЕСПЛАТНО</span>
+        <span class="game-name">РУЛЕТКА FREE</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge" id="lobbyRefBadge"><i class="fa-solid fa-user-group"></i> 0 / 3 друзей</div>
+            <button class="card-action-btn">КРУТИТЬ</button>
+        </div>
+    </div>
+</div>
             
             <!-- 1. РАКЕТА -->
             <div class="game-card-row" onclick="openRocketGame()">
