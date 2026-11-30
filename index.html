@@ -2037,37 +2037,119 @@
 </style>
 
             <!-- 2. РУЛЕТКА -->
-            <div class="game-card-row" onclick="openRouletteGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <defs>
-                            <radialGradient id="wheelHubMono" cx="35%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="50%" stop-color="#a1a1aa"/>
-                                <stop offset="100%" stop-color="#3f3f46"/>
-                            </radialGradient>
-                        </defs>
-                        <circle cx="46" cy="62" r="50" fill="#050507" stroke="#ffffff" stroke-width="4"/>
-                        <circle cx="46" cy="62" r="45" fill="#111216" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.35"/>
-                        <path d="M46 62 L46 17 A45 45 0 0 1 85 39 Z" fill="#ffffff"/>
-                        <path d="M46 62 L85 39 A45 45 0 0 1 85 85 Z" fill="#18181b"/>
-                        <path d="M46 62 L85 85 A45 45 0 0 1 46 107 Z" fill="#ffffff"/>
-                        <path d="M46 62 L46 107 A45 45 0 0 1 7 85 Z" fill="#18181b"/>
-                        <path d="M46 62 L7 85 A45 45 0 0 1 7 39 Z" fill="#ffffff"/>
-                        <path d="M46 62 L7 39 A45 45 0 0 1 46 17 Z" fill="#a1a1aa"/>
-                        <circle cx="46" cy="62" r="14" fill="#050507" stroke="#ffffff" stroke-width="2.5"/>
-                        <circle cx="46" cy="62" r="9" fill="url(#wheelHubMono)"/>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-dharmachakra"></i> КОЛЕСО УДАЧИ</span>
-                    <span class="game-name">РУЛЕТКА x14</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 612</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+           <!-- 2. РУЛЕТКА x14 -->
+<div class="game-card-row game-card-roulette" onclick="openRouletteGame()">
+    <div class="game-visual-left">
+        <div class="icon-blue-aura"></div>
+        <svg class="game-svg-icon roulette-svg" viewBox="0 0 120 120" fill="none">
+            <defs>
+                <linearGradient id="rouletteRimGrad" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fde68a"/>
+                    <stop offset="50%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+                <radialGradient id="rouletteHubGrad" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="55%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#64748b"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Вращающееся колесо без внешнего лишнего фона -->
+            <g class="roulette-wheel-group">
+                <circle cx="60" cy="60" r="46" fill="#0f172a" stroke="url(#rouletteRimGrad)" stroke-width="4.5"/>
+
+                <!-- 6 контрастных секторов -->
+                <path d="M60 60 L60 16 A44 44 0 0 1 98.1 38 Z" fill="#f8fafc"/>
+                <path d="M60 60 L98.1 38 A44 44 0 0 1 98.1 82 Z" fill="#1e293b"/>
+                <path d="M60 60 L98.1 82 A44 44 0 0 1 60 104 Z" fill="#f8fafc"/>
+                <path d="M60 60 L60 104 A44 44 0 0 1 21.9 82 Z" fill="#1e293b"/>
+                <path d="M60 60 L21.9 82 A44 44 0 0 1 21.9 38 Z" fill="#f8fafc"/>
+                <path d="M60 60 L21.9 38 A44 44 0 0 1 60 16 Z" fill="#f43f5e"/>
+
+                <!-- Тонкие разделители секторов -->
+                <line x1="60" y1="16" x2="60" y2="104" stroke="#090d16" stroke-width="1.5" opacity="0.55"/>
+                <line x1="21.9" y1="38" x2="98.1" y2="82" stroke="#090d16" stroke-width="1.5" opacity="0.55"/>
+                <line x1="98.1" y1="38" x2="21.9" y2="82" stroke="#090d16" stroke-width="1.5" opacity="0.55"/>
+
+                <!-- Центральный узел -->
+                <circle cx="60" cy="60" r="14" fill="#090d16" stroke="url(#rouletteRimGrad)" stroke-width="2.5"/>
+                <circle cx="60" cy="60" r="8.5" fill="url(#rouletteHubGrad)"/>
+            </g>
+
+            <!-- Верхний указатель -->
+            <path d="M60 18L54 7H66L60 18Z" fill="#fbbf24" stroke="#090d16" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-dharmachakra"></i> КОЛЕСО УДАЧИ</span>
+        <span class="game-name">РУЛЕТКА x14</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 612</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.game-card-roulette .game-visual-left {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.game-card-roulette .icon-blue-aura {
+    position: absolute;
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.52) 0%,
+        rgba(37, 99, 235, 0.25) 50%,
+        rgba(14, 165, 233, 0) 76%
+    );
+    filter: blur(13px);
+    pointer-events: none;
+    animation: rouletteAuraPulse 3.4s ease-in-out infinite;
+}
+
+.game-card-roulette .game-svg-icon {
+    position: relative;
+    z-index: 1;
+    width: 88px;
+    height: 88px;
+    overflow: visible;
+}
+
+.game-card-roulette .roulette-wheel-group {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rouletteSpin 12s linear infinite;
+}
+
+@keyframes rouletteSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rouletteAuraPulse {
+    0%, 100% {
+        transform: scale(0.93);
+        opacity: 0.74;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+</style>
 
             <!-- 3. МИНЫ СТАРС -->
             <div class="game-card-row" onclick="openMinesGame()">
