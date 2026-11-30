@@ -3924,25 +3924,78 @@
         <div class="mkt-glow mkt-glow-prem"></div>
         <svg class="mkt-svg mkt-svg-prem" viewBox="0 0 140 140" fill="none">
             <defs>
-                <!-- Фирменный градиент Telegram Premium (голубой -> фиолетовый -> розовый) -->
-                <linearGradient id="tgPremStarGrad" x1="20" y1="18" x2="120" y2="122" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#38bdf8"/>
-                    <stop offset="48%" stop-color="#8b5cf6"/>
-                    <stop offset="100%" stop-color="#ec4899"/>
+                <!-- Плавный диагональный градиент снизу-слева в верх-справо -->
+                <linearGradient id="tgPremExactGrad" x1="22" y1="118" x2="118" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#29b6f6"/>
+                    <stop offset="38%" stop-color="#6c63ff"/>
+                    <stop offset="72%" stop-color="#b44cff"/>
+                    <stop offset="100%" stop-color="#f046b8"/>
                 </linearGradient>
-                <!-- Внутренний блик -->
-                <linearGradient id="tgPremStarShine" x1="35" y1="22" x2="105" y2="108" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
-                    <stop offset="55%" stop-color="#e879f9" stop-opacity="0.18"/>
-                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                <!-- Мягкая подсветка по верхнему краю -->
+                <linearGradient id="tgPremTopGloss" x1="30" y1="18" x2="110" y2="95" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+                    <stop offset="60%" stop-color="#f5d0fe" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
                 </linearGradient>
             </defs>
 
             <g class="tg-prem-star-anim">
-                <!-- Звезда Telegram Premium -->
-                <path d="M70 16 L86.5 49.8 L123.8 55.2 L96.8 81.5 L103.2 118.7 L70 101.2 L36.8 118.7 L43.2 81.5 L16.2 55.2 L53.5 49.8 Z" fill="url(#tgPremStarGrad)" stroke="#f5d0fe" stroke-width="2" stroke-linejoin="round"/>
-                <!-- Мягкий объёмный блик внутри звезды -->
-                <path d="M70 22 L83.8 50.2 L115.2 54.8 L92.6 76.8 L98 108 L70 93.3 L42 108 L47.4 76.8 L24.8 54.8 L56.2 50.2 Z" fill="url(#tgPremStarShine)"/>
+                <!-- Звезда Telegram Premium с плавным изгибом лучей и скруглёнными краями -->
+                <path d="M68.5 18.5
+                         C71.8 18.2 74.6 20.1 76 23.1
+                         L88.2 48.8
+                         C89.2 50.9 91.2 52.3 93.5 52.7
+                         L121.4 56.9
+                         C124.7 57.4 126.9 60.5 126.3 63.8
+                         C125.9 65.8 124.6 67.5 122.8 68.4
+                         L98.8 80.2
+                         C96.7 81.2 95.5 83.4 95.8 85.7
+                         L100.4 114.2
+                         C100.9 117.5 98.5 120.5 95.2 120.8
+                         C93.2 121 91.2 120.2 89.8 118.8
+                         L73.2 101.8
+                         C71.5 100.1 68.8 100.1 67.1 101.8
+                         L46.4 119.4
+                         C43.8 121.6 39.9 121.2 37.8 118.5
+                         C36.6 116.9 36.2 114.9 36.7 113
+                         L44.2 86.2
+                         C44.9 83.7 43.9 81 41.8 79.5
+                         L19.4 63.8
+                         C16.6 61.9 16 58.1 17.9 55.3
+                         C19.1 53.6 21.1 52.6 23.2 52.7
+                         L53.8 53.8
+                         C56.2 53.9 58.4 52.6 59.5 50.4
+                         L64.3 23.1
+                         C64.9 20.5 66.5 18.7 68.5 18.5 Z"
+                      fill="url(#tgPremExactGrad)"/>
+
+                <path d="M68.5 18.5
+                         C71.8 18.2 74.6 20.1 76 23.1
+                         L88.2 48.8
+                         C89.2 50.9 91.2 52.3 93.5 52.7
+                         L121.4 56.9
+                         C124.7 57.4 126.9 60.5 126.3 63.8
+                         C125.9 65.8 124.6 67.5 122.8 68.4
+                         L98.8 80.2
+                         C96.7 81.2 95.5 83.4 95.8 85.7
+                         L100.4 114.2
+                         C100.9 117.5 98.5 120.5 95.2 120.8
+                         C93.2 121 91.2 120.2 89.8 118.8
+                         L73.2 101.8
+                         C71.5 100.1 68.8 100.1 67.1 101.8
+                         L46.4 119.4
+                         C43.8 121.6 39.9 121.2 37.8 118.5
+                         C36.6 116.9 36.2 114.9 36.7 113
+                         L44.2 86.2
+                         C44.9 83.7 43.9 81 41.8 79.5
+                         L19.4 63.8
+                         C16.6 61.9 16 58.1 17.9 55.3
+                         C19.1 53.6 21.1 52.6 23.2 52.7
+                         L53.8 53.8
+                         C56.2 53.9 58.4 52.6 59.5 50.4
+                         L64.3 23.1
+                         C64.9 20.5 66.5 18.7 68.5 18.5 Z"
+                      fill="url(#tgPremTopGloss)"/>
             </g>
         </svg>
     </div>
@@ -3977,14 +4030,14 @@
 /* Яркое градиентное свечение позади звезды Telegram Premium */
 .mkt-card-prem .mkt-glow-prem {
     position: absolute;
-    width: 120px;
-    height: 120px;
+    width: 122px;
+    height: 122px;
     border-radius: 50%;
     background: radial-gradient(
-        circle at 42% 45%,
-        rgba(168, 85, 247, 0.78) 0%,
-        rgba(56, 189, 248, 0.45) 48%,
-        rgba(236, 72, 153, 0.32) 70%,
+        circle at 45% 45%,
+        rgba(192, 132, 252, 0.82) 0%,
+        rgba(56, 189, 248, 0.52) 45%,
+        rgba(236, 72, 153, 0.36) 70%,
         rgba(37, 99, 235, 0) 88%
     );
     filter: blur(16px);
@@ -3996,8 +4049,8 @@
 .mkt-card-prem .mkt-svg-prem {
     position: relative;
     z-index: 1;
-    width: 102px;
-    height: 102px;
+    width: 104px;
+    height: 104px;
     overflow: visible;
 }
 
@@ -4026,10 +4079,10 @@
 
 @keyframes tgPremFloatAnim {
     0%, 100% {
-        transform: translateY(0px) rotate(-5deg) scale(0.98);
+        transform: translateY(0px) rotate(-4deg) scale(0.98);
     }
     50% {
-        transform: translateY(-4px) rotate(6deg) scale(1.06);
+        transform: translateY(-4px) rotate(5deg) scale(1.06);
     }
 }
 
@@ -4049,7 +4102,6 @@
     55%, 100% { left: 135%; }
 }
 </style>
-
                 <!-- 4. USDT -->
                 <div class="game-card-row" onclick="openMarketCategory('USDT')">
                     <div class="game-visual-left">
