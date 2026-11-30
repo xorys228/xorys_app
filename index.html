@@ -1808,28 +1808,40 @@
         </div>
         
         <div class="games-container">
-            <!-- Бесплатная рулетка за друзей -->
+    <!-- Бесплатная рулетка за друзей -->
+    <div class="game-card-row" onclick="openFreeRoulette()">
+        <div class="game-visual-left">
             <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-        <radialGradient id="freeBg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#1e3a8a"/>
-            <stop offset="100%" stop-color="#090d1a"/>
-        </radialGradient>
-        <linearGradient id="goldStar" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="50%" stop-color="#facc15"/>
-            <stop offset="100%" stop-color="#d97706"/>
-        </linearGradient>
-    </defs>
-    <circle cx="50" cy="50" r="42" fill="url(#freeBg)" stroke="#38bdf8" stroke-width="3"/>
-    <g class="anim-spin-slow">
-        <circle cx="50" cy="50" r="34" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="10 7"/>
-    </g>
-    <circle cx="50" cy="50" r="22" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
-    <polygon points="50,36 54.3,44.8 64,46.2 57,53 58.6,62.6 50,58.1 41.4,62.6 43,53 36,46.2 45.7,44.8"
-             fill="url(#goldStar)" class="anim-pulse-star"/>
-    <polygon points="50,5 45,14 55,14" fill="#facc15"/>
-</svg>
+                <defs>
+                    <radialGradient id="freeBg" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#1e3a8a"/>
+                        <stop offset="100%" stop-color="#090d1a"/>
+                    </radialGradient>
+                    <linearGradient id="goldStar" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="50%" stop-color="#facc15"/>
+                        <stop offset="100%" stop-color="#d97706"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="42" fill="url(#freeBg)" stroke="#38bdf8" stroke-width="3"/>
+                <g class="anim-spin-slow">
+                    <circle cx="50" cy="50" r="34" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="10 7"/>
+                </g>
+                <circle cx="50" cy="50" r="22" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+                <polygon points="50,36 54.3,44.8 64,46.2 57,53 58.6,62.6 50,58.1 41.4,62.6 43,53 36,46.2 45.7,44.8"
+                         fill="url(#goldStar)" class="anim-pulse-star"/>
+                <polygon points="50,5 45,14 55,14" fill="#facc15"/>
+            </svg>
+        </div>
+        <div class="game-info-right">
+            <div class="game-category-tag"><i class="fa-solid fa-gift"></i> БЕСПЛАТНО</div>
+            <div class="game-name">РУЛЕТКА FREE</div>
+            <div class="game-bottom-bar">
+                <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 0 / 3 друзей</div>
+                <button class="card-action-btn" type="button">КРУТИТЬ</button>
+            </div>
+        </div>
+    </div>
             
             <!-- 1. РАКЕТА -->
             <div class="game-card-row" onclick="openRocketGame()">
