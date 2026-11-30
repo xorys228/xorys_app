@@ -1670,6 +1670,109 @@
     }
     .btn-cashout-fish:active { transform: scale(0.97); }
     .btn-cashout-fish:disabled { opacity: 0.45; cursor: not-allowed; }
+     <style>
+  .game-icons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 560px;
+    padding: 16px;
+  }
+
+  .game-icon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 14px;
+    border-radius: 18px;
+    background: rgba(14, 20, 38, 0.55);
+    border: 1px solid rgba(96, 165, 250, 0.16);
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .game-icon-svg {
+    width: 96px;
+    height: 96px;
+    overflow: visible;
+  }
+
+  /* 1. Рулетка — плавное вращение колеса */
+  .anim-roulette {
+    transform-origin: 48px 48px;
+    animation: spinSlow 7s linear infinite;
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* 2. Мины — мягкий пульс заряда */
+  .anim-mine-pulse {
+    transform-origin: 48px 50px;
+    animation: gentlePulse 2.4s ease-in-out infinite;
+  }
+  @keyframes gentlePulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+
+  /* 3. Ракета — лёгкий подъём и покачивание */
+  .anim-rocket {
+    transform-origin: 48px 48px;
+    animation: rocketFloat 2.6s ease-in-out infinite;
+  }
+  .anim-flame {
+    transform-origin: 48px 66px;
+    animation: flameFlicker 0.45s ease-in-out infinite alternate;
+  }
+  @keyframes rocketFloat {
+    0%, 100% { transform: translateY(2px) rotate(-2deg); }
+    50% { transform: translateY(-4px) rotate(2deg); }
+  }
+  @keyframes flameFlicker {
+    from { transform: scaleY(0.85); opacity: 0.75; }
+    to { transform: scaleY(1.15); opacity: 1; }
+  }
+
+  /* 4. Плинко — падение и отскок шарика */
+  .anim-plinko-ball {
+    animation: plinkoDrop 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes plinkoDrop {
+    0% { transform: translate(0px, -6px); opacity: 0; }
+    15% { opacity: 1; }
+    45% { transform: translate(-12px, 24px); }
+    75% { transform: translate(10px, 50px); }
+    95% { transform: translate(0px, 68px); opacity: 1; }
+    100% { transform: translate(0px, 72px); opacity: 0; }
+  }
+
+  /* 5. Монета — плавный разворот по горизонтали */
+  .anim-coin {
+    transform-origin: 48px 48px;
+    animation: coinFlip 3s ease-in-out infinite;
+  }
+  @keyframes coinFlip {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.35); }
+  }
+
+  /* 6. Рыбалка — покачивание поплавка */
+  .anim-bobber {
+    transform-origin: 48px 46px;
+    animation: bobberWave 2.4s ease-in-out infinite;
+  }
+  @keyframes bobberWave {
+    0%, 100% { transform: translateY(0px) rotate(-4deg); }
+    50% { transform: translateY(4px) rotate(4deg); }
+  }
 </style>
 </head>
 <body>
