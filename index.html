@@ -1907,55 +1907,86 @@
 </div>
             
             <!-- 1. РАКЕТА -->
+<!-- 1. РАКЕТА -->
 <div class="game-card-row" onclick="openRocketGame()">
     <div class="game-visual-left">
         <svg viewBox="0 0 120 120" fill="none">
             <defs>
-                <radialGradient id="rocketBlueGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
-                    <stop offset="55%" stop-color="#2563eb" stop-opacity="0.22"/>
+                <!-- Мягкое анимированное свечение позади ракеты (голубой + фиолетовый) -->
+                <radialGradient id="rocketAuraGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+                    <stop offset="55%" stop-color="#818cf8" stop-opacity="0.16"/>
                     <stop offset="100%" stop-color="#06070d" stop-opacity="0"/>
                 </radialGradient>
-                <linearGradient id="rocketBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <!-- Корпус ракеты -->
+                <linearGradient id="rocketHullGrad" x1="25%" y1="15%" x2="80%" y2="85%">
                     <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="100%" stop-color="#93c5fd"/>
+                    <stop offset="65%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#94a3b8"/>
+                </linearGradient>
+                <!-- Нос и плавники (кораллово-красный акцент) -->
+                <linearGradient id="rocketAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fb7185"/>
+                    <stop offset="100%" stop-color="#e11d48"/>
+                </linearGradient>
+                <!-- Огонь из сопла (оранжевый -> жёлтый) -->
+                <linearGradient id="rocketFlameGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="50%" stop-color="#fb923c"/>
+                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0.2"/>
                 </linearGradient>
             </defs>
             <style>
-                .rk-aura {
+                .rk-back-glow {
                     transform-origin: 54px 60px;
-                    animation: rkAuraPulse 3.2s ease-in-out infinite;
+                    animation: rkGlowAnim 3.4s ease-in-out infinite;
                 }
-                .rk-craft {
-                    transform-origin: 54px 60px;
-                    animation: rkFly 2.4s ease-in-out infinite;
+                .rk-ship {
+                    transform-origin: 58px 56px;
+                    animation: rkShipAnim 2.2s ease-in-out infinite;
                 }
-                .rk-plume {
-                    transform-origin: 42px 72px;
-                    animation: rkPlumePulse 0.45s ease-in-out infinite alternate;
+                .rk-flame {
+                    transform-origin: 41px 73px;
+                    animation: rkFlameAnim 0.35s ease-in-out infinite alternate;
                 }
-                @keyframes rkAuraPulse {
-                    0%, 100% { transform: scale(0.92); opacity: 0.72; }
-                    50% { transform: scale(1.1); opacity: 1; }
+                @keyframes rkGlowAnim {
+                    0%, 100% { transform: scale(0.92); opacity: 0.78; }
+                    50% { transform: scale(1.12); opacity: 1; }
                 }
-                @keyframes rkFly {
+                @keyframes rkShipAnim {
                     0%, 100% { transform: translate(0px, 2px); }
                     50% { transform: translate(4px, -4px); }
                 }
-                @keyframes rkPlumePulse {
-                    from { transform: scale(0.86); opacity: 0.75; }
-                    to { transform: scale(1.14); opacity: 1; }
+                @keyframes rkFlameAnim {
+                    0% { transform: scale(0.84); opacity: 0.85; }
+                    100% { transform: scale(1.18); opacity: 1; }
                 }
             </style>
 
-            <circle class="rk-aura" cx="54" cy="60" r="56" fill="url(#rocketBlueGlow)"/>
+            <!-- Свечение позади ракеты -->
+            <circle class="rk-back-glow" cx="54" cy="60" r="56" fill="url(#rocketAuraGrad)"/>
 
-            <g class="rk-craft">
-                <path class="rk-plume" d="M36 74L25 91L44 82Z" fill="#38bdf8"/>
-                <path d="M54 22C68 24 80 36 82 50C72 62 58 68 44 68L36 60C36 46 42 32 54 22Z" fill="url(#rocketBodyGrad)" stroke="#e0f2fe" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M44 68L34 78L36 60Z" fill="#3b82f6"/>
-                <path d="M66 56L76 66L82 50Z" fill="#3b82f6"/>
-                <circle cx="60" cy="44" r="7" fill="#090d1a" stroke="#38bdf8" stroke-width="2.5"/>
+            <g class="rk-ship">
+                <!-- Огонь -->
+                <path class="rk-flame" d="M41 73C35 80 24 92 17 97C26 95 36 90 45 83C48 80 45 75 41 73Z" fill="url(#rocketFlameGrad)"/>
+                <path class="rk-flame" d="M42 74C37 79 30 86 25 89C31 88 38 84 44 79Z" fill="#fef08a"/>
+
+                <!-- Левый и правый плавники -->
+                <path d="M45 64L28 60L37 72Z" fill="url(#rocketAccentGrad)"/>
+                <path d="M50 69L54 86L42 77Z" fill="url(#rocketAccentGrad)"/>
+
+                <!-- Основной корпус ракеты -->
+                <path d="M41 73L66 48C77 37 85 26 88 20C82 23 71 31 60 42L35 67L41 73Z" fill="url(#rocketHullGrad)"/>
+
+                <!-- Красный нос -->
+                <path d="M74 34C81 27 86 22 88 20C86 22 81 27 74 34ZM88 20C82 23 73 29 66 36L78 48C85 41 91 32 88 20Z" fill="url(#rocketAccentGrad)"/>
+
+                <!-- Иллюминатор -->
+                <circle cx="67" cy="41" r="7.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                <circle cx="65" cy="39" r="2.2" fill="#e0f2fe"/>
+
+                <!-- Сопло -->
+                <path d="M35 67L41 73L37 77L31 71Z" fill="#64748b"/>
             </g>
         </svg>
     </div>
