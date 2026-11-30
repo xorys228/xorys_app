@@ -7441,19 +7441,25 @@ function pushLiveFeedEvent({ type = 'game', textHtml = '' }) {
     if (liveFeedQueue.length > 25) liveFeedQueue.length = 25;
 }
 
+let liveFeedCursor = 0;
+
 function getNextLiveFeedItem() {
     if (liveFeedQueue.length > 0) {
         return liveFeedQueue.shift();
     }
 
-    const demoEvents = [
+    const orderedEvents = [
         { type: 'ИГРА', textHtml: '<strong>@telegram_star</strong> забрал <strong>50 ★</strong> в «ОРЁЛ И РЕШКА»' },
         { type: 'МАРКЕТ', textHtml: 'Оформлен номер <strong>+7</strong> за <strong>199 ★</strong>' },
         { type: 'ИГРА', textHtml: 'Успешный вывод на <strong>x3.2</strong> в «РАКЕТЕ»' },
-        { type: 'МАРКЕТ', textHtml: 'Выдан виртуальный номер <strong>+1</strong> (<strong>50 ★</strong>)' }
+        { type: 'МАРКЕТ', textHtml: 'Выдан виртуальный номер <strong>+1</strong> (<strong>50 ★</strong>)' },
+        { type: 'ИГРА', textHtml: '<strong>@crypto_king</strong> выиграл <strong>250 ★</strong> в «РАКЕТЕ»' },
+        { type: 'МАРКЕТ', textHtml: 'Оформлен номер <strong>+380</strong> в маркете' }
     ];
 
-    return demoEvents[Math.floor(Math.random() * demoEvents.length)];
+    const item = orderedEvents[liveFeedCursor % orderedEvents.length];
+    liveFeedCursor += 1;
+    return item;
 }
 
 function renderStyledLiveFeed(containerId, item) {
