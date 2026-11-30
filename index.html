@@ -1919,155 +1919,264 @@
     </div>
 </div>
 
-            <!-- 2. РУЛЕТКА -->
-            <div class="game-card-row" onclick="openRouletteGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <defs>
-                            <radialGradient id="wheelHubMono" cx="35%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="50%" stop-color="#a1a1aa"/>
-                                <stop offset="100%" stop-color="#3f3f46"/>
-                            </radialGradient>
-                        </defs>
-                        <circle cx="46" cy="62" r="50" fill="#050507" stroke="#ffffff" stroke-width="4"/>
-                        <circle cx="46" cy="62" r="45" fill="#111216" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.35"/>
-                        <path d="M46 62 L46 17 A45 45 0 0 1 85 39 Z" fill="#ffffff"/>
-                        <path d="M46 62 L85 39 A45 45 0 0 1 85 85 Z" fill="#18181b"/>
-                        <path d="M46 62 L85 85 A45 45 0 0 1 46 107 Z" fill="#ffffff"/>
-                        <path d="M46 62 L46 107 A45 45 0 0 1 7 85 Z" fill="#18181b"/>
-                        <path d="M46 62 L7 85 A45 45 0 0 1 7 39 Z" fill="#ffffff"/>
-                        <path d="M46 62 L7 39 A45 45 0 0 1 46 17 Z" fill="#a1a1aa"/>
-                        <circle cx="46" cy="62" r="14" fill="#050507" stroke="#ffffff" stroke-width="2.5"/>
-                        <circle cx="46" cy="62" r="9" fill="url(#wheelHubMono)"/>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-dharmachakra"></i> КОЛЕСО УДАЧИ</span>
-                    <span class="game-name">РУЛЕТКА x14</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 612</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+            <!-- РУЛЕТКА x14 -->
+<div class="game-card-row" onclick="openRouletteGame()">
+    <div class="game-visual-left">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="rouletteAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+                    <stop offset="55%" stop-color="#ef4444" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="wheelHubGold" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="55%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#92400e"/>
+                </radialGradient>
+            </defs>
 
-            <!-- 3. МИНЫ СТАРС -->
-            <div class="game-card-row" onclick="openMinesGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <rect x="6" y="16" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="36" y="16" width="26" height="26" rx="7" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
-                        <rect x="66" y="16" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="6" y="46" width="26" height="26" rx="7" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
-                        <rect x="36" y="46" width="26" height="26" rx="7" fill="#090a0d" stroke="#ffffff" stroke-width="2"/>
-                        <rect x="66" y="46" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="6" y="76" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="36" y="76" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="66" y="76" width="26" height="26" rx="7" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
-                        <circle cx="49" cy="59" r="9" fill="#ffffff"/>
-                        <circle cx="49" cy="59" r="3.5" fill="#050507" stroke="#a1a1aa" stroke-width="2"/>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-bomb"></i> САПЕР</span>
-                    <span class="game-name">МИНЫ СТАРС</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 489</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+            <circle cx="52" cy="60" r="52" fill="url(#rouletteAura)"/>
 
-            <!-- 4. ПЛИНКО x15 -->
-            <div class="game-card-row" onclick="openPlinkoGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <circle cx="48" cy="24" r="3" fill="#ffffff"/>
-                        <circle cx="38" cy="38" r="3" fill="#ffffff"/>
-                        <circle cx="58" cy="38" r="3" fill="#ffffff"/>
-                        <circle cx="28" cy="52" r="3" fill="#ffffff"/>
-                        <circle cx="48" cy="52" r="3" fill="#a1a1aa"/>
-                        <circle cx="68" cy="52" r="3" fill="#ffffff"/>
-                        <path d="M48 12 L58 38 L58 66 L74 88" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="3 3"/>
-                        <circle cx="74" cy="85" r="7.5" fill="#ffffff" stroke="#050507" stroke-width="2"/>
-                        <rect x="6" y="96" width="22" height="14" rx="4" fill="#ffffff"/>
-                        <text x="17" y="106" fill="#050507" font-size="8" font-weight="900" text-anchor="middle">x15</text>
-                        <rect x="32" y="96" width="22" height="14" rx="4" fill="#18181b" stroke="#ffffff" stroke-width="1"/>
-                        <text x="43" y="106" fill="#ffffff" font-size="8" font-weight="900" text-anchor="middle">x1.2</text>
-                        <rect x="58" y="96" width="22" height="14" rx="4" fill="#ffffff"/>
-                        <text x="69" y="106" fill="#050507" font-size="8" font-weight="900" text-anchor="middle">x15</text>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-circle-dot"></i> АРКАДА</span>
-                    <span class="game-name">ПЛИНКО x15</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 820</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+            <g style="transform-origin: 52px 60px; animation: iconSpinSlow 10s linear infinite;">
+                <circle cx="52" cy="60" r="44" fill="#090d1a" stroke="#fbbf24" stroke-width="3.5"/>
+                <path d="M52 60 L52 18 A42 42 0 0 1 88.4 39 Z" fill="#ef4444"/>
+                <path d="M52 60 L88.4 39 A42 42 0 0 1 88.4 81 Z" fill="#1e293b"/>
+                <path d="M52 60 L88.4 81 A42 42 0 0 1 52 102 Z" fill="#ef4444"/>
+                <path d="M52 60 L52 102 A42 42 0 0 1 15.6 81 Z" fill="#1e293b"/>
+                <path d="M52 60 L15.6 81 A42 42 0 0 1 15.6 39 Z" fill="#ef4444"/>
+                <path d="M52 60 L15.6 39 A42 42 0 0 1 52 18 Z" fill="#10b981"/>
+                <circle cx="52" cy="60" r="41" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            </g>
 
-            <!-- 5. ОРЕЛ И РЕШКА 3D -->
-            <div class="game-card-row" onclick="openCoinflipGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <defs>
-                            <radialGradient id="darkCoinMono" cx="30%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#52525b"/>
-                                <stop offset="55%" stop-color="#27272a"/>
-                                <stop offset="100%" stop-color="#09090b"/>
-                            </radialGradient>
-                            <radialGradient id="whiteCoinMono" cx="30%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="70%" stop-color="#e4e4e7"/>
-                                <stop offset="100%" stop-color="#a1a1aa"/>
-                            </radialGradient>
-                        </defs>
-                        <circle cx="34" cy="48" r="28" fill="#050507" stroke="#a1a1aa" stroke-width="3.5"/>
-                        <circle cx="34" cy="48" r="22" fill="url(#darkCoinMono)"/>
-                        <circle cx="62" cy="72" r="30" fill="#050507" stroke="#ffffff" stroke-width="3.5"/>
-                        <circle cx="62" cy="72" r="24" fill="url(#whiteCoinMono)" stroke="#52525b" stroke-width="2"/>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-coins"></i> 50 / 50 ШАНС</span>
-                    <span class="game-name">ОРЕЛ И РЕШКА 3D</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 254</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
-
-           <!-- 6. ICE FISHING -->
-            <div class="game-card-row" onclick="openFishingGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <circle cx="46" cy="62" r="48" fill="#0c4a6e" stroke="#38bdf8" stroke-width="3.5"/>
-                        <path d="M46 62 L46 14 A48 48 0 0 1 94 62 Z" fill="#0284c7"/>
-                        <path d="M46 62 L7 85 A48 48 0 0 1 46 14 Z" fill="#e0f2fe"/>
-                        <path d="M22 86 C26 52 52 24 84 22" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M84 22 L84 44 C84 49 77 49 77 44" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M34 66 C44 54 62 54 72 66 C62 78 44 78 34 66 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
-                        <polygon points="70,66 82,58 82,74" fill="#dc2626"/>
-                        <circle cx="43" cy="64" r="2.5" fill="#ffffff"/>
-                        <path d="M46 82 C54 73 68 73 76 82 C68 91 54 91 46 82 Z" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
-                        <polygon points="75,82 84,76 84,88" fill="#eab308"/>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-fish"></i> ЛАЙВ-ШОУ</span>
-                    <span class="game-name">ICE FISHING</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 415</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+            <circle cx="52" cy="60" r="14" fill="#090d1a" stroke="#fef08a" stroke-width="2.5"/>
+            <circle cx="52" cy="60" r="8.5" fill="url(#wheelHubGold)" style="animation: iconPulseGlow 2.2s ease-in-out infinite; transform-origin: 52px 60px;"/>
+            <polygon points="52,8 46,18 58,18" fill="#facc15"/>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-dharmachakra"></i> КОЛЕСО УДАЧИ</span>
+        <span class="game-name">РУЛЕТКА x14</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 612</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
         </div>
     </div>
+</div>
+
+            <!-- МИНЫ СТАРС -->
+<div class="game-card-row" onclick="openMinesGame()">
+    <div class="game-visual-left">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="minesAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#facc15" stop-opacity="0.28"/>
+                    <stop offset="60%" stop-color="#ef4444" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="bombSphere" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#475569"/>
+                    <stop offset="55%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#090d16"/>
+                </radialGradient>
+            </defs>
+
+            <circle cx="54" cy="60" r="52" fill="url(#minesAura)"/>
+
+            <!-- Ряд 1 -->
+            <rect x="10" y="18" width="25" height="25" rx="7" fill="#111827" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <rect x="39" y="18" width="25" height="25" rx="7" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+            <polygon points="51.5,23 53.8,27.8 59,28.5 55.2,32.2 56.2,37.4 51.5,35 46.8,37.4 47.8,32.2 44,28.5 49.2,27.8" fill="#78350f"/>
+            <rect x="68" y="18" width="25" height="25" rx="7" fill="#111827" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+            <!-- Ряд 2 -->
+            <rect x="10" y="47" width="25" height="25" rx="7" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
+            <polygon points="22.5,52 24.8,56.8 30,57.5 26.2,61.2 27.2,66.4 22.5,64 17.8,66.4 18.8,61.2 15,57.5 20.2,56.8" fill="#082f49"/>
+
+            <!-- Центральная клетка с бомбой -->
+            <rect x="39" y="47" width="25" height="25" rx="7" fill="#1e1b4b" stroke="#f87171" stroke-width="2"/>
+            <g style="transform-origin: 54px 61px; animation: iconPulseGlow 2.2s ease-in-out infinite;">
+                <path d="M58 51 Q63 45 68 47" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="69" cy="47" r="3" fill="#f97316"/>
+                <circle cx="53" cy="61" r="10.5" fill="url(#bombSphere)" stroke="#f87171" stroke-width="1.6"/>
+                <circle cx="49.5" cy="57.5" r="3" fill="#94a3b8" opacity="0.65"/>
+            </g>
+
+            <rect x="68" y="47" width="25" height="25" rx="7" fill="#111827" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+            <!-- Ряд 3 -->
+            <rect x="10" y="76" width="25" height="25" rx="7" fill="#111827" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <rect x="39" y="76" width="25" height="25" rx="7" fill="#111827" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <rect x="68" y="76" width="25" height="25" rx="7" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+            <polygon points="80.5,81 82.8,85.8 88,86.5 84.2,90.2 85.2,95.4 80.5,93 75.8,95.4 76.8,90.2 73,86.5 78.2,85.8" fill="#78350f"/>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-bomb"></i> САПЕР</span>
+        <span class="game-name">МИНЫ СТАРС</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 489</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
+
+           <!-- ПЛИНКО x15 -->
+<div class="game-card-row" onclick="openPlinkoGame()">
+    <div class="game-visual-left">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="plinkoAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ec4899" stop-opacity="0.32"/>
+                    <stop offset="60%" stop-color="#a855f7" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <circle cx="52" cy="60" r="52" fill="url(#plinkoAura)"/>
+
+            <!-- Пины -->
+            <circle cx="50" cy="24" r="3.4" fill="#38bdf8"/>
+            <circle cx="39" cy="38" r="3.4" fill="#a855f7"/>
+            <circle cx="61" cy="38" r="3.4" fill="#a855f7"/>
+            <circle cx="28" cy="52" r="3.4" fill="#38bdf8"/>
+            <circle cx="50" cy="52" r="3.4" fill="#facc15"/>
+            <circle cx="72" cy="52" r="3.4" fill="#38bdf8"/>
+            <circle cx="39" cy="66" r="3.4" fill="#ec4899"/>
+            <circle cx="61" cy="66" r="3.4" fill="#ec4899"/>
+
+            <!-- Траектория и падающий шарик -->
+            <path d="M50 14 L61 38 L50 52 L64 68 L74 84" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
+            <circle cx="50" cy="28" r="6.5" fill="#ec4899" stroke="#fbcfe8" stroke-width="2" style="animation: iconPlinkoDrop 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;"/>
+
+            <!-- Слоты снизу -->
+            <rect x="8" y="94" width="24" height="15" rx="4.5" fill="#ef4444"/>
+            <text x="20" y="104.5" fill="#ffffff" font-size="8" font-weight="900" text-anchor="middle">x15</text>
+
+            <rect x="37" y="94" width="26" height="15" rx="4.5" fill="#f59e0b"/>
+            <text x="50" y="104.5" fill="#ffffff" font-size="8" font-weight="900" text-anchor="middle">x1.2</text>
+
+            <rect x="68" y="94" width="24" height="15" rx="4.5" fill="#ef4444"/>
+            <text x="80" y="104.5" fill="#ffffff" font-size="8" font-weight="900" text-anchor="middle">x15</text>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-circle-dot"></i> АРКАДА</span>
+        <span class="game-name">ПЛИНКО x15</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 820</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
+
+            <!-- 5. ОРЕЛ И РЕШКА 3D -->
+<div class="game-card-row" onclick="openCoinflipGame()">
+    <div class="game-visual-left">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="coinAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#facc15" stop-opacity="0.32"/>
+                    <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="silverCoin3D" cx="30%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="55%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                </radialGradient>
+                <radialGradient id="goldCoin3D" cx="30%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="55%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#92400e"/>
+                </radialGradient>
+            </defs>
+
+            <circle cx="52" cy="60" r="52" fill="url(#coinAura)"/>
+
+            <!-- Задняя серебряная монета -->
+            <g style="transform-origin: 36px 46px; animation: iconCoinFlip 2.5s ease-in-out infinite 1.1s;">
+                <circle cx="36" cy="46" r="25" fill="url(#silverCoin3D)" stroke="#f8fafc" stroke-width="3"/>
+                <circle cx="36" cy="46" r="19" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+                <polygon points="36,34 39.2,40.5 46.5,41.5 41.2,46.6 42.5,53.8 36,50.4 29.5,53.8 30.8,46.6 25.5,41.5 32.8,40.5" fill="#334155"/>
+            </g>
+
+            <!-- Передняя золотая монета -->
+            <g style="transform-origin: 64px 72px; animation: iconCoinFlip 2.5s ease-in-out infinite;">
+                <circle cx="64" cy="72" r="28" fill="url(#goldCoin3D)" stroke="#fef9c3" stroke-width="3.2"/>
+                <circle cx="64" cy="72" r="21.5" stroke="#92400e" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+                <path d="M52 79H76L73.5 64L67.5 70L64 62L60.5 70L54.5 64L52 79Z" fill="#78350f"/>
+            </g>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-coins"></i> 50 / 50 ШАНС</span>
+        <span class="game-name">ОРЕЛ И РЕШКА 3D</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 254</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
+
+<!-- 6. ICE FISHING -->
+<div class="game-card-row" onclick="openFishingGame()">
+    <div class="game-visual-left">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="fishingAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+                    <stop offset="60%" stop-color="#10b981" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="iceWaterGrad" x1="52" y1="54" x2="52" y2="104" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0ea5e9"/>
+                    <stop offset="100%" stop-color="#082f49"/>
+                </linearGradient>
+                <linearGradient id="iceTopGrad" x1="16" y1="16" x2="88" y2="56" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e0f2fe"/>
+                    <stop offset="100%" stop-color="#7dd3fc"/>
+                </linearGradient>
+            </defs>
+
+            <circle cx="52" cy="60" r="52" fill="url(#fishingAura)"/>
+
+            <!-- Лёд и вода без тёмного круглого фона -->
+            <path d="M14 54 C28 46 44 60 60 52 C74 45 86 52 92 54 L92 94 C78 106 32 106 14 92 Z" fill="url(#iceWaterGrad)"/>
+            <path d="M12 52 L34 26 L56 44 L78 24 L92 50 C80 54 66 47 52 53 C38 59 24 49 12 52 Z" fill="url(#iceTopGrad)" stroke="#ffffff" stroke-width="1.5"/>
+
+            <!-- Удочка и леска с золотым крючком -->
+            <path d="M20 88 C26 52 52 24 84 20" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <g style="transform-origin: 84px 34px; animation: iconHookBob 2s ease-in-out infinite;">
+                <line x1="84" y1="20" x2="84" y2="44" stroke="#e0f2fe" stroke-width="1.8"/>
+                <path d="M84 44 L84 52 C84 57 77 57 77 52 L77 49" stroke="#facc15" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+
+            <!-- Красная рыбка -->
+            <g style="animation: iconFishSwim 2.6s ease-in-out infinite;">
+                <path d="M32 68 C42 56 60 56 70 68 C60 80 42 80 32 68 Z" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>
+                <polygon points="68,68 81,59 81,77" fill="#dc2626"/>
+                <circle cx="40" cy="66" r="2.2" fill="#ffffff"/>
+                <circle cx="40.5" cy="66" r="1" fill="#090d1a"/>
+            </g>
+
+            <!-- Жёлтая рыбка -->
+            <g style="animation: iconFishSwim 3.1s ease-in-out infinite reverse;">
+                <path d="M44 86 C52 77 66 77 74 86 C66 95 52 95 44 86 Z" fill="#facc15" stroke="#fef08a" stroke-width="1.4"/>
+                <polygon points="73,86 83,80 83,92" fill="#eab308"/>
+                <circle cx="51" cy="84.5" r="1.8" fill="#422006"/>
+            </g>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-fish"></i> ЛАЙВ-ШОУ</span>
+        <span class="game-name">ICE FISHING</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 415</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
 <!-- ЭКРАН ИГРЫ "РАКЕТА" -->
     <div id="rocketGamePage" class="page">
         <div class="rg-header">
