@@ -1659,6 +1659,96 @@
     }
     .btn-cashout-fish:active { transform: scale(0.97); }
     .btn-cashout-fish:disabled { opacity: 0.45; cursor: not-allowed; }
+     
+     /* --- АНИМАЦИИ ДЛЯ РАЗНОЦВЕТНЫХ ИКОНОК КАРТОЧЕК --- */
+@keyframes iconSpinSlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes iconSpinReverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes iconPulseGlow {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.07); filter: brightness(1.22); }
+}
+
+@keyframes iconRocketFly {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(3px, -4px) rotate(2deg); }
+}
+
+@keyframes iconPlinkoDrop {
+    0% { transform: translate(0px, 0px); opacity: 1; }
+    35% { transform: translate(-5px, 11px); }
+    70% { transform: translate(6px, 22px); }
+    90% { transform: translate(11px, 32px); opacity: 1; }
+    100% { transform: translate(11px, 34px); opacity: 0; }
+}
+
+@keyframes iconCoinFlip {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-4px) scale(1.05); }
+}
+
+@keyframes iconFishSwim {
+    0%, 100% { transform: translateX(0px) rotate(0deg); }
+    50% { transform: translateX(4px) rotate(-2deg); }
+}
+
+@keyframes iconHookBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(3.5px); }
+}
+
+.anim-spin-slow {
+    transform-origin: 50px 50px;
+    animation: iconSpinSlow 9s linear infinite;
+}
+
+.anim-spin-rev {
+    transform-origin: 50px 50px;
+    animation: iconSpinReverse 12s linear infinite;
+}
+
+.anim-pulse-star {
+    transform-origin: 50px 50px;
+    animation: iconPulseGlow 2.2s ease-in-out infinite;
+}
+
+.anim-rocket-bob {
+    transform-origin: 50px 50px;
+    animation: iconRocketFly 2s ease-in-out infinite;
+}
+
+.anim-plinko-ball {
+    animation: iconPlinkoDrop 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.anim-coin-front {
+    transform-origin: 58px 58px;
+    animation: iconCoinFlip 2.4s ease-in-out infinite;
+}
+
+.anim-coin-back {
+    transform-origin: 38px 40px;
+    animation: iconCoinFlip 2.4s ease-in-out infinite 1.2s;
+}
+
+.anim-fish-1 {
+    animation: iconFishSwim 2.6s ease-in-out infinite;
+}
+
+.anim-fish-2 {
+    animation: iconFishSwim 3.1s ease-in-out infinite reverse;
+}
+
+.anim-hook {
+    animation: iconHookBob 2s ease-in-out infinite;
+}
 </style>
 </head>
 <body>
@@ -1719,24 +1809,27 @@
         
         <div class="games-container">
             <!-- Бесплатная рулетка за друзей -->
-            <div class="game-card-row" onclick="openRefRouletteGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <circle cx="46" cy="62" r="50" fill="#050507" stroke="#ffffff" stroke-width="4"/>
-                        <circle cx="46" cy="62" r="45" fill="#111216" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.35"/>
-                        <circle cx="46" cy="62" r="18" fill="#050507" stroke="#ffffff" stroke-width="2.5"/>
-                        <text x="46" y="66" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle">0⭐️</text>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-gift"></i> БЕСПЛАТНО</span>
-                    <span class="game-name">РУЛЕТКА FREE</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge" id="lobbyRefBadge"><i class="fa-solid fa-user-group"></i> 0 / 3 друзей</div>
-                        <button class="card-action-btn">КРУТИТЬ</button>
-                    </div>
-                </div>
-            </div>
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <radialGradient id="freeBg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="100%" stop-color="#090d1a"/>
+        </radialGradient>
+        <linearGradient id="goldStar" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="42" fill="url(#freeBg)" stroke="#38bdf8" stroke-width="3"/>
+    <g class="anim-spin-slow">
+        <circle cx="50" cy="50" r="34" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="10 7"/>
+    </g>
+    <circle cx="50" cy="50" r="22" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+    <polygon points="50,36 54.3,44.8 64,46.2 57,53 58.6,62.6 50,58.1 41.4,62.6 43,53 36,46.2 45.7,44.8"
+             fill="url(#goldStar)" class="anim-pulse-star"/>
+    <polygon points="50,5 45,14 55,14" fill="#facc15"/>
+</svg>
             
             <!-- 1. РАКЕТА -->
             <div class="game-card-row" onclick="openRocketGame()">
