@@ -3643,35 +3643,136 @@
         <div id="marketMainView">
             <div class="games-container">
                 <!-- 1. НОМЕРА -->
-                <div class="game-card-row" onclick="openMarketCategory('НОМЕРА')">
-                    <div class="game-visual-left">
-                        <svg viewBox="0 0 120 120" fill="none">
-                            <defs>
-                                <linearGradient id="simBodyMono" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#ffffff"/>
-                                    <stop offset="65%" stop-color="#d4d4d8"/>
-                                    <stop offset="100%" stop-color="#71717a"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M22 20 C22 15 26 11 31 11 H64 L86 33 V98 C86 103 82 107 77 107 H31 C26 107 22 103 22 98 Z" fill="url(#simBodyMono)" stroke="#050507" stroke-width="2.5"/>
-                            <rect x="33" y="45" width="42" height="48" rx="7" fill="#090a0d" stroke="#52525b" stroke-width="2"/>
-                            <line x1="47" y1="45" x2="47" y2="93" stroke="#52525b" stroke-width="1.5"/>
-                            <line x1="61" y1="45" x2="61" y2="93" stroke="#52525b" stroke-width="1.5"/>
-                            <line x1="33" y1="61" x2="75" y2="61" stroke="#52525b" stroke-width="1.5"/>
-                            <line x1="33" y1="77" x2="75" y2="77" stroke="#52525b" stroke-width="1.5"/>
-                            <rect x="28" y="22" width="46" height="16" rx="5" fill="#050507"/>
-                            <text x="51" y="33" fill="#ffffff" font-size="9.5" font-weight="900" text-anchor="middle" letter-spacing="0.5">+888</text>
-                        </svg>
-                    </div>
-                    <div class="game-info-right">
-                        <span class="game-category-tag"><i class="fa-solid fa-sim-card"></i> ВИРТУАЛЬНЫЕ +888 / SIM</span>
-                        <span class="game-name">НОМЕРА</span>
-                        <div class="game-bottom-bar">
-                            <div class="game-stats-badge"><i class="fa-solid fa-check-circle"></i> 11 стран • Код в бот/приложение</div>
-                            <button class="card-action-btn">ОТКРЫТЬ</button>
-                        </div>
-                    </div>
-                </div>
+<div class="game-card-row mkt-card-sim" onclick="openMarketCategory('НОМЕРА')">
+    <div class="game-visual-left mkt-visual-corner">
+        <div class="mkt-glow mkt-glow-sim"></div>
+        <svg class="mkt-svg mkt-svg-sim" viewBox="0 0 140 140" fill="none">
+            <defs>
+                <linearGradient id="simBodyGrad" x1="12" y1="14" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="50%" stop-color="#1d4ed8"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <linearGradient id="simGoldChip" x1="34" y1="54" x2="88" y2="104" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="50%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+            </defs>
+
+            <g class="sim-card-float">
+                <path d="M22 18 H78 L104 44 V120 C104 124.4 100.4 128 96 128 H22 C17.6 128 14 124.4 14 120 V26 C14 21.6 17.6 18 22 18 Z" fill="url(#simBodyGrad)" stroke="#7dd3fc" stroke-width="2.2"/>
+                <text x="58" y="34" fill="#f8fafc" font-size="7.2" font-weight="800" text-anchor="middle" letter-spacing="0.4" font-family="system-ui, -apple-system, sans-serif">ВИРТУАЛЬНЫЕ / ФИЗ</text>
+                <g class="sim-chip-pulse">
+                    <rect x="31" y="46" width="56" height="62" rx="9" fill="url(#simGoldChip)" stroke="#fef9c3" stroke-width="1.6"/>
+                    <line x1="31" y1="66" x2="48" y2="66" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="31" y1="88" x2="48" y2="88" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="70" y1="66" x2="87" y2="66" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="70" y1="88" x2="87" y2="88" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="48" y="57" width="22" height="40" rx="4" fill="none" stroke="#92400e" stroke-width="2.2"/>
+                    <line x1="59" y1="46" x2="59" y2="57" stroke="#78350f" stroke-width="2.2"/>
+                    <line x1="59" y1="97" x2="59" y2="108" stroke="#78350f" stroke-width="2.2"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-sim-card"></i> ВИРТУАЛЬНЫЕ / ФИЗ • SIM</span>
+        <span class="game-name">НОМЕРА</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-check-circle"></i> 11 стран • Код в бот/приложение</div>
+            <button class="card-action-btn mkt-btn-shine">ОТКРЫТЬ</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.game-card-row.mkt-card-sim {
+    position: relative;
+    overflow: hidden;
+}
+
+.mkt-card-sim .mkt-visual-corner {
+    position: relative;
+    width: 104px;
+    height: 92px;
+    margin-left: -14px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mkt-card-sim .mkt-glow-sim {
+    position: absolute;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.55) 0%, rgba(37, 99, 235, 0.72) 55%, rgba(14, 165, 233, 0) 80%);
+    filter: blur(18px);
+    pointer-events: none;
+    z-index: 0;
+    animation: mktGlowPulse 3s ease-in-out infinite;
+}
+
+.mkt-card-sim .mkt-svg-sim {
+    position: relative;
+    z-index: 1;
+    width: 102px;
+    height: 102px;
+    overflow: visible;
+}
+
+.mkt-card-sim .sim-card-float {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: simFloatAnim 3.2s ease-in-out infinite;
+}
+
+.mkt-card-sim .sim-chip-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: simChipShimmer 2.6s ease-in-out infinite;
+}
+
+.mkt-card-sim .mkt-btn-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.mkt-card-sim .mkt-btn-shine::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -75%;
+    width: 45%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: skewX(-22deg);
+    animation: btnSweepShine 2.6s ease-in-out infinite;
+}
+
+@keyframes simFloatAnim {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+@keyframes simChipShimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.22); }
+}
+
+@keyframes btnSweepShine {
+    0% { left: -75%; }
+    55%, 100% { left: 135%; }
+}
+
+@keyframes mktGlowPulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.12); opacity: 1; }
+}
+</style>
 
                 <!-- 2. ЗВЁЗДЫ -->
                 <div class="game-card-row" onclick="openMarketCategory('ЗВЁЗДЫ')">
