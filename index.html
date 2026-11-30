@@ -3642,16 +3642,16 @@
 
         <div id="marketMainView">
             <div class="games-container">
-                <!-- 1. НОМЕРА -->
+               <!-- 1. НОМЕРА -->
 <div class="game-card-row mkt-card-sim" onclick="openMarketCategory('НОМЕРА')">
     <div class="game-visual-left mkt-visual-corner">
         <div class="mkt-glow mkt-glow-sim"></div>
         <svg class="mkt-svg mkt-svg-sim" viewBox="0 0 140 140" fill="none">
             <defs>
-                <linearGradient id="simBodyGrad" x1="12" y1="14" x2="112" y2="128" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#38bdf8"/>
-                    <stop offset="50%" stop-color="#1d4ed8"/>
-                    <stop offset="100%" stop-color="#0f172a"/>
+                <linearGradient id="simWhiteBody" x1="18" y1="16" x2="108" y2="126" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="65%" stop-color="#f1f5f9"/>
+                    <stop offset="100%" stop-color="#cbd5e1"/>
                 </linearGradient>
                 <linearGradient id="simGoldChip" x1="34" y1="54" x2="88" y2="104" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#fef08a"/>
@@ -3661,17 +3661,17 @@
             </defs>
 
             <g class="sim-card-float">
-                <path d="M22 18 H78 L104 44 V120 C104 124.4 100.4 128 96 128 H22 C17.6 128 14 124.4 14 120 V26 C14 21.6 17.6 18 22 18 Z" fill="url(#simBodyGrad)" stroke="#7dd3fc" stroke-width="2.2"/>
-                <text x="58" y="34" fill="#f8fafc" font-size="7.2" font-weight="800" text-anchor="middle" letter-spacing="0.4" font-family="system-ui, -apple-system, sans-serif">ВИРТУАЛЬНЫЕ / ФИЗ</text>
+                <path d="M26 18 H80 L106 44 V120 C106 124.4 102.4 128 98 128 H26 C21.6 128 18 124.4 18 120 V26 C18 21.6 21.6 18 26 18 Z" fill="url(#simWhiteBody)" stroke="#94a3b8" stroke-width="2"/>
+                <text x="60" y="34.5" fill="#0f172a" font-size="10.5" font-weight="900" text-anchor="middle" letter-spacing="1.2" font-family="system-ui, -apple-system, sans-serif">XORYS</text>
                 <g class="sim-chip-pulse">
-                    <rect x="31" y="46" width="56" height="62" rx="9" fill="url(#simGoldChip)" stroke="#fef9c3" stroke-width="1.6"/>
-                    <line x1="31" y1="66" x2="48" y2="66" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="31" y1="88" x2="48" y2="88" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="70" y1="66" x2="87" y2="66" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="70" y1="88" x2="87" y2="88" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
-                    <rect x="48" y="57" width="22" height="40" rx="4" fill="none" stroke="#92400e" stroke-width="2.2"/>
-                    <line x1="59" y1="46" x2="59" y2="57" stroke="#78350f" stroke-width="2.2"/>
-                    <line x1="59" y1="97" x2="59" y2="108" stroke="#78350f" stroke-width="2.2"/>
+                    <rect x="34" y="46" width="56" height="62" rx="9" fill="url(#simGoldChip)" stroke="#fef9c3" stroke-width="1.6"/>
+                    <line x1="34" y1="66" x2="51" y2="66" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="34" y1="88" x2="51" y2="88" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="73" y1="66" x2="90" y2="66" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="73" y1="88" x2="90" y2="88" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="51" y="57" width="22" height="40" rx="4" fill="none" stroke="#92400e" stroke-width="2.2"/>
+                    <line x1="62" y1="46" x2="62" y2="57" stroke="#78350f" stroke-width="2.2"/>
+                    <line x1="62" y1="97" x2="62" y2="108" stroke="#78350f" stroke-width="2.2"/>
                 </g>
             </g>
         </svg>
@@ -3697,20 +3697,23 @@
     position: relative;
     width: 104px;
     height: 92px;
-    margin-left: -14px;
+    margin-left: -4px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+/* Лёгкое синее свечение только снизу SIM */
 .mkt-card-sim .mkt-glow-sim {
     position: absolute;
-    width: 112px;
-    height: 112px;
+    left: 8px;
+    bottom: -8px;
+    width: 88px;
+    height: 34px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(250, 204, 21, 0.55) 0%, rgba(37, 99, 235, 0.72) 55%, rgba(14, 165, 233, 0) 80%);
-    filter: blur(18px);
+    background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.55) 0%, rgba(37, 99, 235, 0.25) 55%, rgba(14, 165, 233, 0) 80%);
+    filter: blur(11px);
     pointer-events: none;
     z-index: 0;
     animation: mktGlowPulse 3s ease-in-out infinite;
@@ -3719,8 +3722,8 @@
 .mkt-card-sim .mkt-svg-sim {
     position: relative;
     z-index: 1;
-    width: 102px;
-    height: 102px;
+    width: 98px;
+    height: 98px;
     overflow: visible;
 }
 
@@ -3769,11 +3772,10 @@
 }
 
 @keyframes mktGlowPulse {
-    0%, 100% { transform: scale(0.95); opacity: 0.8; }
-    50% { transform: scale(1.12); opacity: 1; }
+    0%, 100% { transform: scale(0.95); opacity: 0.75; }
+    50% { transform: scale(1.1); opacity: 1; }
 }
 </style>
-
                 <!-- 2. ЗВЁЗДЫ -->
                 <div class="game-card-row" onclick="openMarketCategory('ЗВЁЗДЫ')">
                     <div class="game-visual-left">
