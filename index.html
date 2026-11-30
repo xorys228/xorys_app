@@ -1832,48 +1832,56 @@
         </div>
         
         <div class="games-container">
-            <!-- Бесплатная рулетка за друзей -->
+          <!-- Бесплатная рулетка за друзей -->
 <div class="game-card-row" onclick="openRefRouletteGame()">
     <div class="game-visual-left">
         <svg class="ref-roulette-svg" viewBox="0 0 120 120" fill="none">
             <defs>
-                <filter id="refGlow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="4.5" result="blur" />
-                    <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                </filter>
+                <!-- Мягкое свечение за иконкой -->
+                <radialGradient id="refBackGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+                    <stop offset="50%" stop-color="#2563eb" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#06070d" stop-opacity="0" />
+                </radialGradient>
                 <radialGradient id="refCenterBg" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#172554" />
                     <stop offset="100%" stop-color="#05070e" />
                 </radialGradient>
             </defs>
             <style>
+                .ref-back-glow {
+                    transform-origin: 54px 60px;
+                    animation: refGlowPulse 3.6s ease-in-out infinite;
+                }
                 .ref-wheel-spin {
                     transform-origin: 54px 60px;
                     animation: refWheelSpin 9s linear infinite;
-                    filter: url(#refGlow);
                 }
                 .game-card-row:hover .ref-wheel-spin {
                     animation-duration: 3.2s;
+                }
+                .game-card-row:hover .ref-back-glow {
+                    opacity: 1;
+                }
+                @keyframes refGlowPulse {
+                    0%, 100% { transform: scale(0.96); opacity: 0.8; }
+                    50% { transform: scale(1.06); opacity: 1; }
                 }
                 @keyframes refWheelSpin {
                     from { transform: rotate(0deg); }
                     to { transform: rotate(360deg); }
                 }
             </style>
+
+            <!-- Ореол позади колеса -->
+            <circle class="ref-back-glow" cx="54" cy="60" r="58" fill="url(#refBackGlow)" />
+
             <g class="ref-wheel-spin">
-                <!-- Верхний сектор (синий) -->
                 <path d="M54 60 L54 8 A52 52 0 0 1 106 60 Z" fill="#1d4ed8" fill-opacity="0.72" />
-                <!-- Правый сектор (голубой) -->
                 <path d="M54 60 L106 60 A52 52 0 0 1 54 112 Z" fill="#0284c7" fill-opacity="0.72" />
-                <!-- Нижний сектор (фиолетово-синий) -->
                 <path d="M54 60 L54 112 A52 52 0 0 1 2 60 Z" fill="#4f46e5" fill-opacity="0.72" />
-                <!-- Левый сектор (бирюзовый) -->
                 <path d="M54 60 L2 60 A52 52 0 0 1 54 8 Z" fill="#0ea5e9" fill-opacity="0.72" />
 
-                <!-- Внешний обод и делители -->
                 <circle cx="54" cy="60" r="52" fill="none" stroke="#60a5fa" stroke-width="3.5" />
                 <circle cx="54" cy="60" r="45" fill="none" stroke="#bae6fd" stroke-width="1.2" stroke-opacity="0.45" />
                 <line x1="54" y1="8" x2="54" y2="112" stroke="#93c5fd" stroke-width="1.8" stroke-opacity="0.55" />
@@ -1884,7 +1892,6 @@
                 <circle cx="8" cy="60" r="2.6" fill="#e0f2fe" />
             </g>
 
-            <!-- Центр с 0⭐ -->
             <circle cx="54" cy="60" r="20" fill="url(#refCenterBg)" stroke="#93c5fd" stroke-width="2.5" />
             <text x="54" y="65" fill="#f8fafc" font-size="14" font-weight="900" text-anchor="middle">0⭐</text>
         </svg>
