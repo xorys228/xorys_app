@@ -3782,24 +3782,36 @@
         <div class="mkt-glow mkt-glow-stars"></div>
         <svg class="mkt-svg mkt-svg-stars" viewBox="0 0 140 140" fill="none">
             <defs>
-                <radialGradient id="tgStarGoldGrad" cx="38%" cy="30%" r="72%">
+                <!-- Основная яркая золотая лента -->
+                <linearGradient id="tgRibbonMain" x1="18" y1="22" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="50%" stop-color="#fbbf24"/>
+                    <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+                <!-- Тёмная теневая грань под перехлёстом -->
+                <linearGradient id="tgRibbonShadow" x1="45" y1="45" x2="118" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#b45309"/>
+                    <stop offset="65%" stop-color="#92400e"/>
+                    <stop offset="100%" stop-color="#78350f"/>
+                </linearGradient>
+                <!-- Верхний светлый блик на ленте -->
+                <linearGradient id="tgRibbonHighlight" x1="25" y1="18" x2="95" y2="75" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#fef9c3"/>
-                    <stop offset="42%" stop-color="#facc15"/>
-                    <stop offset="78%" stop-color="#f59e0b"/>
-                    <stop offset="100%" stop-color="#b45309"/>
-                </radialGradient>
-                <linearGradient id="tgStarHighlight" x1="35" y1="22" x2="105" y2="115" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
-                    <stop offset="55%" stop-color="#fde047" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.15"/>
                 </linearGradient>
             </defs>
 
-            <g class="tg-star-anim">
-                <!-- Основная жёлтая звезда TG -->
-                <path d="M70 18 L85.5 49.4 L120.2 54.5 L95.1 78.9 L101 113.4 L70 97.1 L39 113.4 L44.9 78.9 L19.8 54.5 L54.5 49.4 Z" fill="url(#tgStarGoldGrad)" stroke="#fef08a" stroke-width="2.2" stroke-linejoin="round"/>
-                <!-- Внутренний объёмный блик -->
-                <path d="M70 24 L83 51 L112 55.2 L91 75.6 L96 104.5 L70 90.8 L44 104.5 L49 75.6 L28 55.2 L57 51 Z" fill="url(#tgStarHighlight)"/>
+            <g class="tg-ribbon-star-anim">
+                <!-- Задняя тёмная часть звезды / правая и нижняя грани -->
+                <path d="M70 16 L88 50 L126 55 L98 81 L105 119 L70 100 L35 119 L42 81 L14 55 L52 50 Z" fill="url(#tgRibbonShadow)"/>
+
+                <!-- Перекрученная лента: верхний луч + левый длинный завиток вниз -->
+                <path d="M70 16 L84 48 L126 55 C94 58, 66 56, 44 48 C54 36, 63 25, 70 16 Z" fill="url(#tgRibbonMain)"/>
+                <path d="M14 55 C46 56, 76 62, 98 81 C74 74, 52 76, 36 92 C29 79, 22 67, 14 55 Z" fill="url(#tgRibbonMain)"/>
+                <path d="M36 92 C52 78, 72 78, 86 92 C72 104, 52 114, 35 119 C32 110, 34 101, 36 92 Z" fill="url(#tgRibbonMain)"/>
+
+                <!-- Мягкий блик поверх скруглённых изгибов -->
+                <path d="M16 56 C48 56, 76 62, 96 80 C72 73, 50 75, 35 90 Z" fill="url(#tgRibbonHighlight)"/>
             </g>
         </svg>
     </div>
@@ -3824,44 +3836,44 @@
     position: relative;
     width: 104px;
     height: 92px;
-    margin-left: -6px;
+    margin-left: -10px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Яркое градиентное свечение позади звезды в левом углу */
+/* Яркое градиентное свечение позади звезды */
 .mkt-card-stars .mkt-glow-stars {
     position: absolute;
-    width: 116px;
-    height: 116px;
+    width: 118px;
+    height: 118px;
     border-radius: 50%;
     background: radial-gradient(
-        circle at 45% 45%,
-        rgba(250, 204, 21, 0.78) 0%,
-        rgba(245, 158, 11, 0.45) 48%,
-        rgba(37, 99, 235, 0.25) 68%,
-        rgba(14, 165, 233, 0) 85%
+        circle at 42% 45%,
+        rgba(250, 204, 21, 0.85) 0%,
+        rgba(245, 158, 11, 0.48) 48%,
+        rgba(37, 99, 235, 0.28) 70%,
+        rgba(14, 165, 233, 0) 88%
     );
     filter: blur(15px);
     pointer-events: none;
     z-index: 0;
-    animation: tgStarGlowPulse 3s ease-in-out infinite;
+    animation: tgRibbonGlowPulse 3s ease-in-out infinite;
 }
 
 .mkt-card-stars .mkt-svg-stars {
     position: relative;
     z-index: 1;
-    width: 100px;
-    height: 100px;
+    width: 102px;
+    height: 102px;
     overflow: visible;
 }
 
-.mkt-card-stars .tg-star-anim {
+.mkt-card-stars .tg-ribbon-star-anim {
     transform-box: fill-box;
     transform-origin: center;
-    animation: tgStarFloatSpin 3.4s ease-in-out infinite;
+    animation: tgRibbonFloatAnim 3.4s ease-in-out infinite;
 }
 
 .mkt-card-stars .mkt-btn-shine {
@@ -3881,22 +3893,22 @@
     animation: btnSweepShine 2.6s ease-in-out infinite;
 }
 
-@keyframes tgStarFloatSpin {
+@keyframes tgRibbonFloatAnim {
     0%, 100% {
-        transform: translateY(0px) rotate(-6deg) scale(0.97);
+        transform: translateY(0px) rotate(-4deg) scale(0.98);
     }
     50% {
-        transform: translateY(-4px) rotate(7deg) scale(1.06);
+        transform: translateY(-4px) rotate(5deg) scale(1.06);
     }
 }
 
-@keyframes tgStarGlowPulse {
+@keyframes tgRibbonGlowPulse {
     0%, 100% {
         transform: scale(0.95);
-        opacity: 0.8;
+        opacity: 0.82;
     }
     50% {
-        transform: scale(1.14);
+        transform: scale(1.15);
         opacity: 1;
     }
 }
