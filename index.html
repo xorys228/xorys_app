@@ -2844,33 +2844,194 @@
     }
 }
 </style>
-           <!-- 6. ICE FISHING -->
-            <div class="game-card-row" onclick="openFishingGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <circle cx="46" cy="62" r="48" fill="#0c4a6e" stroke="#38bdf8" stroke-width="3.5"/>
-                        <path d="M46 62 L46 14 A48 48 0 0 1 94 62 Z" fill="#0284c7"/>
-                        <path d="M46 62 L7 85 A48 48 0 0 1 46 14 Z" fill="#e0f2fe"/>
-                        <path d="M22 86 C26 52 52 24 84 22" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M84 22 L84 44 C84 49 77 49 77 44" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M34 66 C44 54 62 54 72 66 C62 78 44 78 34 66 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
-                        <polygon points="70,66 82,58 82,74" fill="#dc2626"/>
-                        <circle cx="43" cy="64" r="2.5" fill="#ffffff"/>
-                        <path d="M46 82 C54 73 68 73 76 82 C68 91 54 91 46 82 Z" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
-                        <polygon points="75,82 84,76 84,88" fill="#eab308"/>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-fish"></i> ЛАЙВ-ШОУ</span>
-                    <span class="game-name">ICE FISHING</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 415</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+<!-- 6. ICE FISHING (зимняя лунка, удочка с леской, плавная поклёвка рыбки и синее свечение позади) -->
+<div class="game-card-row game-card-fishing" onclick="openFishingGame()">
+    <div class="game-visual-left">
+        <div class="fishing-blue-glow"></div>
+        <svg class="game-svg-icon fishing-svg" viewBox="0 0 140 140" fill="none">
+            <defs>
+                <!-- Лёд и края лунки -->
+                <linearGradient id="iceSlabGrad" x1="16" y1="82" x2="124" y2="104" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#bae6fd"/>
+                    <stop offset="55%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+                <!-- Вода в лунке -->
+                <linearGradient id="iceHoleWaterGrad" x1="70" y1="86" x2="70" y2="126" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#082f49" stop-opacity="0.95"/>
+                </linearGradient>
+                <!-- Удочка -->
+                <linearGradient id="fishingRodGrad" x1="22" y1="86" x2="104" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f59e0b"/>
+                    <stop offset="60%" stop-color="#fbbf24"/>
+                    <stop offset="100%" stop-color="#fef08a"/>
+                </linearGradient>
+                <!-- Рыбка -->
+                <linearGradient id="iceFishBodyGrad" x1="48" y1="92" x2="92" y2="116" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fb7185"/>
+                    <stop offset="55%" stop-color="#f43f5e"/>
+                    <stop offset="100%" stop-color="#be123c"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Лунка с водой -->
+            <ellipse cx="74" cy="96" rx="44" ry="14" fill="url(#iceHoleWaterGrad)" stroke="#7dd3fc" stroke-width="2"/>
+            <!-- Ледяная кромка -->
+            <path d="M22 92 C28 84, 42 82, 54 83 C36 86, 30 92, 34 98 C24 98, 20 95, 22 92 Z" fill="url(#iceSlabGrad)"/>
+            <path d="M124 92 C118 84, 104 82, 92 83 C110 86, 116 92, 112 98 C122 98, 126 95, 124 92 Z" fill="url(#iceSlabGrad)"/>
+
+            <!-- Удочка и кончик с лёгким изгибом при поклёвке -->
+            <g class="fishing-rod-group">
+                <path d="M22 86 C38 58, 66 34, 102 22" stroke="url(#fishingRodGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- Рукоять -->
+                <path d="M20 89 L31 74" stroke="#334155" stroke-width="6.5" stroke-linecap="round"/>
+                <!-- Леска и поплавок -->
+                <line x1="102" y1="22" x2="82" y2="95" stroke="#e0f2fe" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.85"/>
+                <g class="fishing-bobber">
+                    <circle cx="82" cy="86" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.2"/>
+                    <path d="M77 86 A5 5 0 0 0 87 86 Z" fill="#f8fafc"/>
+                </g>
+            </g>
+
+            <!-- Рыбка под водой -->
+            <g class="ice-fish-swim">
+                <path d="M52 106 C62 97, 80 97, 90 106 C80 115, 62 115, 52 106 Z" fill="url(#iceFishBodyGrad)" stroke="#fecdd3" stroke-width="1.2"/>
+                <polygon points="88,106 99,99 99,113" fill="#e11d48"/>
+                <polygon points="68,99 74,92 78,99" fill="#fb7185"/>
+                <circle cx="60" cy="104.5" r="2.2" fill="#ffffff"/>
+                <circle cx="59.5" cy="104.5" r="1.1" fill="#090d16"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-fish"></i> ЛАЙВ-ШОУ</span>
+        <span class="game-name">ICE FISHING</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 415</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
         </div>
     </div>
+</div>
+
+<style>
+.game-card-row.game-card-fishing {
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card-fishing .game-visual-left {
+    position: relative;
+    width: 102px;
+    height: 86px;
+    margin-left: -6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Локальное синее свечение позади иконки */
+.game-card-fishing .fishing-blue-glow {
+    position: absolute;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(56, 189, 248, 0.68) 0%,
+        rgba(37, 99, 235, 0.36) 50%,
+        rgba(14, 165, 233, 0) 78%
+    );
+    filter: blur(15px);
+    pointer-events: none;
+    z-index: 0;
+    animation: fishingGlowPulse 3.2s ease-in-out infinite;
+}
+
+.game-card-fishing .fishing-svg {
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    overflow: visible;
+}
+
+/* Лёгкий кивок удочки при поклёвке */
+.game-card-fishing .fishing-rod-group {
+    transform-box: fill-box;
+    transform-origin: 22px 86px;
+    animation: rodTugAnim 3.2s ease-in-out infinite;
+}
+
+/* Подергивание поплавка на воде */
+.game-card-fishing .fishing-bobber {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bobberDipAnim 3.2s ease-in-out infinite;
+}
+
+/* Плавное движение рыбки под льдом */
+.game-card-fishing .ice-fish-swim {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fishSwimLoop 3.2s ease-in-out infinite;
+}
+
+@keyframes rodTugAnim {
+    0%, 55%, 100% {
+        transform: rotate(0deg);
+    }
+    65% {
+        transform: rotate(3.5deg);
+    }
+    72% {
+        transform: rotate(-1.5deg);
+    }
+    80% {
+        transform: rotate(2.5deg);
+    }
+}
+
+@keyframes bobberDipAnim {
+    0%, 55%, 100% {
+        transform: translateY(0px);
+    }
+    65% {
+        transform: translateY(3.5px);
+    }
+    72% {
+        transform: translateY(-1.5px);
+    }
+    80% {
+        transform: translateY(2.5px);
+    }
+}
+
+@keyframes fishSwimLoop {
+    0%, 100% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+    35% {
+        transform: translate(-5px, -2px) rotate(-3deg);
+    }
+    68% {
+        transform: translate(3px, -3px) rotate(4deg);
+    }
+}
+
+@keyframes fishingGlowPulse {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.78;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+</style>
 <!-- ЭКРАН ИГРЫ "РАКЕТА" -->
     <div id="rocketGamePage" class="page">
         <div class="rg-header">
