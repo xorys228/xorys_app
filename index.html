@@ -1855,6 +1855,31 @@
     0%, 100% { transform: translateY(0px) rotate(-4deg); }
     50% { transform: translateY(4px) rotate(4deg); }
   }
+     .xorys-live-avatar,
+.xorys-live-avatar-fallback {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.xorys-live-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #0b0b0d;
+    background: #ffffff;
+}
+
+.xorys-live-nick {
+    color: #ffffff;
+    font-weight: 800;
+    margin-right: 4px;
+}
 </style>
 </head>
 <body>
@@ -5649,9 +5674,13 @@ function executeCountryPurchase() {
     updateBalanceUI();
     addProfileActivity(`Номер ${item.name} (${item.code})`, `-${item.stars} ★`, 'fa-sim-card');
 
+    const buyerInfo = getCurrentUserFeedInfo();
+
     pushLiveFeedEvent({
         type: 'МАРКЕТ',
-        textHtml: `Оформлен номер <strong>${item.code}</strong> (${item.name}) за <strong>${item.stars} ★</strong>`
+        nick: buyerInfo.nick,
+        avatarUrl: buyerInfo.avatarUrl,
+        textHtml: `оформил номер <strong>${item.code}</strong> (${item.name}) за <strong>${item.stars} ★</strong>`
     });
     
     // Закриваємо вікно підтвердження
@@ -7443,18 +7472,69 @@ function pushLiveFeedEvent({ type = 'game', textHtml = '' }) {
 
 let liveFeedCursor = 0;
 
+let liveFeedCursor = 0;
+
+function getCurrentUserFeedInfo() {
+    const tgUser =
+        window.Telegram &&
+        window.Telegram.WebApp &&
+        window.Telegram.WebApp.initDataUnsafe
+            ? window.Telegram.WebApp.initDataUnsafe.user
+            : null;
+
+    const rawNick =
+        tgUser?.username
+            ? `@${tgUser.username}`
+            : (tgUser?.first_name || 'Покупатель');
+
+    const avatarUrl = tgUser?.photo_url || '';
+    const initial = rawNick.replace(/^@/, '').charAt(0).toUpperCase() || 'X';
+
+    return { nick: rawNick, avatarUrl, initial };
+}
+
 function getNextLiveFeedItem() {
     if (liveFeedQueue.length > 0) {
         return liveFeedQueue.shift();
     }
 
     const orderedEvents = [
-        { type: 'ИГРА', textHtml: '<strong>@telegram_star</strong> забрал <strong>50 ★</strong> в «ОРЁЛ И РЕШКА»' },
-        { type: 'МАРКЕТ', textHtml: 'Оформлен номер <strong>+7</strong> за <strong>199 ★</strong>' },
-        { type: 'ИГРА', textHtml: 'Успешный вывод на <strong>x3.2</strong> в «РАКЕТЕ»' },
-        { type: 'МАРКЕТ', textHtml: 'Выдан виртуальный номер <strong>+1</strong> (<strong>50 ★</strong>)' },
-        { type: 'ИГРА', textHtml: '<strong>@crypto_king</strong> выиграл <strong>250 ★</strong> в «РАКЕТЕ»' },
-        { type: 'МАРКЕТ', textHtml: 'Оформлен номер <strong>+380</strong> в маркете' }
+        {
+            type: 'ИГРА',
+            nick: '@telegram_star',
+            avatarUrl: '',
+            textHtml: 'забрал <strong>50 ★</strong> в «ОРЁЛ И РЕШКА»'
+        },
+        {
+            type: 'МАРКЕТ',
+            nick: '@market_buyer',
+            avatarUrl: '',
+            textHtml: 'оформил номер <strong>+7</strong> за <strong>199 ★</strong>'
+        },
+        {
+            type: 'ИГРА',
+            nick: '@rocket_pro',
+            avatarUrl: '',
+            textHtml: 'вывел на <strong>x3.2</strong> в «РАКЕТЕ»'
+        },
+        {
+            type: 'МАРКЕТ',
+            nick: '@sim_vault',
+            avatarUrl: '',
+            textHtml: 'получил виртуальный номер <strong>+1</strong> (<strong>50 ★</strong>)'
+        },
+        {
+            type: 'ИГРА',
+            nick: '@crypto_king',
+            avatarUrl: '',
+            textHtml: 'выиграл <strong>250 ★</strong> в «РАКЕТЕ»'
+        },
+        {
+            type: 'МАРКЕТ',
+            nick: '@xorys_user',
+            avatarUrl: '',
+            textHtml: 'оформил номер <strong>+380</strong> в маркете'
+        }
     ];
 
     const item = orderedEvents[liveFeedCursor % orderedEvents.length];
@@ -7466,10 +7546,20 @@ function renderStyledLiveFeed(containerId, item) {
     const el = document.getElementById(containerId);
     if (!el || !item) return;
 
+    const cleanNick = item.nick || '@user';
+    const initial = cleanNick.replace(/^@/, '').charAt(0).toUpperCase() || 'X';
+
+    const avatarHtml = item.avatarUrl
+        ? `<img class="xorys-live-avatar" src="${item.avatarUrl}" alt="${cleanNick}" onerror="this.outerHTML='<span class=\\'xorys-live-avatar-fallback\\'>${initial}</span>';">`
+        : `<span class="xorys-live-avatar-fallback">${initial}</span>`;
+
     el.classList.add('xorys-live-pill');
     el.innerHTML = `
         <span class="xorys-live-tag">${item.type}</span>
-        <span class="xorys-live-text is-switching">${item.textHtml}</span>
+        ${avatarHtml}
+        <span class="xorys-live-text is-switching">
+            <strong class="xorys-live-nick">${cleanNick}</strong> ${item.textHtml}
+        </span>
     `;
 
     const textNode = el.querySelector('.xorys-live-text');
