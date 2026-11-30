@@ -2195,32 +2195,241 @@
 }
 </style>
 
-            <!-- 3. МИНЫ СТАРС -->
-            <div class="game-card-row" onclick="openMinesGame()">
-                <div class="game-visual-left">
-                    <svg viewBox="0 0 120 120" fill="none">
-                        <rect x="6" y="16" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="36" y="16" width="26" height="26" rx="7" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
-                        <rect x="66" y="16" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="6" y="46" width="26" height="26" rx="7" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
-                        <rect x="36" y="46" width="26" height="26" rx="7" fill="#090a0d" stroke="#ffffff" stroke-width="2"/>
-                        <rect x="66" y="46" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="6" y="76" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="36" y="76" width="26" height="26" rx="7" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                        <rect x="66" y="76" width="26" height="26" rx="7" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
-                        <circle cx="49" cy="59" r="9" fill="#ffffff"/>
-                        <circle cx="49" cy="59" r="3.5" fill="#050507" stroke="#a1a1aa" stroke-width="2"/>
-                    </svg>
-                </div>
-                <div class="game-info-right">
-                    <span class="game-category-tag"><i class="fa-solid fa-bomb"></i> САПЕР</span>
-                    <span class="game-name">МИНЫ СТАРС</span>
-                    <div class="game-bottom-bar">
-                        <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 489</div>
-                        <button class="card-action-btn">ИГРАТЬ</button>
-                    </div>
-                </div>
-            </div>
+           <!-- 3. МИНЫ СТАРС (крупная бомба с циклом взрыва и синим свечением позади) -->
+<div class="game-card-row game-card-mines" onclick="openMinesGame()">
+    <div class="game-visual-left">
+        <div class="mines-blue-glow"></div>
+        <svg class="game-svg-icon mines-svg" viewBox="0 0 140 140" fill="none">
+            <defs>
+                <!-- Объёмный корпус бомбы -->
+                <radialGradient id="bombBodyGrad" cx="34%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#64748b"/>
+                    <stop offset="35%" stop-color="#1e293b"/>
+                    <stop offset="85%" stop-color="#090d16"/>
+                    <stop offset="100%" stop-color="#020617"/>
+                </radialGradient>
+                <!-- Красный накал перед самым взрывом -->
+                <radialGradient id="bombHeatGrad" cx="45%" cy="45%" r="60%">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="45%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#dc2626"/>
+                </radialGradient>
+                <!-- Металлический колпачок фитиля -->
+                <linearGradient id="bombCapGrad" x1="76" y1="26" x2="104" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#cbd5e1"/>
+                    <stop offset="50%" stop-color="#64748b"/>
+                    <stop offset="100%" stop-color="#334155"/>
+                </linearGradient>
+                <!-- Вспышка взрыва -->
+                <radialGradient id="bombBlastGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="32%" stop-color="#fde047"/>
+                    <stop offset="68%" stop-color="#fb923c"/>
+                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Группа самой бомбы -->
+            <g class="bomb-whole-group">
+                <!-- Фитиль -->
+                <path d="M88 34 C94 22, 108 18, 116 24" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+                <path d="M88 34 C94 22, 108 18, 116 24" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/>
+
+                <!-- Искра на конце фитиля -->
+                <g class="bomb-fuse-spark">
+                    <circle cx="116" cy="24" r="7" fill="#fb923c" opacity="0.45"/>
+                    <path d="M116 14 L118.2 21.8 L126 24 L118.2 26.2 L116 34 L113.8 26.2 L106 24 L113.8 21.8 Z" fill="#fef08a"/>
+                    <circle cx="116" cy="24" r="2.6" fill="#ffffff"/>
+                </g>
+
+                <!-- Колпачок бомбы -->
+                <rect x="78" y="29" width="22" height="14" rx="4" transform="rotate(36 89 36)" fill="url(#bombCapGrad)" stroke="#090d16" stroke-width="2"/>
+
+                <!-- Сфера бомбы -->
+                <circle cx="62" cy="76" r="40" fill="url(#bombBodyGrad)" stroke="#334155" stroke-width="2.5"/>
+                <!-- Слой перегрева перед взрывом -->
+                <circle class="bomb-heat-overlay" cx="62" cy="76" r="39" fill="url(#bombHeatGrad)"/>
+
+                <!-- Блик на корпусе -->
+                <ellipse cx="47" cy="58" rx="11" ry="6" transform="rotate(-32 47 58)" fill="#ffffff" opacity="0.28"/>
+                <circle cx="39" cy="69" r="3" fill="#ffffff" opacity="0.22"/>
+            </g>
+
+            <!-- Волна и лучи взрыва -->
+            <g class="bomb-explosion-group">
+                <!-- Ударное кольцо -->
+                <circle cx="66" cy="72" r="46" stroke="#fde047" stroke-width="4" fill="none"/>
+                <!-- Звезда вспышки -->
+                <path d="M66 16 L76 48 L108 34 L88 62 L120 76 L86 86 L102 116 L72 96 L58 126 L54 92 L22 104 L44 76 L16 60 L50 54 L42 22 L66 44 Z" fill="url(#bombBlastGrad)"/>
+                <!-- Разлетающиеся искры-частицы -->
+                <circle cx="24" cy="34" r="3.5" fill="#fde047"/>
+                <circle cx="112" cy="46" r="4" fill="#fb923c"/>
+                <circle cx="104" cy="108" r="3.5" fill="#ef4444"/>
+                <circle cx="28" cy="112" r="3" fill="#fde047"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-bomb"></i> САПЕР</span>
+        <span class="game-name">МИНЫ СТАРС</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge"><i class="fa-solid fa-users"></i> 489</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.game-card-row.game-card-mines {
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card-mines .game-visual-left {
+    position: relative;
+    width: 102px;
+    height: 86px;
+    margin-left: -10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Локальное синее свечение позади бомбы */
+.game-card-mines .mines-blue-glow {
+    position: absolute;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 50% 52%,
+        rgba(56, 189, 248, 0.65) 0%,
+        rgba(37, 99, 235, 0.34) 48%,
+        rgba(14, 165, 233, 0) 76%
+    );
+    filter: blur(15px);
+    pointer-events: none;
+    z-index: 0;
+    animation: minesBlueGlow 3.6s ease-in-out infinite;
+}
+
+.game-card-mines .mines-svg {
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    overflow: visible;
+}
+
+.game-card-mines .bomb-whole-group {
+    transform-box: fill-box;
+    transform-origin: 62px 76px;
+    animation: bombCycleAnim 3.6s ease-in-out infinite;
+}
+
+.game-card-mines .bomb-heat-overlay {
+    opacity: 0;
+    animation: bombHeatAnim 3.6s ease-in-out infinite;
+}
+
+.game-card-mines .bomb-fuse-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sparkFlicker 0.25s ease-in-out infinite alternate;
+}
+
+.game-card-mines .bomb-explosion-group {
+    transform-box: fill-box;
+    transform-origin: 66px 72px;
+    opacity: 0;
+    animation: explosionBurstAnim 3.6s ease-out infinite;
+}
+
+/* Цикл бомбы: ожидание -> дрожание и раздувание -> исчезновение в момент взрыва -> возврат */
+@keyframes bombCycleAnim {
+    0%, 42% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    48% {
+        transform: scale(1.06) rotate(-4deg);
+        opacity: 1;
+    }
+    53% {
+        transform: scale(1.13) rotate(5deg);
+        opacity: 1;
+    }
+    58% {
+        transform: scale(1.22) rotate(-3deg);
+        opacity: 1;
+    }
+    61%, 82% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    92%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Покраснение корпуса перед взрывом */
+@keyframes bombHeatAnim {
+    0%, 42% {
+        opacity: 0;
+    }
+    57% {
+        opacity: 0.92;
+    }
+    61%, 100% {
+        opacity: 0;
+    }
+}
+
+/* Вспышка взрыва на 60% цикла */
+@keyframes explosionBurstAnim {
+    0%, 58% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+    62% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    74% {
+        transform: scale(1.24);
+        opacity: 0.85;
+    }
+    84%, 100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkFlicker {
+    0% {
+        transform: scale(0.82) rotate(-12deg);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(1.2) rotate(12deg);
+        opacity: 1;
+    }
+}
+
+@keyframes minesBlueGlow {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.78;
+    }
+    60% {
+        transform: scale(1.14);
+        opacity: 1;
+    }
+}
+</style>
 
             <!-- 4. ПЛИНКО x15 -->
             <div class="game-card-row" onclick="openPlinkoGame()">
