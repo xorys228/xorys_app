@@ -1836,13 +1836,27 @@
 <div class="game-card-row" onclick="openRefRouletteGame()">
     <div class="game-visual-left">
         <svg class="ref-roulette-svg" viewBox="0 0 120 120" fill="none">
+            <defs>
+                <filter id="refGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="4.5" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+                <radialGradient id="refCenterBg" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#172554" />
+                    <stop offset="100%" stop-color="#05070e" />
+                </radialGradient>
+            </defs>
             <style>
                 .ref-wheel-spin {
                     transform-origin: 54px 60px;
                     animation: refWheelSpin 9s linear infinite;
+                    filter: url(#refGlow);
                 }
                 .game-card-row:hover .ref-wheel-spin {
-                    animation-duration: 3.5s;
+                    animation-duration: 3.2s;
                 }
                 @keyframes refWheelSpin {
                     from { transform: rotate(0deg); }
@@ -1850,15 +1864,29 @@
                 }
             </style>
             <g class="ref-wheel-spin">
-                <circle cx="54" cy="60" r="52" fill="#050507" stroke="#ffffff" stroke-width="4"/>
-                <circle cx="54" cy="60" r="46" fill="#111216" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.35"/>
-                <line x1="54" y1="8" x2="54" y2="38" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
-                <line x1="54" y1="82" x2="54" y2="112" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
-                <line x1="2" y1="60" x2="32" y2="60" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
-                <line x1="76" y1="60" x2="106" y2="60" stroke="#ffffff" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+                <!-- Верхний сектор (синий) -->
+                <path d="M54 60 L54 8 A52 52 0 0 1 106 60 Z" fill="#1d4ed8" fill-opacity="0.72" />
+                <!-- Правый сектор (голубой) -->
+                <path d="M54 60 L106 60 A52 52 0 0 1 54 112 Z" fill="#0284c7" fill-opacity="0.72" />
+                <!-- Нижний сектор (фиолетово-синий) -->
+                <path d="M54 60 L54 112 A52 52 0 0 1 2 60 Z" fill="#4f46e5" fill-opacity="0.72" />
+                <!-- Левый сектор (бирюзовый) -->
+                <path d="M54 60 L2 60 A52 52 0 0 1 54 8 Z" fill="#0ea5e9" fill-opacity="0.72" />
+
+                <!-- Внешний обод и делители -->
+                <circle cx="54" cy="60" r="52" fill="none" stroke="#60a5fa" stroke-width="3.5" />
+                <circle cx="54" cy="60" r="45" fill="none" stroke="#bae6fd" stroke-width="1.2" stroke-opacity="0.45" />
+                <line x1="54" y1="8" x2="54" y2="112" stroke="#93c5fd" stroke-width="1.8" stroke-opacity="0.55" />
+                <line x1="2" y1="60" x2="106" y2="60" stroke="#93c5fd" stroke-width="1.8" stroke-opacity="0.55" />
+                <circle cx="54" cy="14" r="2.6" fill="#e0f2fe" />
+                <circle cx="100" cy="60" r="2.6" fill="#e0f2fe" />
+                <circle cx="54" cy="106" r="2.6" fill="#e0f2fe" />
+                <circle cx="8" cy="60" r="2.6" fill="#e0f2fe" />
             </g>
-            <circle cx="54" cy="60" r="20" fill="#050507" stroke="#ffffff" stroke-width="2.5"/>
-            <text x="54" y="65" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle">0⭐</text>
+
+            <!-- Центр с 0⭐ -->
+            <circle cx="54" cy="60" r="20" fill="url(#refCenterBg)" stroke="#93c5fd" stroke-width="2.5" />
+            <text x="54" y="65" fill="#f8fafc" font-size="14" font-weight="900" text-anchor="middle">0⭐</text>
         </svg>
     </div>
     <div class="game-info-right">
