@@ -1976,31 +1976,39 @@
     will-change: transform, filter, scale;
 }
 
-/* Увеличиваем именно само колесо внутри файла */
-.xorys-anim-free-roulette img {
-    scale: 1.45;
-    animation: xorysSpinBurst 3.6s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
-}
-
-.xorys-anim-roulette img {
-    scale: 1.35;
-    animation: xorysSpinBurst 4.2s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
-}
-
+/* Ракета */
 .xorys-anim-rocket img {
     scale: 1.25;
     animation: xorysRocketFloat 2.4s ease-in-out infinite;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
+/* Мины */
 .xorys-anim-mines img {
     scale: 1.25;
     animation: xorysMinesSway 2.8s ease-in-out infinite;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
+/* Рулетка x14 — ближе к нижнему углу + быстрый прокрут и пауза */
+.xorys-anim-roulette img {
+    scale: 1.32;
+    transform-origin: center center;
+    translate: 0px 10px;
+    animation: xorysSpinBurst 4.2s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
+/* Фри рулетка — ближе к нижнему углу + быстрый прокрут и пауза */
+.xorys-anim-free-roulette img {
+    scale: 1.42;
+    transform-origin: center center;
+    translate: 0px 10px;
+    animation: xorysSpinBurst 3.6s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
+/* Быстрый прокрут (~45% цикла), затем остановка и повтор */
 @keyframes xorysSpinBurst {
     0% {
         transform: rotate(0deg);
@@ -7850,7 +7858,7 @@ let _saveBalanceTimer = null;
             scheduleSaveBalance();
         };
 
-       const XORYS_GAME_ICONS = {
+      const XORYS_GAME_ICONS = {
     rocket: {
         match: ['RAKETA', 'РАКЕТА'],
         src: 'images/rocket.png',
@@ -7863,12 +7871,14 @@ let _saveBalanceTimer = null;
     },
     roulette: {
         match: ['РУЛЕТКА x14', 'РУЛЕТКА X14', 'КОЛЕСО'],
-        src: 'images/roulete.png',
+        src: 'images/roulette.png',
+        pointerSrc: 'images/pimpochka2.png',
         animClass: 'xorys-anim-roulette'
     },
     freeRoulette: {
         match: ['РУЛЕТКА FREE', 'FREE'],
-        src: 'images/free_rylete.png',
+        src: 'images/free_rylete.png', // или 'images/free-roulette.png' — укажи точное имя файла на GitHub
+        pointerSrc: 'images/pimpochka.png',
         animClass: 'xorys-anim-free-roulette'
     }
 };
