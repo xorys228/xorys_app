@@ -1945,11 +1945,11 @@
         background-position: -200% 0%;
     }
 }
-/* Базовый контейнер иконки в карточке игры */
+/* Крупный контейнер иконки в карточке игры */
 .xorys-game-thumb {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    width: 84px;
+    height: 84px;
+    border-radius: 18px;
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
     border: 1px solid rgba(255, 255, 255, 0.12);
     display: flex;
@@ -1962,13 +1962,14 @@
 }
 
 .xorys-game-thumb img {
-    width: 44px;
-    height: 44px;
+    width: 74px;
+    height: 74px;
     object-fit: contain;
     display: block;
     user-select: none;
     pointer-events: none;
     will-change: transform, filter;
+    transition: transform 0.22s ease;
 }
 
 /* 1. Ракета — плавный взлёт и дрожь тяги */
@@ -1996,8 +1997,7 @@
 
 /* Лёгкий отклик при наведении / нажатии на карточку */
 .game-card-row:hover .xorys-game-thumb img {
-    transform: scale(1.07);
-    transition: transform 0.22s ease;
+    scale: 1.07;
 }
 
 @keyframes xorysRocketFloat {
