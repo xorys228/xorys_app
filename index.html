@@ -5019,7 +5019,7 @@ img.xorys-game-pointer {
             <i class="fa-solid fa-trophy"></i>
             <span>ТОП</span>
         </button>
-        <button class="nav-item" onclick="openReviewsPage()">
+        <button type="button" class="nav-item" onclick="openReviewsPage(this)">
             <i class="fa-solid fa-comments"></i>
             <span>ОТЗЫВЫ</span>
         </button>
@@ -8210,7 +8210,16 @@ function formatReviewDate(ts) {
     });
 }
 
-function openReviewsPage() {
+function openReviewsPage(btnEl) {
+    document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    const targetBtn = btnEl || document.querySelector('.bottom-nav .nav-item[onclick*="openReviewsPage"]');
+    if (targetBtn) {
+        targetBtn.classList.add('active');
+    }
+
     switchPage('reviewsPage');
     triggerHaptic('impact', 'medium');
     loadReviewsData(activeReviewCategory);
