@@ -1947,11 +1947,12 @@
 }
 /* Без квадрата, рамки и фона — только сама картинка */
 .xorys-game-thumb {
-    width: 92px !important;
-    height: 92px !important;
-    min-width: 92px !important;
-    flex: 0 0 92px !important;
-    margin-left: -8px !important;
+    width: 96px !important;
+    height: 96px !important;
+    min-width: 96px !important;
+    max-width: 96px !important;
+    flex: 0 0 96px !important;
+    margin-left: -10px !important;
     background: none !important;
     border: none !important;
     border-radius: 0 !important;
@@ -1964,41 +1965,42 @@
 }
 
 .xorys-game-thumb img {
-    width: 120%;
-    height: 120%;
-    max-width: none;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
     object-fit: contain;
     display: block;
     user-select: none;
     pointer-events: none;
-    will-change: transform, filter;
+    will-change: transform, filter, scale;
 }
 
-/* 1. Ракета — плавный полёт */
-.xorys-anim-rocket img {
-    animation: xorysRocketFloat 2.4s ease-in-out infinite;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
-}
-
-/* 2. Мины — покачивание */
-.xorys-anim-mines img {
-    animation: xorysMinesSway 2.8s ease-in-out infinite;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
-}
-
-/* 3. Рулетка x14 — быстрый прокрут, остановка и повтор */
-.xorys-anim-roulette img {
-    animation: xorysSpinBurst 4.2s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
-}
-
-/* 4. Фри рулетка — быстрый прокрут, остановка и повтор */
+/* Увеличиваем именно само колесо внутри файла */
 .xorys-anim-free-roulette img {
+    scale: 1.45;
     animation: xorysSpinBurst 3.6s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
-/* ~45% цикла — резкий прокрут, ~55% цикла — полная остановка */
+.xorys-anim-roulette img {
+    scale: 1.35;
+    animation: xorysSpinBurst 4.2s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
+.xorys-anim-rocket img {
+    scale: 1.25;
+    animation: xorysRocketFloat 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
+.xorys-anim-mines img {
+    scale: 1.25;
+    animation: xorysMinesSway 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
 @keyframes xorysSpinBurst {
     0% {
         transform: rotate(0deg);
