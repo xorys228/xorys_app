@@ -2469,6 +2469,7 @@
     transform-origin: 50% 50% !important;
 }
 
+/* Пимпочка на РУЛЕТКА FREE */
 .xorys-game-thumb .xorys-game-pointer,
 img.xorys-game-pointer {
     position: absolute !important;
@@ -2482,6 +2483,24 @@ img.xorys-game-pointer {
     pointer-events: none;
     z-index: 25 !important;
     animation: xorysPointerTick 3.6s ease-in-out infinite !important;
+}
+
+/* Пимпочка на РУЛЕТКА x14 (если она отдельным элементом) */
+.xorys-game-thumb.xorys-anim-roulette-x14 .xorys-game-pointer,
+.xorys-game-thumb[data-game*="14"] .xorys-game-pointer {
+    top: -12px !important;
+    left: 50% !important;
+    width: 22px !important;
+    transform-origin: 50% 0% !important;
+    transform: translateX(-50%) scale(2.8) !important; /* меняй 2.8 под нужный размер */
+    animation: none !important;
+}
+
+/* Если у РУЛЕТКА x14 указатель внутри самой картинки колеса — меняем размер всего колеса */
+.xorys-game-thumb.xorys-anim-roulette-x14 > img:not(.xorys-game-pointer),
+.xorys-game-thumb[data-game*="14"] > img:not(.xorys-game-pointer) {
+    transform: scale(1) !important; /* 0.9 — меньше, 1.1 — больше */
+    transform-origin: center center !important;
 }
 
 @keyframes xorysFreeWheelJerk {
@@ -2521,6 +2540,7 @@ img.xorys-game-pointer {
     70%, 100% {
         transform: translateX(-50%) scale(3.5) rotate(0deg);
     }
+}
 </style>
 
            <!-- 3. МИНЫ СТАРС (крупная бомба с циклом взрыва и синим свечением позади) -->
