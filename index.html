@@ -3346,39 +3346,6 @@
         <button class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
     </div>
 
-        <!-- ПРАВИЛЬНЫЙ БЛОК СТАВОК ДЛЯ РАКЕТЫ (НЕ РЫБОЛОВЛЯ!) -->
-        <div class="betting-box">
-            <div class="betting-info">
-                <span>СТАВКА (ЗВЕЗДЫ)</span>
-                <span id="rocketStatusLabel">КРАШ ИГРА</span>
-            </div>
-
-            <div class="bet-row">
-                <div class="bet-adjuster">
-                    <button class="btn-chg" onclick="changeBet(-5, 'rocket')">-</button>
-                    <span id="betAmountRocket" class="bet-number">10</span>
-                    <button class="btn-chg" onclick="changeBet(5, 'rocket')">+</button>
-                </div>
-                <button id="gameBtn" class="btn-main-action btn-style-start" onclick="handleRocketClick()">СТАВКА</button>
-            </div>
-
-            <div class="slider-container">
-                <span class="slider-label">1</span>
-                <input type="range" id="betSliderRocket" class="bet-slider" min="1" max="100" value="10" oninput="onSliderBet(this.value, 'rocket')">
-                <span class="slider-label" id="maxSliderRocket">100</span>
-            </div>
-
-            <div class="quick-chips">
-                <button class="chip" onclick="setBet(10, 'rocket')">10</button>
-                <button class="chip" onclick="setBet(25, 'rocket')">25</button>
-                <button class="chip" onclick="setBet(50, 'rocket')">50</button>
-                <button class="chip" onclick="setBet(100, 'rocket')">100</button>
-            </div>
-        </div>
-
-        <button class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
-    </div>
-
     <!-- ЭКРАН ИГРЫ "РУЛЕТКА" -->
     <div id="roulettePage" class="page">
         <div class="rg-header">
