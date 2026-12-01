@@ -2472,7 +2472,7 @@
 .xorys-game-thumb .xorys-game-pointer,
 img.xorys-game-pointer {
     position: absolute !important;
-    top: -15px !important;
+    top: -22px !important;
     left: 52% !important;
     width: 22px !important;
     height: auto !important;
@@ -2481,7 +2481,7 @@ img.xorys-game-pointer {
     transform-origin: 50% 0% !important;
     pointer-events: none;
     z-index: 25 !important;
-    animation: xorysPointerTick 3.6s linear infinite !important;
+    animation: xorysPointerTick 3.6s ease-in-out infinite !important;
 }
 
 @keyframes xorysFreeWheelJerk {
@@ -2506,27 +2506,21 @@ img.xorys-game-pointer {
 }
 
 @keyframes xorysPointerTick {
-    0%   { transform: translateX(-50%) scale(3.5) rotate(0deg); }
-    4%   { transform: translateX(-50%) scale(3.5) rotate(-14deg); }
-    8%   { transform: translateX(-50%) scale(3.5) rotate(5deg); }
-    12%  { transform: translateX(-50%) scale(3.5) rotate(-15deg); }
-    16%  { transform: translateX(-50%) scale(3.5) rotate(5deg); }
-    20%  { transform: translateX(-50%) scale(3.5) rotate(-15deg); }
-    24%  { transform: translateX(-50%) scale(3.5) rotate(5deg); }
-    28%  { transform: translateX(-50%) scale(3.5) rotate(-15deg); }
-    32%  { transform: translateX(-50%) scale(3.5) rotate(5deg); }
-    36%  { transform: translateX(-50%) scale(3.5) rotate(-15deg); }
-    40%  { transform: translateX(-50%) scale(3.5) rotate(5deg); }
-    44%  { transform: translateX(-50%) scale(3.5) rotate(-15deg); }
-    48%  { transform: translateX(-50%) scale(3.5) rotate(5deg); }
-    52%  { transform: translateX(-50%) scale(3.5) rotate(-16deg); }
-    56%  { transform: translateX(-50%) scale(3.5) rotate(6deg); }
-    61%  { transform: translateX(-50%) scale(3.5) rotate(-13deg); }
-    66%  { transform: translateX(-50%) scale(3.5) rotate(4deg); }
-    71%  { transform: translateX(-50%) scale(3.5) rotate(-7deg); }
-    76%  { transform: translateX(-50%) scale(3.5) rotate(2deg); }
-    78%, 100% { transform: translateX(-50%) scale(3.5) rotate(0deg); }
-}
+    0%, 51% {
+        transform: translateX(-50%) scale(3.5) rotate(0deg);
+    }
+    55% {
+        transform: translateX(-50%) scale(3.5) rotate(-14deg);
+    }
+    61% {
+        transform: translateX(-50%) scale(3.5) rotate(6deg);
+    }
+    66% {
+        transform: translateX(-50%) scale(3.5) rotate(-3deg);
+    }
+    70%, 100% {
+        transform: translateX(-50%) scale(3.5) rotate(0deg);
+    }
 </style>
 
            <!-- 3. МИНЫ СТАРС (крупная бомба с циклом взрыва и синим свечением позади) -->
