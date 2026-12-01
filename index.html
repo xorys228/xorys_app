@@ -1880,14 +1880,15 @@
     font-weight: 800;
     margin-right: 4px;
 }
-    .flag-wind-box {
+.flag-wind-box {
     position: relative;
     display: inline-block;
     width: 36px;
     height: 25px;
     border-radius: 5px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: none;
+    background: transparent;
     flex-shrink: 0;
 }
 
@@ -1897,6 +1898,7 @@
     object-fit: cover;
     display: block;
     transform-origin: left center;
+    transform: scale(1.16);
     animation: flagClothWarp 2.4s ease-in-out infinite;
     will-change: transform;
 }
@@ -1922,16 +1924,16 @@
 
 @keyframes flagClothWarp {
     0%, 100% {
-        transform: skewY(0deg) scaleX(1);
+        transform: scale(1.16) skewY(0deg) scaleX(1);
     }
     25% {
-        transform: skewY(-3.5deg) scaleX(0.96);
+        transform: scale(1.16) skewY(-3.5deg) scaleX(0.96);
     }
     50% {
-        transform: skewY(2.5deg) scaleX(0.99);
+        transform: scale(1.16) skewY(2.5deg) scaleX(0.99);
     }
     75% {
-        transform: skewY(-2.5deg) scaleX(0.97);
+        transform: scale(1.16) skewY(-2.5deg) scaleX(0.97);
     }
 }
 
