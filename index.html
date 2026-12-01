@@ -8125,6 +8125,68 @@ function renderThreeBoxesGameCard(containerId) {
     `;
     container.appendChild(card);
 }
+
+function findGamesListContainer() {
+    const knownIds = ['gamesList', 'games-list', 'miniGamesList', 'casinoGamesList'];
+    for (const id of knownIds) {
+        const el = document.getElementById(id);
+        if (el) return el;
+    }
+
+    const cards = document.querySelectorAll('.game-card-row');
+    for (const card of cards) {
+        const txt = (card.textContent || '').toUpperCase();
+        if (txt.includes('ICE FISHING') || txt.includes('RAKETA') || txt.includes('РАКЕТА')) {
+            if (card.parentElement) return card.parentElement;
+        }
+    }
+
+    return null;
+}
+
+function mountThreeBoxesGame() {
+    if (document.querySelector('[data-xorys-game="three-boxes"]')) return;
+
+    const container = findGamesListContainer();
+    if (!container) return;
+
+    const beforeCount = container.children.length;
+    renderThreeBoxesGameCard(container.id || '');
+
+    if (!container.id && container.children.length === beforeCount) {
+        const card = document.createElement('div');
+        card.className = 'game-card-row';
+        card.dataset.xorysGame = 'three-boxes';
+        card.style.padding = '12px 14px';
+        card.style.minHeight = '76px';
+        card.onclick = () => openThreeBoxesGame();
+        card.innerHTML = `
+            <div style="display:flex; align-items:center; gap:12px; z-index:2;">
+                <span class="xorys-boxes-icon">
+                    <span class="xorys-mini-box"></span>
+                    <span class="xorys-mini-box"></span>
+                    <span class="xorys-mini-box"></span>
+                </span>
+                <div style="display:flex; flex-direction:column; gap:2px;">
+                    <span style="font-size:14.5px; font-weight:900; color:#ffffff;">ТРИ КОРОБКИ</span>
+                    <span style="font-size:10.5px; font-weight:700; color:rgba(255,255,255,0.5);">Швидкий вибір множника до x7.0</span>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; z-index:2;">
+                <button type="button" class="card-action-btn" style="padding:7px 12px; font-size:10px;">ГРАТИ</button>
+            </div>
+        `;
+        container.appendChild(card);
+    } else if (container.lastElementChild) {
+        container.lastElementChild.dataset.xorysGame = 'three-boxes';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    mountThreeBoxesGame();
+    setTimeout(mountThreeBoxesGame, 400);
+    setTimeout(mountThreeBoxesGame, 1200);
+});
         
         /* --- ЖИВАЯ СТРОКА ВЫИГРЫШЕЙ --- */
         const liveFeedItems = [
@@ -8367,7 +8429,6 @@ let _saveBalanceTimer = null;
             } catch (e) {}
             scheduleSaveBalance();
         };
-
         
 
         /* --- ИНИЦИАЛИЗАЦИЯ --- */
