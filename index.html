@@ -2464,15 +2464,21 @@
     position: relative;
 }
 
-.xorys-game-pointer {
-    position: absolute;
-    top: -4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 18px;
-    height: auto;
+.xorys-game-thumb.xorys-anim-free-roulette > img:not(.xorys-game-pointer) {
+    animation: rlSpinStopCycle 4.8s cubic-bezier(0.16, 0.9, 0.25, 1) infinite;
+}
+
+.xorys-game-pointer,
+.xorys-game-thumb .xorys-game-pointer {
+    position: absolute !important;
+    top: 2px !important;
+    left: 50% !important;
+    transform: translateX(-50%) rotate(0deg) !important;
+    animation: none !important;
+    width: 18px !important;
+    height: auto !important;
     pointer-events: none;
-    z-index: 3;
+    z-index: 10;
 }
 
 /* Универсальный контейнер рулетки и стрелки */
