@@ -1945,96 +1945,81 @@
         background-position: -200% 0%;
     }
 }
-/* Крупный контейнер иконки в карточке игры */
+/* Без квадрата, рамки и фона — только сама картинка */
 .xorys-game-thumb {
-    width: 84px;
-    height: 84px;
-    border-radius: 18px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    width: 88px;
+    height: 88px;
+    margin-left: -6px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     position: relative;
-    overflow: hidden;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.45);
+    overflow: visible;
 }
 
 .xorys-game-thumb img {
-    width: 74px;
-    height: 74px;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     display: block;
     user-select: none;
     pointer-events: none;
     will-change: transform, filter;
-    transition: transform 0.22s ease;
 }
 
-/* 1. Ракета — плавный взлёт и дрожь тяги */
+/* 1. Ракета — плавный полёт */
 .xorys-anim-rocket img {
     animation: xorysRocketFloat 2.4s ease-in-out infinite;
-    filter: drop-shadow(0 4px 10px rgba(255, 110, 40, 0.25));
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
-/* 2. Мины — аккуратное покачивание и пульс фитиля */
+/* 2. Мины — покачивание */
 .xorys-anim-mines img {
     animation: xorysMinesSway 2.8s ease-in-out infinite;
-    filter: drop-shadow(0 4px 10px rgba(255, 190, 50, 0.22));
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
-/* 3. Рулетка — плавный микро-поворот колеса */
+/* 3. Рулетка x14 — плавное вращение по кругу */
 .xorys-anim-roulette img {
-    animation: xorysWheelGentle 5.5s ease-in-out infinite;
-    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.14));
+    animation: xorysSpinFull 8s linear infinite;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
-/* 4. Фри рулетка — мягкое свечение и лёгкий ход */
+/* 4. Фри рулетка — плавное вращение по кругу */
 .xorys-anim-free-roulette img {
-    animation: xorysFreeWheelGlow 3.2s ease-in-out infinite;
+    animation: xorysSpinFull 6s linear infinite;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
-/* Лёгкий отклик при наведении / нажатии на карточку */
-.game-card-row:hover .xorys-game-thumb img {
-    scale: 1.07;
+@keyframes xorysSpinFull {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @keyframes xorysRocketFloat {
     0%, 100% {
-        transform: translate(0px, 1px) rotate(-1deg) scale(1);
+        transform: translate(0px, 2px) rotate(-1deg);
     }
     50% {
-        transform: translate(2px, -3px) rotate(1.5deg) scale(1.04);
+        transform: translate(2px, -3px) rotate(1.5deg);
     }
 }
 
 @keyframes xorysMinesSway {
     0%, 100% {
-        transform: rotate(-3deg) scale(1);
+        transform: rotate(-3deg);
     }
     50% {
-        transform: rotate(3.5deg) scale(1.03);
-    }
-}
-
-@keyframes xorysWheelGentle {
-    0%, 100% {
-        transform: rotate(-8deg) scale(1);
-    }
-    50% {
-        transform: rotate(8deg) scale(1.03);
-    }
-}
-
-@keyframes xorysFreeWheelGlow {
-    0%, 100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
-    }
-    50% {
-        transform: scale(1.04);
-        filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.5));
+        transform: rotate(3.5deg);
     }
 }
 </style>
