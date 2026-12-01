@@ -1880,6 +1880,155 @@
     font-weight: 800;
     margin-right: 4px;
 }
+     .xorys-bet-panel {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(12, 12, 15, 0.96) 45%, #09090b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+}
+
+.xorys-bet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.xorys-bet-main-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.xorys-bet-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 6px;
+    gap: 6px;
+}
+
+.xorys-bet-step-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.xorys-bet-input-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+
+.xorys-bet-input {
+    width: 100%;
+    max-width: 96px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+.xorys-bet-input::-webkit-outer-spin-button,
+.xorys-bet-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.xorys-bet-star-badge {
+    font-size: 14px;
+    color: #ffffff;
+    opacity: 0.85;
+    user-select: none;
+}
+
+.xorys-bet-cta {
+    padding: 0 22px;
+    min-width: 122px;
+    border-radius: 14px;
+    border: 1px solid #ffffff;
+    background: #ffffff;
+    color: #09090b;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.18);
+}
+
+.xorys-bet-cta:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.xorys-bet-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.xorys-bet-range {
+    flex: 1;
+    accent-color: #ffffff;
+    cursor: pointer;
+}
+
+.xorys-bet-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.xorys-bet-preset-btn {
+    padding: 9px 6px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.xorys-bet-preset-btn.is-active {
+    background: #ffffff;
+    color: #09090b;
+    border-color: #ffffff;
+}
 </style>
 </head>
 <body>
@@ -3191,6 +3340,11 @@
                 <span id="playerNickname" class="player-tag">@игрок</span>
             </div>
         </div>
+
+        <div id="rocketBetPanelMount"></div>
+
+        <button class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
+    </div>
 
         <!-- ПРАВИЛЬНЫЙ БЛОК СТАВОК ДЛЯ РАКЕТЫ (НЕ РЫБОЛОВЛЯ!) -->
         <div class="betting-box">
@@ -7694,7 +7848,173 @@ let _saveBalanceTimer = null;
             scheduleSaveBalance();
         };
 
-        
+        let xorysBetAmount = 10;
+let xorysActiveBetSubmit = null;
+
+function getMaxAvailableBet() {
+    const bal = typeof starsBalance === 'number' && !Number.isNaN(starsBalance)
+        ? Math.floor(starsBalance)
+        : 100;
+    return Math.max(1, bal);
+}
+
+function setXorysBetAmount(rawValue) {
+    const maxBet = getMaxAvailableBet();
+    const numeric = parseInt(String(rawValue).replace(/[^\d]/g, ''), 10);
+    if (Number.isNaN(numeric) || numeric < 1) {
+        xorysBetAmount = 1;
+    } else {
+        xorysBetAmount = Math.min(numeric, maxBet);
+    }
+    syncXorysBetPanels();
+}
+
+function stepXorysBet(delta) {
+    setXorysBetAmount(xorysBetAmount + delta);
+}
+
+function multiplyXorysBet(factor) {
+    setXorysBetAmount(Math.round(xorysBetAmount * factor));
+}
+
+function syncXorysBetPanels() {
+    const maxBet = getMaxAvailableBet();
+    document.querySelectorAll('[data-xorys-bet-input]').forEach((input) => {
+        if (document.activeElement !== input) {
+            input.value = String(xorysBetAmount);
+        }
+    });
+    document.querySelectorAll('[data-xorys-bet-range]').forEach((range) => {
+        range.max = String(maxBet);
+        range.value = String(Math.min(xorysBetAmount, maxBet));
+    });
+    document.querySelectorAll('[data-xorys-bet-max-label]').forEach((el) => {
+        el.textContent = String(maxBet);
+    });
+    document.querySelectorAll('[data-xorys-preset]').forEach((btn) => {
+        const val = Number(btn.getAttribute('data-xorys-preset'));
+        btn.classList.toggle('is-active', val === xorysBetAmount);
+    });
+}
+
+function renderXorysBetPanelHtml({ ctaText = 'СТАВКА', subtitle = 'СТАВКА В ЗВЁЗДАХ', gameTag = 'ИГРА' } = {}) {
+    const maxBet = getMaxAvailableBet();
+    return `
+        <div class="xorys-bet-panel">
+            <div class="xorys-bet-header">
+                <span>${subtitle}</span>
+                <span>${gameTag}</span>
+            </div>
+            <div class="xorys-bet-main-row">
+                <div class="xorys-bet-stepper">
+                    <button type="button" class="xorys-bet-step-btn" onclick="stepXorysBet(-1)" aria-label="Уменьшить ставку">−</button>
+                    <div class="xorys-bet-input-wrap">
+                        <input
+                            type="number"
+                            min="1"
+                            step="1"
+                            class="xorys-bet-input"
+                            data-xorys-bet-input
+                            value="${xorysBetAmount}"
+                            oninput="setXorysBetAmount(this.value)"
+                            onblur="syncXorysBetPanels()"
+                        />
+                        <span class="xorys-bet-star-badge">★</span>
+                    </div>
+                    <button type="button" class="xorys-bet-step-btn" onclick="stepXorysBet(1)" aria-label="Увеличить ставку">+</button>
+                </div>
+                <button type="button" class="xorys-bet-cta" data-xorys-bet-cta onclick="triggerXorysBetSubmit()">
+                    ${ctaText}
+                </button>
+            </div>
+            <div class="xorys-bet-slider-row">
+                <span>1</span>
+                <input
+                    type="range"
+                    min="1"
+                    max="${maxBet}"
+                    value="${Math.min(xorysBetAmount, maxBet)}"
+                    class="xorys-bet-range"
+                    data-xorys-bet-range
+                    oninput="setXorysBetAmount(this.value)"
+                />
+                <span data-xorys-bet-max-label>${maxBet}</span>
+            </div>
+            <div class="xorys-bet-presets">
+                <button type="button" class="xorys-bet-preset-btn" data-xorys-preset="10" onclick="setXorysBetAmount(10)">10 ★</button>
+                <button type="button" class="xorys-bet-preset-btn" data-xorys-preset="50" onclick="setXorysBetAmount(50)">50 ★</button>
+                <button type="button" class="xorys-bet-preset-btn" data-xorys-preset="100" onclick="setXorysBetAmount(100)">100 ★</button>
+                <button type="button" class="xorys-bet-preset-btn" onclick="setXorysBetAmount(getMaxAvailableBet())">МАКС</button>
+            </div>
+        </div>
+    `;
+}
+
+function bindXorysBetSubmit(fn) {
+    xorysActiveBetSubmit = fn;
+}
+
+function triggerXorysBetSubmit() {
+    if (typeof xorysActiveBetSubmit === 'function') {
+        xorysActiveBetSubmit(xorysBetAmount);
+    }
+}
+
+        function getRocketCtaLabel() {
+    if (!isPlayingRocket) return 'СТАВКА';
+    const winNow = Math.min(ROCKET_MAX_WIN, Math.floor(activeRocketBet * currentMultiplier));
+    return `ЗАБРАТЬ (${winNow})`;
+}
+
+function mountRocketBetPanel() {
+    const mount = document.getElementById('rocketBetPanelMount');
+    if (!mount || typeof renderXorysBetPanelHtml !== 'function') return;
+
+    mount.innerHTML = renderXorysBetPanelHtml({
+        ctaText: getRocketCtaLabel(),
+        subtitle: 'СТАВКА (ЗВЁЗДЫ)',
+        gameTag: 'РАКЕТА'
+    });
+
+    bindXorysBetSubmit((amount) => {
+        currentBetRocket = amount;
+        syncBetUI('rocket', amount);
+        handleRocketClick();
+        mountRocketBetPanel();
+    });
+
+    xorysBetAmount = currentBetRocket;
+    syncXorysBetPanels();
+}
+
+const _origOpenRocketGame = openRocketGame;
+openRocketGame = function() {
+    _origOpenRocketGame();
+    mountRocketBetPanel();
+};
+
+const _origHandleRocketClick = handleRocketClick;
+handleRocketClick = function() {
+    _origHandleRocketClick();
+    mountRocketBetPanel();
+    if (isPlayingRocket) {
+        const syncTimer = setInterval(() => {
+            if (!isPlayingRocket) {
+                clearInterval(syncTimer);
+                mountRocketBetPanel();
+                return;
+            }
+            const cta = document.querySelector('#rocketBetPanelMount [data-xorys-bet-cta]');
+            if (cta) cta.textContent = getRocketCtaLabel();
+        }, 120);
+    }
+};
+
+const _origEndRocketGame = endRocketGame;
+endRocketGame = function(isWin) {
+    _origEndRocketGame(isWin);
+    mountRocketBetPanel();
+};
 
         /* --- ИНИЦИАЛИЗАЦИЯ --- */
         updateBalanceUI();
