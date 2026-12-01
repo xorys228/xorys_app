@@ -1947,24 +1947,26 @@
 }
 /* Без квадрата, рамки и фона — только сама картинка */
 .xorys-game-thumb {
-    width: 88px;
-    height: 88px;
-    margin-left: -6px;
-    background: none;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
+    width: 92px !important;
+    height: 92px !important;
+    min-width: 92px !important;
+    flex: 0 0 92px !important;
+    margin-left: -8px !important;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
     position: relative;
-    overflow: visible;
+    overflow: visible !important;
 }
 
 .xorys-game-thumb img {
-    width: 100%;
-    height: 100%;
+    width: 120%;
+    height: 120%;
+    max-width: none;
     object-fit: contain;
     display: block;
     user-select: none;
@@ -1984,24 +1986,28 @@
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
-/* 3. Рулетка x14 — плавное вращение по кругу */
+/* 3. Рулетка x14 — быстрый прокрут, остановка и повтор */
 .xorys-anim-roulette img {
-    animation: xorysSpinFull 8s linear infinite;
+    animation: xorysSpinBurst 4.2s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
-/* 4. Фри рулетка — плавное вращение по кругу */
+/* 4. Фри рулетка — быстрый прокрут, остановка и повтор */
 .xorys-anim-free-roulette img {
-    animation: xorysSpinFull 6s linear infinite;
+    animation: xorysSpinBurst 3.6s cubic-bezier(0.22, 0.9, 0.36, 1) infinite;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
 }
 
-@keyframes xorysSpinFull {
-    from {
+/* ~45% цикла — резкий прокрут, ~55% цикла — полная остановка */
+@keyframes xorysSpinBurst {
+    0% {
         transform: rotate(0deg);
     }
-    to {
-        transform: rotate(360deg);
+    45% {
+        transform: rotate(720deg);
+    }
+    100% {
+        transform: rotate(720deg);
     }
 }
 
