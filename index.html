@@ -1945,7 +1945,98 @@
         background-position: -200% 0%;
     }
 }
+/* Базовый контейнер иконки в карточке игры */
+.xorys-game-thumb {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
 
+.xorys-game-thumb img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+    will-change: transform, filter;
+}
+
+/* 1. Ракета — плавный взлёт и дрожь тяги */
+.xorys-anim-rocket img {
+    animation: xorysRocketFloat 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 10px rgba(255, 110, 40, 0.25));
+}
+
+/* 2. Мины — аккуратное покачивание и пульс фитиля */
+.xorys-anim-mines img {
+    animation: xorysMinesSway 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 4px 10px rgba(255, 190, 50, 0.22));
+}
+
+/* 3. Рулетка — плавный микро-поворот колеса */
+.xorys-anim-roulette img {
+    animation: xorysWheelGentle 5.5s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.14));
+}
+
+/* 4. Фри рулетка — мягкое свечение и лёгкий ход */
+.xorys-anim-free-roulette img {
+    animation: xorysFreeWheelGlow 3.2s ease-in-out infinite;
+}
+
+/* Лёгкий отклик при наведении / нажатии на карточку */
+.game-card-row:hover .xorys-game-thumb img {
+    transform: scale(1.07);
+    transition: transform 0.22s ease;
+}
+
+@keyframes xorysRocketFloat {
+    0%, 100% {
+        transform: translate(0px, 1px) rotate(-1deg) scale(1);
+    }
+    50% {
+        transform: translate(2px, -3px) rotate(1.5deg) scale(1.04);
+    }
+}
+
+@keyframes xorysMinesSway {
+    0%, 100% {
+        transform: rotate(-3deg) scale(1);
+    }
+    50% {
+        transform: rotate(3.5deg) scale(1.03);
+    }
+}
+
+@keyframes xorysWheelGentle {
+    0%, 100% {
+        transform: rotate(-8deg) scale(1);
+    }
+    50% {
+        transform: rotate(8deg) scale(1.03);
+    }
+}
+
+@keyframes xorysFreeWheelGlow {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
+    }
+    50% {
+        transform: scale(1.04);
+        filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.5));
+    }
+}
 </style>
 </head>
 <body>
@@ -7765,7 +7856,74 @@ let _saveBalanceTimer = null;
             } catch (e) {}
             scheduleSaveBalance();
         };
-        
+
+        const XORYS_GAME_ICONS = {
+    rocket: {
+        match: ['RAKETA', 'РАКЕТА'],
+        src: encodeURI('images/Глянцевая ракета в полёте.png'),
+        animClass: 'xorys-anim-rocket'
+    },
+    mines: {
+        match: ['МИНЫ', 'MINES'],
+        src: encodeURI('images/Глянцевая бомба с горящим фитилём.png'),
+        animClass: 'xorys-anim-mines'
+    },
+    roulette: {
+        match: ['РУЛЕТКА x14', 'РУЛЕТКА X14', 'КОЛЕСО'],
+        src: encodeURI('images/Неоновое колесо удачи.png'),
+        animClass: 'xorys-anim-roulette'
+    },
+    freeRoulette: {
+        match: ['РУЛЕТКА FREE', 'FREE'],
+        src: encodeURI('images/Глянцевое колесо удачи со звездой (1).png'),
+        animClass: 'xorys-anim-free-roulette'
+    }
+};
+
+function applyAnimatedGameIcons() {
+    const cards = document.querySelectorAll('.game-card-row');
+    cards.forEach((card) => {
+        const text = (card.textContent || '').toUpperCase();
+        const cfg = Object.values(XORYS_GAME_ICONS).find((item) =>
+            item.match.some((key) => text.includes(key.toUpperCase()))
+        );
+        if (!cfg) return;
+
+        let thumb = card.querySelector('.xorys-game-thumb');
+        if (!thumb) {
+            const firstMedia = card.querySelector('img, svg, .game-icon, .xorys-boxes-icon');
+            thumb = document.createElement('div');
+            thumb.className = 'xorys-game-thumb';
+            if (firstMedia && firstMedia.parentElement) {
+                firstMedia.replaceWith(thumb);
+            } else {
+                card.prepend(thumb);
+            }
+        }
+
+        thumb.classList.remove(
+            'xorys-anim-rocket',
+            'xorys-anim-mines',
+            'xorys-anim-roulette',
+            'xorys-anim-free-roulette'
+        );
+        thumb.classList.add(cfg.animClass);
+
+        let img = thumb.querySelector('img');
+        if (!img) {
+            img = document.createElement('img');
+            thumb.appendChild(img);
+        }
+        img.src = cfg.src;
+        img.alt = cfg.match[0];
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    applyAnimatedGameIcons();
+    setTimeout(applyAnimatedGameIcons, 400);
+    setTimeout(applyAnimatedGameIcons, 1200);
+});
 
         /* --- ИНИЦИАЛИЗАЦИЯ --- */
         updateBalanceUI();
