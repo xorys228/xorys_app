@@ -2458,7 +2458,6 @@
         opacity: 1;
     }
 }
-
 /* Указатель (пимпочка) в карточках игр */
 .xorys-game-thumb {
     position: relative;
@@ -2472,17 +2471,34 @@
 .xorys-game-thumb .xorys-game-pointer,
 img.xorys-game-pointer {
     position: absolute !important;
-    top: -17px !important;
+    top: -22px !important;
     left: 52% !important;
-    transform: translateX(-50%) scale(3.5) rotate(0deg) !important;
-    transform-origin: 50% 0% !important;
-    animation: none !important;
     width: 22px !important;
     height: auto !important;
     max-width: none !important;
     max-height: none !important;
+    transform-origin: 50% 0% !important;
     pointer-events: none;
     z-index: 25 !important;
+    animation: xorysPointerTick 3.6s ease-in-out infinite !important;
+}
+
+@keyframes xorysPointerTick {
+    0%, 51% {
+        transform: translateX(-50%) scale(3.5) rotate(0deg);
+    }
+    55% {
+        transform: translateX(-50%) scale(3.5) rotate(-14deg);
+    }
+    61% {
+        transform: translateX(-50%) scale(3.5) rotate(6deg);
+    }
+    66% {
+        transform: translateX(-50%) scale(3.5) rotate(-3deg);
+    }
+    70%, 100% {
+        transform: translateX(-50%) scale(3.5) rotate(0deg);
+    }
 }
 
 /* Универсальный контейнер рулетки и стрелки */
