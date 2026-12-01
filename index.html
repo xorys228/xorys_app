@@ -7862,11 +7862,14 @@ function syncXorysBetPanels() {
     });
 }
 
-let xorysBetAmount = 10;
-let xorysActiveBetSubmit = null;
+if (typeof xorysBetAmount === 'undefined') {
+    var xorysBetAmount = 10;
+}
+if (typeof xorysActiveBetSubmit === 'undefined') {
+    var xorysActiveBetSubmit = null;
+}
 
 function getMaxAvailableBet() {
-    // Пытаемся взять текущий баланс звёзд из разных возможных переменных/элементов проекта
     const candidates = [
         typeof userStars !== 'undefined' ? Number(userStars) : NaN,
         typeof starsBalance !== 'undefined' ? Number(starsBalance) : NaN,
