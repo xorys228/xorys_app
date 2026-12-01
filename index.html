@@ -2458,6 +2458,47 @@
         opacity: 1;
     }
 }
+
+/* Указатель (пимпочка) в карточках игр */
+.xorys-game-thumb {
+    position: relative;
+}
+
+.xorys-game-pointer {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Универсальный контейнер рулетки и стрелки */
+.roulette-wheel-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.roulette-wheel {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.roulette-pointer {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+}
 </style>
 
            <!-- 3. МИНЫ СТАРС (крупная бомба с циклом взрыва и синим свечением позади) -->
@@ -7858,7 +7899,7 @@ let _saveBalanceTimer = null;
             scheduleSaveBalance();
         };
 
-      const XORYS_GAME_ICONS = {
+   const XORYS_GAME_ICONS = {
     rocket: {
         match: ['RAKETA', 'РАКЕТА'],
         src: 'images/rocket.png',
@@ -7882,6 +7923,28 @@ let _saveBalanceTimer = null;
         animClass: 'xorys-anim-free-roulette'
     }
 };
+
+(function ensureXorysGamePointerStyle() {
+    if (document.getElementById('xorys-game-pointer-style')) return;
+    const style = document.createElement('style');
+    style.id = 'xorys-game-pointer-style';
+    style.textContent = `
+        .xorys-game-thumb {
+            position: relative;
+        }
+        .xorys-game-pointer {
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: auto;
+            pointer-events: none;
+            z-index: 3;
+        }
+    `;
+    document.head.appendChild(style);
+})();
 
 function applyAnimatedGameIcons() {
     const cards = document.querySelectorAll('.game-card-row');
@@ -7912,13 +7975,26 @@ function applyAnimatedGameIcons() {
         );
         thumb.classList.add(cfg.animClass);
 
-        let img = thumb.querySelector('img');
+        let img = thumb.querySelector('img:not(.xorys-game-pointer)');
         if (!img) {
             img = document.createElement('img');
-            thumb.appendChild(img);
+            thumb.prepend(img);
         }
         img.src = cfg.src;
         img.alt = cfg.match[0];
+
+        let pointerImg = thumb.querySelector('img.xorys-game-pointer');
+        if (cfg.pointerSrc) {
+            if (!pointerImg) {
+                pointerImg = document.createElement('img');
+                pointerImg.className = 'xorys-game-pointer';
+                pointerImg.alt = '';
+                thumb.appendChild(pointerImg);
+            }
+            pointerImg.src = cfg.pointerSrc;
+        } else if (pointerImg) {
+            pointerImg.remove();
+        }
     });
 }
 
