@@ -2186,56 +2186,9 @@
     font-size: 9.5px;
     text-transform: uppercase;
 }
-     /* === ЖИВАЯ ЛЕНТА (ГОРИЗОНТАЛЬНЫЙ СЛАЙДЕР) + ЗАНОС ДНЯ + СТАТУСЫ === */
-.best-win-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 6px 10px;
-    margin-bottom: 6px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 10.5px;
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-.best-win-label {
-    color: rgba(255, 255, 255, 0.65);
-    white-space: nowrap;
-}
-
-.best-win-value {
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.best-win-amount {
-    color: #4ade80;
-    white-space: nowrap;
-}
-
-.player-status-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 6px;
-    border-radius: 999px;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.live-feed-box {
+    /* === ЖИВАЯ ЛЕНТА В ЛОББИ И ПЛАШКИ ИСХОДОВ В КАЖДОЙ ИГРЕ === */
+.live-feed-box,
+.game-personal-stats {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -2247,8 +2200,18 @@
     padding-bottom: 1px;
 }
 
-.live-feed-box::-webkit-scrollbar {
+.live-feed-box::-webkit-scrollbar,
+.game-personal-stats::-webkit-scrollbar {
     display: none;
+}
+
+.game-personal-stats {
+    min-height: 36px;
+    padding: 6px 8px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .live-feed-chip {
@@ -2298,51 +2261,6 @@
     color: rgba(255, 255, 255, 0.5);
     font-size: 9.5px;
     text-transform: uppercase;
-}
-
-/* === СТАТИСТИКА ВНУТРИ КАЖДОЙ ИГРЫ === */
-.game-personal-stats {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 7px 10px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 10.5px;
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-.gps-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    min-width: 0;
-    flex: 1;
-}
-
-.gps-label {
-    font-size: 9px;
-    color: rgba(255, 255, 255, 0.55);
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.gps-val {
-    color: #ffffff;
-    white-space: nowrap;
-}
-
-.gps-val.win {
-    color: #4ade80;
-}
-
-.gps-val.loss {
-    color: #f87171;
 }
 </style>
 </head>
@@ -8594,7 +8512,7 @@ async function loadReviewsData(category = 'all') {
 }
 
    const LIVE_FEED_API = 'https://trinity-pour-applied-dept.trycloudflare.com';
-const GAME_STATS_STORAGE_KEY = 'xorys_game_personal_stats_v1';
+const GAME_HISTORY_STORAGE_KEY = 'xorys_game_personal_history_v1';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -8604,43 +8522,48 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function getPlayerStatus(stats = {}) {
-  const games = Number(stats.gamesPlayed ?? (typeof totalGamesPlayed !== 'undefined' ? totalGamesPlayed : 0));
-  const won = Number(stats.starsWon ?? (typeof totalStarsWon !== 'undefined' ? totalStarsWon : 0));
-  const maxWin = Number(stats.maxWin ?? 0);
-
-  if (won >= 1000 || maxWin >= 250) return 'HIGHROLLER';
-  if (maxWin >= 100 || won >= 300) return 'LUCKY';
-  if (games >= 10) return 'PLAYER';
-  return 'NEW';
+function getCurrentPlayerIdentity() {
+  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+  const userId = tgUser?.id || window.userId || '';
+  const rawNick = tgUser?.username
+    ? `@${tgUser.username}`
+    : (tgUser?.first_name || window.username || (userId ? `Игрок #${userId}` : '@игрок'));
+  const avatarUrl = tgUser?.photo_url || window.avatarUrl || '';
+  return { userId, nick: rawNick, avatarUrl };
 }
 
-function updatePlayerStatusBadge() {
-  const badge = document.getElementById('myPlayerStatusBadge');
-  if (!badge) return;
-  badge.innerText = getPlayerStatus({
-    gamesPlayed: typeof totalGamesPlayed !== 'undefined' ? totalGamesPlayed : 0,
-    starsWon: typeof totalStarsWon !== 'undefined' ? totalStarsWon : 0
-  });
+function renderAvatarHtml(nick, avatarUrl) {
+  const letter = escapeHtml(String(nick || 'X').replace(/^@/, '').trim().charAt(0).toUpperCase() || 'X');
+  const safeNick = escapeHtml(nick || 'Игрок');
+  const src = avatarUrl
+    ? (avatarUrl.startsWith('http') ? avatarUrl : `${LIVE_FEED_API}${avatarUrl}`)
+    : '';
+
+  if (!src) {
+    return `<div class="live-feed-avatar">${letter}</div>`;
+  }
+
+  return `<img class="live-feed-avatar" src="${escapeHtml(src)}" alt="${safeNick}" onerror="this.outerHTML='<div class=\\'live-feed-avatar\\'>${letter}</div>'">`;
 }
 
-function loadAllGameStats() {
+function loadAllGameHistories() {
   try {
-    const raw = localStorage.getItem(GAME_STATS_STORAGE_KEY);
+    const raw = localStorage.getItem(GAME_HISTORY_STORAGE_KEY);
     return raw ? JSON.parse(raw) : {};
   } catch (e) {
     return {};
   }
 }
 
-function saveAllGameStats(statsObj) {
+function saveAllGameHistories(obj) {
   try {
-    localStorage.setItem(GAME_STATS_STORAGE_KEY, JSON.stringify(statsObj));
+    localStorage.setItem(GAME_HISTORY_STORAGE_KEY, JSON.stringify(obj));
   } catch (e) {}
 }
 
 function renderGameStatsBoxes(targetGameName = null) {
-  const all = loadAllGameStats();
+  const all = loadAllGameHistories();
+  const me = getCurrentPlayerIdentity();
   const boxes = document.querySelectorAll('[data-game-stats]');
 
   boxes.forEach(box => {
@@ -8648,137 +8571,68 @@ function renderGameStatsBoxes(targetGameName = null) {
     if (!gameName) return;
     if (targetGameName && gameName !== targetGameName) return;
 
-    const st = all[gameName] || {
-      maxWin: 0,
-      winCount: 0,
-      winSum: 0,
-      lossCount: 0,
-      lossSum: 0
-    };
+    const list = Array.isArray(all[gameName]) ? all[gameName] : [];
+    if (!list.length) {
+      box.innerHTML = `
+        <div class="live-feed-chip">
+          ${renderAvatarHtml(me.nick, me.avatarUrl)}
+          <span class="live-feed-nick">${escapeHtml(me.nick)}</span>
+          <span class="live-feed-game">пока нет игр</span>
+        </div>
+      `;
+      return;
+    }
 
-    box.innerHTML = `
-      <div class="gps-item">
-        <span class="gps-label">МАКС. ВЫИГРЫШ</span>
-        <span class="gps-val">${Number(st.maxWin || 0)} ★</span>
-      </div>
-      <div class="gps-item">
-        <span class="gps-label">ВЫИГРЫШИ (${st.winCount || 0})</span>
-        <span class="gps-val win">+${Number(st.winSum || 0)} ★</span>
-      </div>
-      <div class="gps-item">
-        <span class="gps-label">ПРОИГРЫШИ (${st.lossCount || 0})</span>
-        <span class="gps-val loss">-${Number(st.lossSum || 0)} ★</span>
-      </div>
-    `;
+    const prevScrollLeft = box.scrollLeft;
+    box.innerHTML = list.slice(0, 10).map(entry => {
+      const isWin = entry.outcome === 'win';
+      const amount = Math.abs(Number(entry.amount) || 0);
+      const deltaText = isWin ? `+${amount} ★` : `-${amount} ★`;
+      const nick = entry.username || me.nick;
+      const avatar = entry.avatar_url || me.avatarUrl;
+
+      return `
+        <div class="live-feed-chip">
+          ${renderAvatarHtml(nick, avatar)}
+          <span class="live-feed-nick">${escapeHtml(nick)}</span>
+          <span class="live-feed-delta ${isWin ? 'win' : 'loss'}">${deltaText}</span>
+        </div>
+      `;
+    }).join('');
+    box.scrollLeft = prevScrollLeft;
   });
 }
 
 function recordPersonalGameOutcome(outcome, amount, gameName) {
   if (!gameName) return;
-  const val = Math.abs(Number(amount) || 0);
-  const all = loadAllGameStats();
+  const me = getCurrentPlayerIdentity();
+  const all = loadAllGameHistories();
+  const list = Array.isArray(all[gameName]) ? all[gameName] : [];
 
-  if (!all[gameName]) {
-    all[gameName] = {
-      maxWin: 0,
-      winCount: 0,
-      winSum: 0,
-      lossCount: 0,
-      lossSum: 0
-    };
-  }
+  list.unshift({
+    outcome,
+    amount: Math.abs(Number(amount) || 0),
+    username: me.nick,
+    avatar_url: me.avatarUrl,
+    ts: Date.now()
+  });
 
-  if (outcome === 'win') {
-    all[gameName].winCount += 1;
-    all[gameName].winSum = Number((all[gameName].winSum + val).toFixed(1));
-    if (val > (all[gameName].maxWin || 0)) {
-      all[gameName].maxWin = val;
-    }
-  } else if (outcome === 'loss') {
-    all[gameName].lossCount += 1;
-    all[gameName].lossSum = Number((all[gameName].lossSum + val).toFixed(1));
-  }
-
-  saveAllGameStats(all);
+  all[gameName] = list.slice(0, 15);
+  saveAllGameHistories(all);
   renderGameStatsBoxes(gameName);
-}
-
-function renderBestWinOfDay(items = []) {
-  const box = document.getElementById('bestWinOfDayBox');
-  if (!box) return;
-
-  const nowSec = Math.floor(Date.now() / 1000);
-  const dayAgoSec = nowSec - 86400;
-
-  const wins = items.filter(item => {
-    const isWin = item.outcome === 'win' || item.type === 'win';
-    if (!isWin) return false;
-
-    const rawTs = item.created_at ?? item.timestamp ?? item.ts;
-    if (rawTs === undefined || rawTs === null) return true;
-
-    const numTs = Number(rawTs);
-    if (!Number.isNaN(numTs) && numTs > 0) {
-      const tsSec = numTs > 1e12 ? Math.floor(numTs / 1000) : numTs;
-      return tsSec >= dayAgoSec;
-    }
-
-    const parsedMs = Date.parse(rawTs);
-    if (!Number.isNaN(parsedMs)) {
-      return Math.floor(parsedMs / 1000) >= dayAgoSec;
-    }
-
-    return true;
-  });
-
-  if (!wins.length) {
-    box.style.display = 'none';
-    box.innerHTML = '';
-    return;
-  }
-
-  wins.sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
-  const top = wins[0];
-
-  const rawNick = top.username || `Игрок #${top.user_id || ''}`;
-  const nick = escapeHtml(rawNick.startsWith('@') ? rawNick : `@${rawNick}`);
-  const amount = Math.abs(Number(top.amount) || 0);
-  const game = escapeHtml(top.game || 'РАКЕТА');
-  const status = getPlayerStatus({
-    gamesPlayed: top.games_played ?? 15,
-    starsWon: top.total_won ?? amount,
-    maxWin: amount
-  });
-
-  box.style.display = 'flex';
-  box.innerHTML = `
-    <span class="best-win-label"><i class="fa-solid fa-crown" style="margin-right: 4px;"></i>ЗАНОС ДНЯ</span>
-    <span class="best-win-value">${nick} · ${game} <span class="player-status-badge">${status}</span></span>
-    <span class="best-win-amount">+${amount} ★</span>
-  `;
 }
 
 function renderLiveFeedRow(item) {
   const nick = item.username || `Игрок #${item.user_id || ''}`;
-  const letter = escapeHtml(nick.replace(/^@/, '').trim().charAt(0).toUpperCase() || 'X');
   const isWin = item.outcome === 'win';
   const amount = Math.abs(Number(item.amount) || 0);
   const deltaText = isWin ? `+${amount} ★` : `-${amount} ★`;
   const gameName = escapeHtml(item.game || 'РАКЕТА');
   const safeNick = escapeHtml(nick);
 
-  const avatarSrc = item.avatar_url
-    ? (item.avatar_url.startsWith('http') ? item.avatar_url : `${LIVE_FEED_API}${item.avatar_url}`)
-    : '';
-
-  const fallbackAvatar = `<div class="live-feed-avatar">${letter}</div>`;
-  const avatarHtml = avatarSrc
-    ? `<img class="live-feed-avatar" src="${escapeHtml(avatarSrc)}" alt="${safeNick}" onerror="this.outerHTML='<div class=\\'live-feed-avatar\\'>${letter}</div>'">`
-    : fallbackAvatar;
-
   return `
     <div class="live-feed-chip">
-      ${avatarHtml}
+      ${renderAvatarHtml(nick, item.avatar_url || '')}
       <span class="live-feed-nick">${safeNick}</span>
       <span class="live-feed-delta ${isWin ? 'win' : 'loss'}">${deltaText}</span>
       <span class="live-feed-game">${gameName}</span>
@@ -8794,9 +8648,6 @@ async function loadLiveFeed() {
     const res = await fetch(`${LIVE_FEED_API}/api/live_feed`);
     const data = await res.json();
     const items = Array.isArray(data.items) ? data.items : [];
-
-    renderBestWinOfDay(items);
-    updatePlayerStatusBadge();
 
     if (!items.length) {
       box.innerHTML = `
@@ -8818,7 +8669,6 @@ async function loadLiveFeed() {
 
 async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
   recordPersonalGameOutcome(outcome, amount, game);
-  updatePlayerStatusBadge();
 
   const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
   const userId = tgUser?.id || window.userId;
@@ -8845,9 +8695,6 @@ async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
 }
 
 renderGameStatsBoxes();
-updatePlayerStatusBadge();
-loadLiveFeed();
-setInterval(loadLiveFeed, 4000);
 loadLiveFeed();
 setInterval(loadLiveFeed, 4000);
 
