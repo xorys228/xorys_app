@@ -2123,45 +2123,40 @@
     color: var(--text-dim);
 }
      .live-feed-box {
-    max-height: 112px; /* ~3-4 строки */
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding-right: 4px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
-}
-
-.live-feed-box::-webkit-scrollbar {
-    width: 3px;
-}
-
-.live-feed-box::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-}
-
-.live-feed-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 1.25;
-}
-
-.live-feed-left {
     display: flex;
     align-items: center;
     gap: 6px;
-    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+}
+
+.live-feed-box::-webkit-scrollbar {
+    display: none;
+}
+
+.live-feed-chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
 }
 
 .live-feed-avatar {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     object-fit: cover;
     flex-shrink: 0;
@@ -2176,24 +2171,20 @@
 
 .live-feed-nick {
     color: #ffffff;
-    white-space: nowrap;
 }
 
-.live-feed-outcome.win {
+.live-feed-delta.win {
     color: #4ade80;
-    white-space: nowrap;
 }
 
-.live-feed-outcome.loss {
+.live-feed-delta.loss {
     color: #f87171;
-    white-space: nowrap;
 }
 
 .live-feed-game {
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 10px;
-    white-space: nowrap;
-    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 9.5px;
+    text-transform: uppercase;
 }
 </style>
 </head>
@@ -2242,9 +2233,9 @@
         </div>
 
        <!-- ЖИВАЯ СТРОКА ВЫИГРЫШЕЙ -->
-<div class="profile-feature-card" style="padding: 9px 13px; margin-bottom: 12px; background: #050507;">
-    <div style="display: flex; align-items: flex-start; gap: 8px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.75);">
-        <i class="fa-solid fa-bolt" style="color: #ffffff; margin-top: 3px;"></i>
+<div class="profile-feature-card" style="padding: 8px 12px; margin-bottom: 12px; background: #050507;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-bolt" style="color: #ffffff; font-size: 11px; flex-shrink: 0;"></i>
         <div id="liveFeedBox" class="live-feed-box" style="flex: 1; min-width: 0;"></div>
     </div>
 </div>
@@ -8448,7 +8439,7 @@ function renderLiveFeedRow(item) {
   const letter = escapeHtml(nick.replace(/^@/, '').trim().charAt(0).toUpperCase() || 'X');
   const isWin = item.outcome === 'win';
   const amount = Math.abs(Number(item.amount) || 0);
-  const outcomeText = isWin ? `выиграл ${amount} ★` : `проиграл ${amount} ★`;
+  const deltaText = isWin ? `+${amount} ★` : `-${amount} ★`;
   const gameName = escapeHtml(item.game || 'РАКЕТА');
   const safeNick = escapeHtml(nick);
 
@@ -8462,12 +8453,10 @@ function renderLiveFeedRow(item) {
     : fallbackAvatar;
 
   return `
-    <div class="live-feed-row">
-      <div class="live-feed-left">
-        ${avatarHtml}
-        <span class="live-feed-nick">${safeNick}</span>
-        <span class="live-feed-outcome ${isWin ? 'win' : 'loss'}">${outcomeText}</span>
-      </div>
+    <div class="live-feed-chip">
+      ${avatarHtml}
+      <span class="live-feed-nick">${safeNick}</span>
+      <span class="live-feed-delta ${isWin ? 'win' : 'loss'}">${deltaText}</span>
       <span class="live-feed-game">${gameName}</span>
     </div>
   `;
@@ -8484,20 +8473,17 @@ async function loadLiveFeed() {
 
     if (!items.length) {
       box.innerHTML = `
-        <div class="live-feed-row">
-          <div class="live-feed-left">
-            <div class="live-feed-avatar">X</div>
-            <span class="live-feed-nick">Пока нет реальных игр</span>
-          </div>
-          <span class="live-feed-game">РАКЕТА</span>
+        <div class="live-feed-chip">
+          <div class="live-feed-avatar">X</div>
+          <span class="live-feed-nick">Пока нет реальных игр</span>
         </div>
       `;
       return;
     }
 
-    const prevScrollTop = box.scrollTop;
-    box.innerHTML = items.slice(0, 5).map(renderLiveFeedRow).join('');
-    box.scrollTop = prevScrollTop;
+    const prevScrollLeft = box.scrollLeft;
+    box.innerHTML = items.slice(0, 4).map(renderLiveFeedRow).join('');
+    box.scrollLeft = prevScrollLeft;
   } catch (err) {
     console.error('Live feed error:', err);
   }
