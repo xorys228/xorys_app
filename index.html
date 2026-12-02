@@ -2186,6 +2186,164 @@
     font-size: 9.5px;
     text-transform: uppercase;
 }
+     /* === ЖИВАЯ ЛЕНТА (ГОРИЗОНТАЛЬНЫЙ СЛАЙДЕР) + ЗАНОС ДНЯ + СТАТУСЫ === */
+.best-win-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.best-win-label {
+    color: rgba(255, 255, 255, 0.65);
+    white-space: nowrap;
+}
+
+.best-win-value {
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.best-win-amount {
+    color: #4ade80;
+    white-space: nowrap;
+}
+
+.player-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.live-feed-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+}
+
+.live-feed-box::-webkit-scrollbar {
+    display: none;
+}
+
+.live-feed-chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.live-feed-avatar {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #ffffff;
+    color: #050507;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.live-feed-nick {
+    color: #ffffff;
+}
+
+.live-feed-delta.win {
+    color: #4ade80;
+}
+
+.live-feed-delta.loss {
+    color: #f87171;
+}
+
+.live-feed-game {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 9.5px;
+    text-transform: uppercase;
+}
+
+/* === СТАТИСТИКА ВНУТРИ КАЖДОЙ ИГРЫ === */
+.game-personal-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.gps-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.gps-label {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.gps-val {
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.gps-val.win {
+    color: #4ade80;
+}
+
+.gps-val.loss {
+    color: #f87171;
+}
 </style>
 </head>
 <body>
@@ -2232,8 +2390,9 @@
             </div>
         </div>
 
-       <!-- ЖИВАЯ СТРОКА ВЫИГРЫШЕЙ -->
+       <!-- ЖИВАЯ ЛЕНТА + ЛУЧШИЙ ЗАНОС ДНЯ -->
 <div class="profile-feature-card" style="padding: 8px 12px; margin-bottom: 12px; background: #050507;">
+    <div id="bestWinOfDayBox" class="best-win-banner" style="display: none;"></div>
     <div style="display: flex; align-items: center; gap: 8px;">
         <i class="fa-solid fa-bolt" style="color: #ffffff; font-size: 11px; flex-shrink: 0;"></i>
         <div id="liveFeedBox" class="live-feed-box" style="flex: 1; min-width: 0;"></div>
@@ -3577,6 +3736,8 @@ img.xorys-game-pointer {
             </div>
         </div>
 
+        <div class="game-personal-stats" data-game-stats="РАКЕТА"></div>
+
         <!-- ПРАВИЛЬНЫЙ БЛОК СТАВОК ДЛЯ РАКЕТЫ (НЕ РЫБОЛОВЛЯ!) -->
         <div class="betting-box">
             <div class="betting-info">
@@ -3610,7 +3771,7 @@ img.xorys-game-pointer {
         <button class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
     </div>
 
-    <!-- ЭКРАН ИГРЫ "РУЛЕТКА" -->
+   <!-- ЭКРАН ИГРЫ "РУЛЕТКА" -->
     <div id="roulettePage" class="page">
         <div class="rg-header">
             <div class="rg-logo">РУЛЕТКА <span>XORYS</span></div>
@@ -3636,6 +3797,8 @@ img.xorys-game-pointer {
             <button class="color-btn" onclick="setRouletteColor('black', this)">ЧЕРНЫЙ (x2)</button>
             <button class="color-btn" onclick="setRouletteColor('green', this)">ЗЕЛЕНЫЙ (x14)</button>
         </div>
+
+        <div class="game-personal-stats" data-game-stats="РУЛЕТКА"></div>
 
         <div class="betting-box">
             <div class="betting-info">
@@ -3686,6 +3849,8 @@ img.xorys-game-pointer {
             <button class="mine-count-btn" onclick="setMinesCount(10, this)">10 МИН</button>
         </div>
 
+        <div class="game-personal-stats" data-game-stats="МИНЫ"></div>
+
         <div class="betting-box">
             <div class="betting-info">
                 <span>СТАВКА (ЗВЕЗДЫ)</span>
@@ -3734,6 +3899,8 @@ img.xorys-game-pointer {
             <canvas id="plinkoCanvas" width="320" height="230"></canvas>
         </div>
 
+        <div class="game-personal-stats" data-game-stats="ПЛИНКО"></div>
+
         <div class="betting-box">
             <div class="betting-info">
                 <span>СТАВКА (ЗВЕЗДЫ)</span>
@@ -3765,7 +3932,6 @@ img.xorys-game-pointer {
 
         <button class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
     </div>
-
     <!-- ЭКРАН ИГРЫ "3D ОРЕЛ И РЕШКА" -->
     <div id="coinflipPage" class="page">
         <div class="rg-header">
@@ -3795,6 +3961,8 @@ img.xorys-game-pointer {
             <button class="color-btn active" onclick="setCoinChoice('heads', this)">ОРЕЛ (x2)</button>
             <button class="color-btn" onclick="setCoinChoice('tails', this)">РЕШКА (x2)</button>
         </div>
+
+        <div class="game-personal-stats" data-game-stats="ОРЁЛ И РЕШКА"></div>
 
         <div class="betting-box">
             <div class="betting-info">
@@ -4064,6 +4232,8 @@ img.xorys-game-pointer {
             <div class="ladder-step" data-step="7"><span class="ladder-step-num">7</span><span class="ladder-step-mult">x25.0</span></div>
         </div>
 
+        <div class="game-personal-stats" data-game-stats="РЫБАЛКА"></div>
+
       <div class="betting-box">
             <div class="betting-info">
                 <span>СТАВКА НА РЫБАЛКУ</span>
@@ -4096,8 +4266,7 @@ img.xorys-game-pointer {
         </div>
 
           <button class="btn-return" onclick="exitIceFishingLobby()"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
-      </div>  
-
+      </div>
     <!-- Вкладка МАРКЕТ -->
     <div id="market" class="page">
         <div class="lobby-header">
@@ -8425,6 +8594,7 @@ async function loadReviewsData(category = 'all') {
 }
 
    const LIVE_FEED_API = 'https://trinity-pour-applied-dept.trycloudflare.com';
+const GAME_STATS_STORAGE_KEY = 'xorys_game_personal_stats_v1';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -8432,6 +8602,160 @@ function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function getPlayerStatus(stats = {}) {
+  const games = Number(stats.gamesPlayed ?? (typeof totalGamesPlayed !== 'undefined' ? totalGamesPlayed : 0));
+  const won = Number(stats.starsWon ?? (typeof totalStarsWon !== 'undefined' ? totalStarsWon : 0));
+  const maxWin = Number(stats.maxWin ?? 0);
+
+  if (won >= 1000 || maxWin >= 250) return 'HIGHROLLER';
+  if (maxWin >= 100 || won >= 300) return 'LUCKY';
+  if (games >= 10) return 'PLAYER';
+  return 'NEW';
+}
+
+function updatePlayerStatusBadge() {
+  const badge = document.getElementById('myPlayerStatusBadge');
+  if (!badge) return;
+  badge.innerText = getPlayerStatus({
+    gamesPlayed: typeof totalGamesPlayed !== 'undefined' ? totalGamesPlayed : 0,
+    starsWon: typeof totalStarsWon !== 'undefined' ? totalStarsWon : 0
+  });
+}
+
+function loadAllGameStats() {
+  try {
+    const raw = localStorage.getItem(GAME_STATS_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveAllGameStats(statsObj) {
+  try {
+    localStorage.setItem(GAME_STATS_STORAGE_KEY, JSON.stringify(statsObj));
+  } catch (e) {}
+}
+
+function renderGameStatsBoxes(targetGameName = null) {
+  const all = loadAllGameStats();
+  const boxes = document.querySelectorAll('[data-game-stats]');
+
+  boxes.forEach(box => {
+    const gameName = box.getAttribute('data-game-stats');
+    if (!gameName) return;
+    if (targetGameName && gameName !== targetGameName) return;
+
+    const st = all[gameName] || {
+      maxWin: 0,
+      winCount: 0,
+      winSum: 0,
+      lossCount: 0,
+      lossSum: 0
+    };
+
+    box.innerHTML = `
+      <div class="gps-item">
+        <span class="gps-label">МАКС. ВЫИГРЫШ</span>
+        <span class="gps-val">${Number(st.maxWin || 0)} ★</span>
+      </div>
+      <div class="gps-item">
+        <span class="gps-label">ВЫИГРЫШИ (${st.winCount || 0})</span>
+        <span class="gps-val win">+${Number(st.winSum || 0)} ★</span>
+      </div>
+      <div class="gps-item">
+        <span class="gps-label">ПРОИГРЫШИ (${st.lossCount || 0})</span>
+        <span class="gps-val loss">-${Number(st.lossSum || 0)} ★</span>
+      </div>
+    `;
+  });
+}
+
+function recordPersonalGameOutcome(outcome, amount, gameName) {
+  if (!gameName) return;
+  const val = Math.abs(Number(amount) || 0);
+  const all = loadAllGameStats();
+
+  if (!all[gameName]) {
+    all[gameName] = {
+      maxWin: 0,
+      winCount: 0,
+      winSum: 0,
+      lossCount: 0,
+      lossSum: 0
+    };
+  }
+
+  if (outcome === 'win') {
+    all[gameName].winCount += 1;
+    all[gameName].winSum = Number((all[gameName].winSum + val).toFixed(1));
+    if (val > (all[gameName].maxWin || 0)) {
+      all[gameName].maxWin = val;
+    }
+  } else if (outcome === 'loss') {
+    all[gameName].lossCount += 1;
+    all[gameName].lossSum = Number((all[gameName].lossSum + val).toFixed(1));
+  }
+
+  saveAllGameStats(all);
+  renderGameStatsBoxes(gameName);
+}
+
+function renderBestWinOfDay(items = []) {
+  const box = document.getElementById('bestWinOfDayBox');
+  if (!box) return;
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  const dayAgoSec = nowSec - 86400;
+
+  const wins = items.filter(item => {
+    const isWin = item.outcome === 'win' || item.type === 'win';
+    if (!isWin) return false;
+
+    const rawTs = item.created_at ?? item.timestamp ?? item.ts;
+    if (rawTs === undefined || rawTs === null) return true;
+
+    const numTs = Number(rawTs);
+    if (!Number.isNaN(numTs) && numTs > 0) {
+      const tsSec = numTs > 1e12 ? Math.floor(numTs / 1000) : numTs;
+      return tsSec >= dayAgoSec;
+    }
+
+    const parsedMs = Date.parse(rawTs);
+    if (!Number.isNaN(parsedMs)) {
+      return Math.floor(parsedMs / 1000) >= dayAgoSec;
+    }
+
+    return true;
+  });
+
+  if (!wins.length) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+
+  wins.sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
+  const top = wins[0];
+
+  const rawNick = top.username || `Игрок #${top.user_id || ''}`;
+  const nick = escapeHtml(rawNick.startsWith('@') ? rawNick : `@${rawNick}`);
+  const amount = Math.abs(Number(top.amount) || 0);
+  const game = escapeHtml(top.game || 'РАКЕТА');
+  const status = getPlayerStatus({
+    gamesPlayed: top.games_played ?? 15,
+    starsWon: top.total_won ?? amount,
+    maxWin: amount
+  });
+
+  box.style.display = 'flex';
+  box.innerHTML = `
+    <span class="best-win-label"><i class="fa-solid fa-crown" style="margin-right: 4px;"></i>ЗАНОС ДНЯ</span>
+    <span class="best-win-value">${nick} · ${game} <span class="player-status-badge">${status}</span></span>
+    <span class="best-win-amount">+${amount} ★</span>
+  `;
 }
 
 function renderLiveFeedRow(item) {
@@ -8471,6 +8795,9 @@ async function loadLiveFeed() {
     const data = await res.json();
     const items = Array.isArray(data.items) ? data.items : [];
 
+    renderBestWinOfDay(items);
+    updatePlayerStatusBadge();
+
     if (!items.length) {
       box.innerHTML = `
         <div class="live-feed-chip">
@@ -8489,8 +8816,10 @@ async function loadLiveFeed() {
   }
 }
 
-// Если исход игры фиксируется на клиенте при завершении раунда — вызывай эту функцию:
 async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
+  recordPersonalGameOutcome(outcome, amount, game);
+  updatePlayerStatusBadge();
+
   const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
   const userId = tgUser?.id || window.userId;
   if (!userId) return;
@@ -8504,7 +8833,7 @@ async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
       body: JSON.stringify({
         user_id: userId,
         username,
-        outcome, // 'win' или 'loss'
+        outcome,
         amount: Math.abs(Number(amount) || 0),
         game
       })
@@ -8515,6 +8844,10 @@ async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
   }
 }
 
+renderGameStatsBoxes();
+updatePlayerStatusBadge();
+loadLiveFeed();
+setInterval(loadLiveFeed, 4000);
 loadLiveFeed();
 setInterval(loadLiveFeed, 4000);
 
