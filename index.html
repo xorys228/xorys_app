@@ -6715,8 +6715,7 @@ const response = await fetch(API_URL, {
             const highMult = 4.51 + Math.random() * (ROCKET_MAX_MULTIPLIER - 4.51);
             return Number(Math.min(ROCKET_MAX_MULTIPLIER, highMult).toFixed(2));
         }
-
-        function handleRocketClick() {
+function handleRocketClick() {
             const btn = document.getElementById('gameBtn');
             const rocket = document.getElementById('rocketObj');
             const multText = document.getElementById('multiplierText');
@@ -6815,12 +6814,21 @@ const response = await fetch(API_URL, {
                 totalStarsWon += winSum;
                 updateBalanceUI();
 
+                if (winSum > 0) {
+                    sendGameEventToFeed('win', winSum, 'РАКЕТА');
+                }
+
                 pill.style.borderColor = '#ffffff';
                 pill.innerText = 'x' + safeMultiplier.toFixed(2);
                 triggerHaptic('notification', 'success');
                 playSound('win');
                 showToast(`Выиграно ${winSum} ★ (${safeMultiplier.toFixed(2)}x)!`);
             } else {
+                const lostBet = Math.max(0, Math.floor(Number(activeRocketBet) || 0));
+                if (lostBet > 0) {
+                    sendGameEventToFeed('loss', lostBet, 'РАКЕТА');
+                }
+
                 triggerHaptic('notification', 'error');
                 playSound('error');
                 multText.classList.add('crashed');
@@ -6848,7 +6856,6 @@ const response = await fetch(API_URL, {
                 }
             }, 900);
         }
-
         
         /* --- 2. РУЛЕТКА (БАЛАНС КАССЫ) --- */
         const ROULETTE_MAX_WIN = 300; // Максимум выигрыша за один спин в ★
@@ -6930,10 +6937,17 @@ const response = await fetch(API_URL, {
                     starsBalance = Number((starsBalance + winSum).toFixed(1));
                     totalStarsWon += winSum;
                     updateBalanceUI();
+                    if (winSum > 0) {
+                        sendGameEventToFeed('win', winSum, 'РУЛЕТКА');
+                    }
                     triggerHaptic('notification', 'success');
                     playSound('win');
                     showToast(`Выпал ${labelText}! Выигрыш +${winSum} ★`);
                 } else {
+                    const lostBet = Math.max(0, Math.floor(betForSpin));
+                    if (lostBet > 0) {
+                        sendGameEventToFeed('loss', lostBet, 'РУЛЕТКА');
+                    }
                     triggerHaptic('notification', 'error');
                     playSound('error');
                     showToast(`Выпал ${labelText}. Попробуйте ещё!`);
@@ -7004,6 +7018,9 @@ const response = await fetch(API_URL, {
                 starsBalance = Number((starsBalance + winSum).toFixed(1));
                 totalStarsWon += winSum;
                 updateBalanceUI();
+                if (winSum > 0) {
+                    sendGameEventToFeed('win', winSum, 'МИНЫ');
+                }
                 playSound('win');
                 showToast(`Забрано +${winSum} ★!`);
                 endMinesGame(true);
@@ -7017,6 +7034,10 @@ const response = await fetch(API_URL, {
             if (!tile || tile.classList.contains('revealed-star') || tile.classList.contains('revealed-bomb')) return;
 
             if (mineLocations.includes(index)) {
+                const lostBet = Math.max(0, Math.floor(Number(activeMinesBet) || 0));
+                if (lostBet > 0) {
+                    sendGameEventToFeed('loss', lostBet, 'МИНЫ');
+                }
                 tile.classList.add('revealed-bomb');
                 tile.innerHTML = '<i class="fa-solid fa-bomb"></i>';
                 triggerHaptic('notification', 'error');
@@ -7225,6 +7246,15 @@ const response = await fetch(API_URL, {
                         updateBalanceUI();
                     }
 
+                    if (mult >= 1 && winSum > 0) {
+                        sendGameEventToFeed('win', winSum, 'ПЛИНКО');
+                    } else if (mult < 1) {
+                        const netLoss = Math.max(0, Math.floor(ball.bet - winSum));
+                        if (netLoss > 0) {
+                            sendGameEventToFeed('loss', netLoss, 'ПЛИНКО');
+                        }
+                    }
+
                     const historyContainer = document.getElementById('plinkoHistory');
                     if (historyContainer) {
                         const pill = document.createElement('div');
@@ -7280,7 +7310,7 @@ const response = await fetch(API_URL, {
         }
         
 
-        /* --- 5. 3D ОРЕЛ И РЕШКА --- */
+      /* --- 5. 3D ОРЕЛ И РЕШКА --- */
         function setCoinChoice(side, el) {
             if (isFlippingCoin) return;
             selectedCoinSide = side;
@@ -7294,6 +7324,7 @@ const response = await fetch(API_URL, {
             if (isFlippingCoin) return;
             if (starsBalance < currentBetCoinflip) { showToast('Недостаточно звезд!'); return; }
 
+            const betForCoin = Math.max(0, Math.floor(Number(currentBetCoinflip) || 0));
             starsBalance = Number((starsBalance - currentBetCoinflip).toFixed(1));
             totalGamesPlayed += 1;
             updateBalanceUI();
@@ -7323,10 +7354,16 @@ const response = await fetch(API_URL, {
                     starsBalance = Number((starsBalance + winSum).toFixed(1));
                     totalStarsWon += winSum;
                     updateBalanceUI();
+                    if (winSum > 0) {
+                        sendGameEventToFeed('win', winSum, 'ОРЁЛ И РЕШКА');
+                    }
                     triggerHaptic('notification', 'success');
                     playSound('win');
                     showToast(`Выпал ${outcomeSide === 'heads' ? 'ОРЕЛ' : 'РЕШКА'}! +${winSum} ★`);
                 } else {
+                    if (betForCoin > 0) {
+                        sendGameEventToFeed('loss', betForCoin, 'ОРЁЛ И РЕШКА');
+                    }
                     triggerHaptic('notification', 'error');
                     playSound('error');
                     showToast(`Выпал ${outcomeSide === 'heads' ? 'ОРЕЛ' : 'РЕШКА'}. Не повезло!`);
@@ -7446,6 +7483,9 @@ const response = await fetch(API_URL, {
 
                 updateBalanceUI();
                 updateRefRouletteUI();
+                if (chosen.prize > 0) {
+                    sendGameEventToFeed('win', chosen.prize, 'РУЛЕТКА FREE');
+                }
                 addProfileActivity('Приз в Рулетке Free', `+${chosen.prize} ★`, 'fa-gift');
 
                 showToast(`Выигрыш! Начислено +${chosen.prize} ★!`);
@@ -7725,6 +7765,10 @@ const response = await fetch(API_URL, {
 
             // Защита от случайного микро-клика (< 1.15x — рыба сорвалась с крючка)
             if (currentLiveMult < 1.15) {
+                const lostEarlyBet = Math.max(0, Math.floor(Number(activeFishingBet) || 0));
+                if (lostEarlyBet > 0) {
+                    sendGameEventToFeed('loss', lostEarlyBet, 'РЫБАЛКА');
+                }
                 status.innerText = 'РАНО ОТПУСТИЛ — СОРВАЛАСЬ!';
                 document.getElementById('fishingPopupTitle').innerText = 'СЛИШКОМ РАНО!';
                 document.getElementById('fishingPopupTitle').style.color = '#94a3b8';
@@ -7747,6 +7791,9 @@ const response = await fetch(API_URL, {
             totalStarsWon += winSum;
             updateBalanceUI();
             document.getElementById('userStarsFishing').innerText = formatStars(starsBalance);
+            if (winSum > 0) {
+                sendGameEventToFeed('win', winSum, 'РЫБАЛКА');
+            }
 
             splash.style.opacity = '1';
             setTimeout(() => { splash.style.opacity = '0'; }, 650);
@@ -7777,6 +7824,11 @@ const response = await fetch(API_URL, {
             isHoldingRod = false;
             isFishingCooldown = true;
             cancelAnimationFrame(holdAnimFrame);
+
+            const lostSnapBet = Math.max(0, Math.floor(Number(activeFishingBet) || 0));
+            if (lostSnapBet > 0) {
+                sendGameEventToFeed('loss', lostSnapBet, 'РЫБАЛКА');
+            }
 
             const fisherman = document.getElementById('fishermanChar');
             const bobber = document.getElementById('fishingBobber');
