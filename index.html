@@ -2262,6 +2262,94 @@
     font-size: 9.5px;
     text-transform: uppercase;
 }
+     /* === МОДАЛКА ПОПОЛНЕНИЯ / ВЫВОДА ПО КЛИКУ НА ЗВЁЗДЫ === */
+.stars-wallet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+}
+
+.stars-wallet-backdrop.open {
+    display: flex;
+}
+
+.stars-wallet-modal {
+    width: 100%;
+    max-width: 340px;
+    background: #07070a;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 16px;
+    color: #ffffff;
+}
+
+.stars-wallet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.stars-wallet-title {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.stars-wallet-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.stars-wallet-balance {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.stars-wallet-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.stars-wallet-btn {
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #ffffff;
+    color: #050507;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.stars-wallet-btn.secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
 </style>
 </head>
 <body>
@@ -2271,21 +2359,21 @@
         <span id="toastText">Уведомление</span>
     </div>
 
-    <!-- Вкладка ИГРЫ (ЛОББИ) -->
-    <div id="casino" class="page active">
-        <div class="lobby-header">
-            <div class="brand-logo">
-                <div class="brand-badge">X</div>
-                <div class="brand-text">
-                    XORYS
-                    <span>МИНИ-ИГРЫ</span>
-                </div>
-            </div>
-            <div class="rg-balance">
-                <i class="fa-solid fa-star"></i>
-                <span id="userStarsLobby">100</span>
+   <!-- Вкладка ИГРЫ (ЛОББИ) -->
+<div id="casino" class="page active">
+    <div class="lobby-header">
+        <div class="brand-logo">
+            <div class="brand-badge">X</div>
+            <div class="brand-text">
+                XORYS
+                <span>МИНИ-ИГРЫ</span>
             </div>
         </div>
+        <div class="rg-balance" style="cursor: pointer;" onclick="openStarsWalletModal()">
+            <i class="fa-solid fa-star"></i>
+            <span id="userStarsLobby">100</span>
+        </div>
+    </div>
 
         <!-- ЧЁРНЫЙ БАННЕР РАЗДЕЛА «ИГРЫ» -->
         <div class="section-hero-banner">
@@ -5313,6 +5401,24 @@ img.xorys-game-pointer {
     </div>
 
     <button class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
+</div>
+
+ <!-- МЕНЮ ПОПОЛНЕНИЯ И ВЫВОДА ЗВЁЗД -->
+<div id="starsWalletModal" class="stars-wallet-backdrop" onclick="if(event.target===this) closeStarsWalletModal()">
+    <div class="stars-wallet-modal">
+        <div class="stars-wallet-top">
+            <span class="stars-wallet-title">БАЛАНС ЗВЁЗД</span>
+            <button type="button" class="stars-wallet-close" onclick="closeStarsWalletModal()">✕</button>
+        </div>
+        <div class="stars-wallet-balance">
+            <span>ТЕКУЩИЙ БАЛАНС</span>
+            <span id="starsWalletCurrentVal">★ 0</span>
+        </div>
+        <div class="stars-wallet-actions">
+            <button type="button" class="stars-wallet-btn" onclick="onWalletDepositClick()">ПОПОЛНИТЬ</button>
+            <button type="button" class="stars-wallet-btn secondary" onclick="onWalletWithdrawClick()">ВЫВЕСТИ</button>
+        </div>
+    </div>
 </div>
     
     <!-- СКРЫТЫЙ ЭКРАН АДМИН-ПАНЕЛИ -->
@@ -8697,6 +8803,48 @@ async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
 renderGameStatsBoxes();
 loadLiveFeed();
 setInterval(loadLiveFeed, 4000);
+
+  function openStarsWalletModal() {
+    const modal = document.getElementById('starsWalletModal');
+    const valEl = document.getElementById('starsWalletCurrentVal');
+    const sourceBalance =
+        document.querySelector('.rg-balance span')?.textContent ||
+        document.querySelector('[data-stars-balance]')?.textContent ||
+        (typeof userStars !== 'undefined' ? `${userStars}` : '0');
+
+    if (valEl) {
+        valEl.textContent = `★ ${String(sourceBalance).replace(/^★\s*/, '').trim()}`;
+    }
+    if (modal) {
+        modal.classList.add('open');
+    }
+}
+
+function closeStarsWalletModal() {
+    const modal = document.getElementById('starsWalletModal');
+    if (modal) {
+        modal.classList.remove('open');
+    }
+}
+
+function onWalletDepositClick() {
+    closeStarsWalletModal();
+    if (typeof openDepositModal === 'function') return openDepositModal();
+    if (typeof openTopUp === 'function') return openTopUp();
+    if (window.Telegram?.WebApp?.showAlert) {
+        window.Telegram.WebApp.showAlert('Раздел пополнения скоро будет подключён');
+    }
+}
+
+function onWalletWithdrawClick() {
+    closeStarsWalletModal();
+    if (typeof openWithdrawModal === 'function') return openWithdrawModal();
+    if (typeof openWithdraw === 'function') return openWithdraw();
+    if (window.Telegram?.WebApp?.showAlert) {
+        window.Telegram.WebApp.showAlert('Раздел вывода скоро будет подключён');
+    }
+}
+        
 
         /* --- ИНИЦИАЛИЗАЦИЯ --- */
         updateBalanceUI();
