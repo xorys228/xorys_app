@@ -9099,8 +9099,16 @@ async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
 renderGameStatsBoxes();
 loadLiveFeed();
 setInterval(loadLiveFeed, 4000);
+        
 let activeWalletFilter = 'all';
 let currentWalletMode = 'deposit'; // 'deposit' | 'withdraw'
+
+function getWalletApiBaseUrl() {
+    if (window.location.origin && window.location.origin.startsWith('http')) {
+        return window.location.origin;
+    }
+    return 'https://lock-somerset-tired-mature.trycloudflare.com';
+}
 
 function getWalletRawBalance() {
     const raw =
@@ -9223,13 +9231,13 @@ function openWalletActionPanel(mode) {
         if (titleEl) titleEl.textContent = 'Пополнение баланса (★)';
         if (inputEl) inputEl.value = '50';
         if (confirmBtn) confirmBtn.textContent = 'Перейти к оплате ★';
-        if (noteEl) noteEl.textContent = 'Запрос на счёт в звёздах отправится в бота XORYS.';
+        if (noteEl) noteEl.textContent = 'Откроется окно оплаты звёздами Telegram.';
     } else {
         const bal = getWalletNumericBalance();
         if (titleEl) titleEl.textContent = 'Вывод звёзд';
         if (inputEl) inputEl.value = bal >= 50 ? '50' : String(Math.max(1, Math.floor(bal) || 1));
         if (confirmBtn) confirmBtn.textContent = 'Создать заявку на вывод';
-        if (noteEl) noteEl.textContent = `Доступно для вывода: ${getWalletRawBalance()} ★. Заявка попадёт в обработку.`;
+        if (noteEl) noteEl.textContent = `Доступно для вывода: ${getWalletRawBalance()} ★. Заявка уйдёт администраторам.`;
     }
 }
 
@@ -9268,36 +9276,57 @@ function notifyWalletUser(msg) {
     }
 }
 
-function submitWalletAction() {
+async function submitWalletAction() {
     const inputEl = document.getElementById('starsWalletAmountInput');
     const amount = Number(inputEl?.value || 0);
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const userId = tgUser?.id || 0;
+    const username = tgUser?.username ? `@${tgUser.username}` : (tgUser?.first_name || 'User');
+    const apiBase = getWalletApiBaseUrl();
 
     if (!Number.isFinite(amount) || amount <= 0) {
         return notifyWalletUser('Введите корректную сумму звёзд');
     }
 
+    if (!userId) {
+        return notifyWalletUser('Откройте Mini App внутри Telegram, чтобы определить аккаунт');
+    }
+
     if (currentWalletMode === 'deposit') {
-        if (typeof openDepositModal === 'function') {
-            closeStarsWalletModal();
-            return openDepositModal(amount);
-        }
+        try {
+            const resp = await fetch(`${apiBase}/api/create-invoice`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: userId, amount })
+            });
+            const data = await resp.json();
 
-        pushWalletHistoryEntry({
-            type: 'deposit',
-            title: 'Запрос на пополнение',
-            amount,
-            minus: false
-        });
+            if (!resp.ok || !data.ok || !data.invoice_link) {
+                return notifyWalletUser(data.error || 'Не удалось создать счёт на оплату');
+            }
 
-        if (window.Telegram?.WebApp?.sendData) {
-            window.Telegram.WebApp.sendData(JSON.stringify({
-                action: 'stars_deposit',
-                amount
-            }));
             closeStarsWalletModal();
-        } else {
-            notifyWalletUser(`Сформирован запрос на пополнение ${amount} ★`);
-            showWalletDefaultView();
+
+            if (window.Telegram?.WebApp?.openInvoice) {
+                window.Telegram.WebApp.openInvoice(data.invoice_link, (status) => {
+                    if (status === 'paid') {
+                        pushWalletHistoryEntry({
+                            type: 'deposit',
+                            title: 'Пополнение Telegram Stars',
+                            amount,
+                            minus: false
+                        });
+                        if (typeof fetchUserBalance === 'function') {
+                            fetchUserBalance();
+                        }
+                        notifyWalletUser(`Оплата ${amount} ★ прошла успешно!`);
+                    }
+                });
+            } else {
+                window.open(data.invoice_link, '_blank');
+            }
+        } catch (err) {
+            notifyWalletUser('Нет связи с сервером бота (запустите bot.py и cloudflared)');
         }
         return;
     }
@@ -9307,34 +9336,49 @@ function submitWalletAction() {
         return notifyWalletUser(`Недостаточно звёзд. Доступно: ${currentBal} ★`);
     }
 
-    if (Array.isArray(window.adminWithdrawRequests)) {
-        window.adminWithdrawRequests.unshift({
-            user_id: window.Telegram?.WebApp?.initDataUnsafe?.user?.id || 'miniapp',
-            username: window.Telegram?.WebApp?.initDataUnsafe?.user?.username || 'user',
-            label: 'Вывод звёзд (Mini App)',
-            amount
+    try {
+        const resp = await fetch(`${apiBase}/api/withdraw`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: userId,
+                username,
+                amount
+            })
         });
-        if (typeof renderAdminRequests === 'function') {
-            renderAdminRequests();
+        const data = await resp.json();
+
+        if (!resp.ok || !data.ok) {
+            return notifyWalletUser(data.error || 'Не удалось отправить заявку на вывод');
         }
-    }
 
-    pushWalletHistoryEntry({
-        type: 'withdraw',
-        title: 'Заявка на вывод звёзд',
-        amount,
-        minus: true
-    });
+        if (Array.isArray(window.adminWithdrawRequests)) {
+            window.adminWithdrawRequests.unshift({
+                user_id: userId,
+                username,
+                label: 'Вывод звёзд (Mini App)',
+                amount
+            });
+            if (typeof renderAdminRequests === 'function') {
+                renderAdminRequests();
+            }
+        }
 
-    if (window.Telegram?.WebApp?.sendData) {
-        window.Telegram.WebApp.sendData(JSON.stringify({
-            action: 'stars_withdraw',
-            amount
-        }));
+        pushWalletHistoryEntry({
+            type: 'withdraw',
+            title: 'Заявка на вывод звёзд',
+            amount,
+            minus: true
+        });
+
+        if (typeof fetchUserBalance === 'function') {
+            fetchUserBalance();
+        }
+
         closeStarsWalletModal();
-    } else {
-        notifyWalletUser(`Заявка на вывод ${amount} ★ отправлена`);
-        showWalletDefaultView();
+        notifyWalletUser(`Заявка на вывод ${amount} ★ отправлена!`);
+    } catch (err) {
+        notifyWalletUser('Нет связи с сервером бота (запустите bot.py и cloudflared)');
     }
 }
 
