@@ -2262,12 +2262,12 @@
     font-size: 9.5px;
     text-transform: uppercase;
 }
- /* === XORYS STARS DESK (CUSTOM BLUE GRADIENT) === */
+ /* === XORYS CUSTOM WALLET (ORIGINAL BLUE GRADIENT LAYOUT) === */
 .stars-wallet-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(3, 7, 18, 0.84);
-    backdrop-filter: blur(9px);
+    background: rgba(3, 7, 18, 0.85);
+    backdrop-filter: blur(10px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -2281,15 +2281,15 @@
 
 .stars-wallet-modal {
     width: 100%;
-    max-width: 400px;
+    max-width: 404px;
     max-height: 88vh;
     overflow-y: auto;
-    background: #070b14;
-    border: 1px solid rgba(59, 130, 246, 0.28);
-    border-radius: 24px;
+    background: radial-gradient(circle at 85% 0%, rgba(37, 99, 235, 0.22), transparent 48%), #070b14;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 26px;
     padding: 16px;
     color: #ffffff;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
 }
 
 .stars-wallet-top {
@@ -2299,20 +2299,34 @@
     margin-bottom: 14px;
 }
 
+.stars-wallet-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stars-wallet-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 12px #38bdf8;
+}
+
 .stars-wallet-head-title {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 900;
-    letter-spacing: 0.7px;
+    letter-spacing: 1.1px;
     text-transform: uppercase;
-    color: #93c5fd;
+    color: #e2e8f0;
 }
 
 .stars-wallet-close {
     width: 32px;
     height: 32px;
-    border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    background: rgba(15, 23, 42, 0.85);
+    border-radius: 11px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(15, 23, 42, 0.9);
     color: #f8fafc;
     font-size: 14px;
     font-weight: 800;
@@ -2320,89 +2334,62 @@
 }
 
 .stars-wallet-card {
-    background: linear-gradient(140deg, #1e40af 0%, #2563eb 52%, #0369a1 100%);
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    border-radius: 20px;
-    padding: 16px;
+    position: relative;
+    background: linear-gradient(135deg, #172554 0%, #1d4ed8 46%, #0284c7 100%);
+    border: 1px solid rgba(147, 197, 253, 0.34);
+    border-radius: 22px;
+    padding: 18px;
     margin-bottom: 14px;
-    box-shadow: 0 14px 32px rgba(29, 78, 216, 0.34);
+    box-shadow: 0 16px 36px rgba(29, 78, 216, 0.35);
 }
 
-.stars-wallet-card-top {
+.stars-wallet-card-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    color: rgba(255, 255, 255, 0.9);
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
-.stars-wallet-locked-btn {
-    background: rgba(3, 7, 18, 0.34);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    color: #ffffff;
-    border-radius: 999px;
-    padding: 4px 10px;
+.stars-wallet-label {
     font-size: 11px;
     font-weight: 800;
-    cursor: pointer;
-}
-
-.stars-wallet-card-main {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
+    letter-spacing: 0.4px;
+    color: rgba(224, 242, 254, 0.85);
+    margin-bottom: 6px;
 }
 
 .stars-wallet-big-val {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 900;
     line-height: 1;
+    letter-spacing: -0.6px;
     color: #ffffff;
 }
 
-.stars-wallet-mini-val {
-    padding: 5px 10px;
-    border-radius: 10px;
-    background: rgba(3, 7, 18, 0.28);
-    font-size: 12px;
+.stars-wallet-tag {
+    padding: 6px 11px;
+    border-radius: 12px;
+    background: rgba(7, 11, 20, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 11px;
     font-weight: 900;
     color: #e0f2fe;
-}
-
-.stars-wallet-presets {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-}
-
-.stars-wallet-preset-btn {
-    padding: 7px 8px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(3, 7, 18, 0.26);
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
+    white-space: nowrap;
 }
 
 .stars-wallet-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 10px;
 }
 
 .stars-wallet-btn {
-    padding: 13px 14px;
-    border-radius: 14px;
+    padding: 14px;
+    border-radius: 15px;
     border: none;
     background: #ffffff;
-    color: #061024;
+    color: #070b14;
     font-size: 13px;
     font-weight: 900;
     cursor: pointer;
@@ -2413,119 +2400,97 @@
 }
 
 .stars-wallet-btn.secondary {
-    background: rgba(3, 7, 18, 0.36);
+    background: rgba(7, 11, 20, 0.38);
     border: 1px solid rgba(255, 255, 255, 0.28);
     color: #ffffff;
 }
 
 .stars-wallet-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    align-items: center;
     gap: 6px;
-    padding: 4px;
-    border-radius: 14px;
-    background: #0d1424;
-    border: 1px solid rgba(148, 163, 184, 0.12);
+    overflow-x: auto;
+    padding-bottom: 2px;
     margin-bottom: 14px;
 }
 
 .stars-wallet-tab {
-    padding: 8px 6px;
-    border-radius: 10px;
-    border: none;
-    background: transparent;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: #0d1322;
     color: #94a3b8;
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .stars-wallet-tab.active {
     background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    border-color: rgba(147, 197, 253, 0.45);
     color: #ffffff;
 }
 
-.stars-wallet-section-title {
+.stars-wallet-section-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 12px;
     font-weight: 900;
-    color: #e2e8f0;
-    margin-bottom: 8px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
     padding: 0 2px;
 }
 
 .stars-wallet-count {
     font-size: 11px;
-    color: #64748b;
     font-weight: 700;
-}
-
-.stars-wallet-history-box {
-    background: #0b111e;
-    border: 1px solid rgba(148, 163, 184, 0.12);
-    border-radius: 16px;
-    padding: 12px;
-}
-
-.stars-wallet-date-label {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
     color: #64748b;
-    margin-bottom: 10px;
 }
 
-.stars-wallet-item {
+.stars-wallet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stars-wallet-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    padding: 11px 12px;
+    border-radius: 15px;
+    background: #0b101c;
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-left: 3px solid #3b82f6;
 }
 
-.stars-wallet-item-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.stars-wallet-row.minus {
+    border-left-color: #f87171;
 }
 
-.stars-wallet-dir-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: rgba(37, 99, 235, 0.18);
-    border: 1px solid rgba(96, 165, 250, 0.28);
-    color: #60a5fa;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    font-weight: 900;
-    flex-shrink: 0;
-}
-
-.stars-wallet-item-title {
+.stars-wallet-row-title {
     font-size: 12px;
     font-weight: 800;
     color: #f8fafc;
 }
 
-.stars-wallet-item-time {
+.stars-wallet-row-meta {
     font-size: 11px;
     color: #64748b;
     margin-top: 2px;
 }
 
-.stars-wallet-item-amount {
+.stars-wallet-row-amount {
     font-size: 12px;
     font-weight: 900;
     color: #38bdf8;
     white-space: nowrap;
 }
 
-.stars-wallet-item-amount.minus {
+.stars-wallet-row-amount.minus {
     color: #f87171;
 }
 </style>
@@ -5585,24 +5550,20 @@ img.xorys-game-pointer {
 <div id="starsWalletModal" class="stars-wallet-backdrop" onclick="if(event.target===this) closeStarsWalletModal()">
     <div class="stars-wallet-modal">
         <div class="stars-wallet-top">
-            <span class="stars-wallet-head-title">XORYS • СЧЁТ ЗВЁЗД</span>
+            <div class="stars-wallet-brand">
+                <span class="stars-wallet-dot"></span>
+                <span class="stars-wallet-head-title">XORYS • КОШЕЛЁК</span>
+            </div>
             <button type="button" class="stars-wallet-close" onclick="closeStarsWalletModal()">✕</button>
         </div>
 
         <div class="stars-wallet-card">
-            <div class="stars-wallet-card-top">
-                <span>Доступно к игре и выводу</span>
-            </div>
-
-            <div class="stars-wallet-card-main">
-                <div id="starsWalletCurrentVal" class="stars-wallet-big-val">0 ★</div>
-                <div id="starsWalletMiniVal" class="stars-wallet-mini-val">★ 0</div>
-            </div>
-
-            <div class="stars-wallet-presets">
-                <button type="button" class="stars-wallet-preset-btn" onclick="onWalletPresetDeposit(50)">+50 ★</button>
-                <button type="button" class="stars-wallet-preset-btn" onclick="onWalletPresetDeposit(250)">+250 ★</button>
-                <button type="button" class="stars-wallet-preset-btn" onclick="onWalletPresetDeposit(1000)">+1000 ★</button>
+            <div class="stars-wallet-card-row">
+                <div>
+                    <div class="stars-wallet-label">Свободный баланс звёзд</div>
+                    <div id="starsWalletCurrentVal" class="stars-wallet-big-val">0 ★</div>
+                </div>
+                <div id="starsWalletMiniVal" class="stars-wallet-tag">★ 0</div>
             </div>
 
             <div class="stars-wallet-actions">
@@ -5624,11 +5585,11 @@ img.xorys-game-pointer {
             <button type="button" class="stars-wallet-tab" data-filter="bets" onclick="setWalletHistoryFilter('bets', this)">Игры</button>
         </div>
 
-        <div class="stars-wallet-section-title">
-            <span>Журнал операций</span>
-            <span class="stars-wallet-count" id="starsWalletCountLabel">1 запись</span>
+        <div class="stars-wallet-section-head">
+            <span>История движения</span>
+            <span class="stars-wallet-count" id="starsWalletCountLabel">1 операция</span>
         </div>
-        <div class="stars-wallet-history-box" id="starsWalletHistoryBox"></div>
+        <div class="stars-wallet-list" id="starsWalletHistoryBox"></div>
     </div>
 </div>
     
@@ -9015,8 +8976,7 @@ renderGameStatsBoxes();
 loadLiveFeed();
 setInterval(loadLiveFeed, 4000);
 
-  let activeWalletFilter = 'all';
-let selectedWalletPresetAmount = null;
+let activeWalletFilter = 'all';
 
 function getWalletRawBalance() {
     const raw =
@@ -9030,34 +8990,52 @@ function getWalletRawBalance() {
 }
 
 function getWalletRecentItems(filter = 'all') {
-    const fallback = [
-        {
-            type: 'deposit',
-            date: 'СЕГОДНЯ',
-            title: 'Зачисление на баланс',
-            time: '12:00',
-            amount: '+100 ★',
-            minus: false
-        }
-    ];
+    const items = [];
 
-    const pool = [];
-    if (Array.isArray(window.adminWithdrawRequests) && window.adminWithdrawRequests.length) {
-        window.adminWithdrawRequests.slice(0, 3).forEach((r) => {
-            pool.push({
+    if (Array.isArray(window.adminWithdrawRequests)) {
+        window.adminWithdrawRequests.forEach((r) => {
+            items.push({
                 type: 'withdraw',
-                date: 'НЕДАВНО',
-                title: r.label || 'Запрос на вывод',
-                time: 'В обработке',
+                date: r.date || 'Сегодня',
+                title: r.label || 'Вывод звёзд',
+                time: r.time || 'В обработке',
                 amount: `-${Math.abs(Number(r.amount || 0))} ★`,
                 minus: true
             });
         });
     }
 
-    const list = pool.length ? pool : fallback;
-    if (filter === 'all') return list;
-    return list.filter((item) => item.type === filter);
+    try {
+        const savedHistory = JSON.parse(localStorage.getItem('xorysWalletHistory') || '[]');
+        if (Array.isArray(savedHistory)) {
+            savedHistory.forEach((row) => {
+                items.push({
+                    type: row.type || 'bets',
+                    date: row.date || 'Сегодня',
+                    title: row.title || 'Операция',
+                    time: row.time || '',
+                    amount: row.amount || '0 ★',
+                    minus: Boolean(row.minus)
+                });
+            });
+        }
+    } catch (e) {
+        console.warn('Wallet history parse error:', e);
+    }
+
+    if (!items.length) {
+        items.push({
+            type: 'deposit',
+            date: 'Сегодня',
+            title: 'Пополнение счёта',
+            time: '12:00',
+            amount: '+100 ★',
+            minus: false
+        });
+    }
+
+    if (filter === 'all') return items;
+    return items.filter((item) => item.type === filter);
 }
 
 function renderWalletHistory(filter = activeWalletFilter) {
@@ -9068,48 +9046,29 @@ function renderWalletHistory(filter = activeWalletFilter) {
 
     const items = getWalletRecentItems(filter);
     if (countEl) {
-        countEl.textContent = items.length === 1 ? '1 запись' : `${items.length} записей`;
+        countEl.textContent = items.length === 1 ? '1 операция' : `${items.length} операций`;
     }
 
     if (!items.length) {
-        box.innerHTML = `<div style="font-size:12px;color:#64748b;text-align:center;padding:10px 4px;">Операций в этом разделе пока нет</div>`;
+        box.innerHTML = `<div class="stars-wallet-row"><div class="stars-wallet-row-meta" style="margin:0;">В этом разделе пока пусто</div></div>`;
         return;
     }
 
-    const first = items[0];
-    box.innerHTML = `
-        <div class="stars-wallet-date-label">${first.date}</div>
-        <div class="stars-wallet-item">
-            <div class="stars-wallet-item-left">
-                <div class="stars-wallet-dir-icon">${first.minus ? '↑' : '↓'}</div>
-                <div>
-                    <div class="stars-wallet-item-title">${first.title}</div>
-                    <div class="stars-wallet-item-time">${first.time}</div>
-                </div>
+    box.innerHTML = items.slice(0, 4).map((item) => `
+        <div class="stars-wallet-row ${item.minus ? 'minus' : ''}">
+            <div>
+                <div class="stars-wallet-row-title">${item.title}</div>
+                <div class="stars-wallet-row-meta">${item.date}${item.time ? ` • ${item.time}` : ''}</div>
             </div>
-            <div class="stars-wallet-item-amount ${first.minus ? 'minus' : ''}">${first.amount}</div>
+            <div class="stars-wallet-row-amount ${item.minus ? 'minus' : ''}">${item.amount}</div>
         </div>
-    `;
+    `).join('');
 }
 
 function setWalletHistoryFilter(filter, btnEl) {
     document.querySelectorAll('#starsWalletTabs .stars-wallet-tab').forEach((b) => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
     renderWalletHistory(filter);
-}
-
-function showWalletLockedHint() {
-    const msg = 'Резерв — звёзды, временно занятые в активных раундах или заявках на вывод';
-    if (window.Telegram?.WebApp?.showAlert) {
-        window.Telegram.WebApp.showAlert(msg);
-    } else {
-        alert(msg);
-    }
-}
-
-function onWalletPresetDeposit(amount) {
-    selectedWalletPresetAmount = amount;
-    onWalletDepositClick();
 }
 
 function openStarsWalletModal() {
@@ -9131,15 +9090,11 @@ function closeStarsWalletModal() {
 }
 
 function onWalletDepositClick() {
-    const preset = selectedWalletPresetAmount;
-    selectedWalletPresetAmount = null;
     closeStarsWalletModal();
-    if (typeof openDepositModal === 'function') return openDepositModal(preset);
-    if (typeof openTopUp === 'function') return openTopUp(preset);
+    if (typeof openDepositModal === 'function') return openDepositModal();
+    if (typeof openTopUp === 'function') return openTopUp();
     if (window.Telegram?.WebApp?.showAlert) {
-        window.Telegram.WebApp.showAlert(
-            preset ? `Пополнение на ${preset} ★ скоро будет подключено` : 'Пополнение скоро будет подключено'
-        );
+        window.Telegram.WebApp.showAlert('Пополнение скоро будет подключено');
     }
 }
 
