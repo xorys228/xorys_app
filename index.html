@@ -9102,6 +9102,7 @@ setInterval(loadLiveFeed, 4000);
         
 let activeWalletFilter = 'all';
 let currentWalletMode = 'deposit'; // 'deposit' | 'withdraw'
+const MIN_WALLET_WITHDRAW = 50;        
 
 function getWalletApiBaseUrl() {
     if (window.location.origin && window.location.origin.startsWith('http')) {
@@ -9214,7 +9215,6 @@ function showWalletDefaultView() {
     if (panel) panel.style.display = 'none';
     if (defView) defView.style.display = 'block';
 }
-
 function openWalletActionPanel(mode) {
     currentWalletMode = mode;
     const defView = document.getElementById('starsWalletDefaultView');
@@ -9229,15 +9229,23 @@ function openWalletActionPanel(mode) {
 
     if (mode === 'deposit') {
         if (titleEl) titleEl.textContent = 'Пополнение баланса (★)';
-        if (inputEl) inputEl.value = '50';
+        if (inputEl) {
+            inputEl.min = '1';
+            inputEl.value = '50';
+        }
         if (confirmBtn) confirmBtn.textContent = 'Перейти к оплате ★';
         if (noteEl) noteEl.textContent = 'Откроется окно оплаты звёздами Telegram.';
     } else {
         const bal = getWalletNumericBalance();
         if (titleEl) titleEl.textContent = 'Вывод звёзд';
-        if (inputEl) inputEl.value = bal >= 50 ? '50' : String(Math.max(1, Math.floor(bal) || 1));
+        if (inputEl) {
+            inputEl.min = String(MIN_WALLET_WITHDRAW);
+            inputEl.value = String(MIN_WALLET_WITHDRAW);
+        }
         if (confirmBtn) confirmBtn.textContent = 'Создать заявку на вывод';
-        if (noteEl) noteEl.textContent = `Доступно для вывода: ${getWalletRawBalance()} ★. Заявка уйдёт администраторам.`;
+        if (noteEl) {
+            noteEl.textContent = `Минимум для вывода: ${MIN_WALLET_WITHDRAW} ★. Доступно: ${getWalletRawBalance()} ★.`;
+        }
     }
 }
 
@@ -9331,7 +9339,10 @@ async function submitWalletAction() {
         return;
     }
 
-    const currentBal = getWalletNumericBalance();
+   const currentBal = getWalletNumericBalance();
+    if (amount < MIN_WALLET_WITHDRAW) {
+        return notifyWalletUser(`Минимальная сумма вывода — ${MIN_WALLET_WITHDRAW} ★`);
+    }
     if (amount > currentBal) {
         return notifyWalletUser(`Недостаточно звёзд. Доступно: ${currentBal} ★`);
     }
