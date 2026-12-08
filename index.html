@@ -2843,6 +2843,221 @@
         opacity: 1;
     }
 }
+    /* --- ДИЗАЙН ВНУТРИ ТАБЛИЦЫ ЛИДЕРОВ --- */
+#leaderboardList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@keyframes leaderCascadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes top1Sweep {
+    0%, 65% {
+        left: -60%;
+    }
+    100% {
+        left: 145%;
+    }
+}
+
+.leader-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+    opacity: 0;
+    animation: leaderCascadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.leader-card:active {
+    transform: scale(0.97);
+}
+
+/* #1 — главный акцент */
+.leader-card.rank-1 {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(56, 189, 248, 0.08) 55%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.leader-card.rank-1::after {
+    content: "";
+    position: absolute;
+    top: -120%;
+    left: -60%;
+    width: 38%;
+    height: 340%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    transform: rotate(24deg);
+    animation: top1Sweep 4.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* #2 — серебристый контур */
+.leader-card.rank-2 {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* #3 — сдержанный стальной акцент */
+.leader-card.rank-3 {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* Подсветка строки текущего пользователя */
+.leader-card.is-me {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+}
+
+.leader-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.leader-rank-pill {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.rank-1 .leader-rank-pill {
+    background: #ffffff;
+    color: #090d16;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
+}
+
+.rank-2 .leader-rank-pill {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.rank-3 .leader-rank-pill {
+    background: rgba(255, 255, 255, 0.13);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.leader-avatar-wrap {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.leader-avatar-img,
+.leader-avatar-fallback {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+}
+
+.rank-1 .leader-avatar-img,
+.rank-1 .leader-avatar-fallback {
+    border-color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.28);
+}
+
+.leader-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.leader-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.leader-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.leader-name {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.leader-me-badge {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #7dd3fc;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.leader-sub {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.42);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+.leader-stars-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.rank-1 .leader-stars-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
 </style>
 
 <!-- 2. РУЛЕТКА x14 (збалансований розмір в один рівень з іншими картками) -->
@@ -6166,9 +6381,11 @@ async function renderLeaderboard() {
         ? API_BASE.replace(/\/+$/, '')
         : window.location.origin;
 
+    const currentUserId = Number(window.Telegram?.WebApp?.initDataUnsafe?.user?.id || 0);
+
     container.innerHTML = `
-        <div style="padding:14px;text-align:center;color:rgba(255,255,255,0.65);font-size:13px;">
-            Загрузка таблицы лидеров...
+        <div style="padding:18px;text-align:center;color:rgba(255,255,255,0.55);font-size:13px;">
+            Загрузка рейтинга...
         </div>
     `;
 
@@ -6181,8 +6398,8 @@ async function renderLeaderboard() {
 
         if (!resp.ok || !data.ok || leaders.length === 0) {
             container.innerHTML = `
-                <div style="padding:14px;text-align:center;color:rgba(255,255,255,0.65);font-size:13px;">
-                    Пока нет игроков с балансом звёзд
+                <div style="padding:18px;text-align:center;color:rgba(255,255,255,0.55);font-size:13px;">
+                    Пока нет игроков в рейтинге
                 </div>
             `;
             return;
@@ -6190,61 +6407,100 @@ async function renderLeaderboard() {
 
         container.innerHTML = '';
 
+        const rankTitles = {
+            1: 'Лидер сезона',
+            2: 'Претендент',
+            3: 'Топ-3 игрок'
+        };
+
         leaders.forEach((item, index) => {
-            const rank = item.rank || (index + 1);
-            const displayName = item.name || `Игрок #${item.user_id || rank}`;
+            const rank = Number(item.rank || (index + 1));
+            const displayName = item.name || `Гравець #${item.user_id || rank}`;
             const cleanInitial = (displayName.replace(/^@/, '').trim()[0] || 'U').toUpperCase();
             const stars = Number(item.stars || 0);
+            const isMe = currentUserId && Number(item.user_id) === currentUserId;
 
             const avatarSrc = item.avatar_url
                 ? (item.avatar_url.startsWith('http') ? item.avatar_url : `${baseUrl}${item.avatar_url}`)
                 : '';
 
-            const row = document.createElement('div');
-            row.className = 'activity-row';
+            const card = document.createElement('div');
+            card.className = `leader-card${rank <= 3 ? ` rank-${rank}` : ''}${isMe ? ' is-me' : ''}`;
+            card.style.animationDelay = `${index * 45}ms`;
+
+            card.addEventListener('click', () => {
+                try {
+                    window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light');
+                } catch (_) {}
+            });
 
             const left = document.createElement('div');
-            left.className = 'activity-left';
-            left.style.cssText = 'display:flex;align-items:center;gap:10px;';
+            left.className = 'leader-left';
 
-            const rankEl = document.createElement('span');
-            rankEl.style.cssText = 'font-weight:900;width:24px;color:#ffffff;';
-            rankEl.textContent = `#${rank}`;
+            const rankPill = document.createElement('div');
+            rankPill.className = 'leader-rank-pill';
+            rankPill.textContent = `#${rank}`;
+
+            const avatarWrap = document.createElement('div');
+            avatarWrap.className = 'leader-avatar-wrap';
 
             const fallbackEl = document.createElement('div');
-            fallbackEl.style.cssText = 'width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.12);color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;';
+            fallbackEl.className = 'leader-avatar-fallback';
             fallbackEl.textContent = cleanInitial;
-
-            left.appendChild(rankEl);
 
             if (avatarSrc) {
                 const imgEl = document.createElement('img');
+                imgEl.className = 'leader-avatar-img';
                 imgEl.src = avatarSrc;
                 imgEl.alt = displayName;
-                imgEl.style.cssText = 'width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);flex-shrink:0;';
-                imgEl.onerror = () => {
-                    imgEl.replaceWith(fallbackEl);
-                };
-                left.appendChild(imgEl);
+                imgEl.onerror = () => imgEl.replaceWith(fallbackEl);
+                avatarWrap.appendChild(imgEl);
             } else {
-                left.appendChild(fallbackEl);
+                avatarWrap.appendChild(fallbackEl);
             }
 
+            const info = document.createElement('div');
+            info.className = 'leader-info';
+
+            const nameRow = document.createElement('div');
+            nameRow.className = 'leader-name-row';
+
             const nameEl = document.createElement('span');
+            nameEl.className = 'leader-name';
             nameEl.textContent = displayName;
-            left.appendChild(nameEl);
+            nameRow.appendChild(nameEl);
 
-            const amountEl = document.createElement('span');
-            amountEl.className = 'activity-amount';
-            amountEl.textContent = `${stars} ★`;
+            if (isMe) {
+                const meBadge = document.createElement('span');
+                meBadge.className = 'leader-me-badge';
+                meBadge.textContent = 'ВЫ';
+                nameRow.appendChild(meBadge);
+            }
 
-            row.appendChild(left);
-            row.appendChild(amountEl);
-            container.appendChild(row);
+            info.appendChild(nameRow);
+
+            if (rankTitles[rank]) {
+                const subEl = document.createElement('span');
+                subEl.className = 'leader-sub';
+                subEl.textContent = rankTitles[rank];
+                info.appendChild(subEl);
+            }
+
+            left.appendChild(rankPill);
+            left.appendChild(avatarWrap);
+            left.appendChild(info);
+
+            const starsPill = document.createElement('div');
+            starsPill.className = 'leader-stars-pill';
+            starsPill.textContent = `${stars} ★`;
+
+            card.appendChild(left);
+            card.appendChild(starsPill);
+            container.appendChild(card);
         });
     } catch (err) {
         container.innerHTML = `
-            <div style="padding:14px;text-align:center;color:rgba(255,255,255,0.65);font-size:13px;">
+            <div style="padding:18px;text-align:center;color:rgba(255,255,255,0.55);font-size:13px;">
                 Не удалось загрузить топ игроков
             </div>
         `;
