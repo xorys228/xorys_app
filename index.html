@@ -9419,6 +9419,42 @@ function onWalletDepositClick() {
 function onWalletWithdrawClick() {
     openWalletActionPanel('withdraw');
 }
+
+
+async function loadTopPlayers() {
+  const container = document.getElementById('topList'); // замени на свой id контейнера
+  if (!container) return;
+
+  container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Загрузка топа...</div>';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/top`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const data = await res.json();
+    const players = data.items || [];
+
+    if (!players.length) {
+      container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Пока игроков в топе нет</div>';
+      return;
+    }
+
+    container.innerHTML = players.map(player => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.08);">
+        <span><b>#${player.rank}</b> ${escapeTopHtml(player.name)}</span>
+        <span><b>${Number(player.stars).toLocaleString('ru-RU')} ★</b></span>
+      </div>
+    `).join('');
+  } catch (err) {
+    container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Ошибка загрузки топа</div>';
+  }
+}
+
+function escapeTopHtml(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
         
 
         /* --- ИНИЦИАЛИЗАЦИЯ --- */
@@ -9432,6 +9468,7 @@ function onWalletWithdrawClick() {
         syncBalanceFromServer();
         renderMyOrders();
         renderWithdrawalsSection();
+        loadTopPlayers();
     </script>
 </body>
 </html>
