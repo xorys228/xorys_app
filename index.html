@@ -5753,6 +5753,7 @@ img.xorys-game-pointer {
         }
 
         const BOT_USERNAME = 'xorysbot';
+        const API_BASE = 'https://investigated-enlarge-elevation-normally.trycloudflare.com';
 
         /* --- АНИМАЦИЯ ПЕЧАТНОГО ТЕКСТА В БАННЕРАХ --- */
         function initBannerTypewriter(elementId, phrases) {
@@ -6629,7 +6630,7 @@ function executeCountryPurchase() {
     const username = tgUser ? (tgUser.username || tgUser.first_name || "NoUsername") : "TestUser";
 
  // Отправляем запрос на наш бэкенд для записи в базу данных
-    fetch('https://lock-somerset-tired-mature.trycloudflare.com/api/buy', {
+    fetch(`${API_BASE}/api/buy`, {
         
         method: 'POST',
         headers: { 
@@ -6725,7 +6726,7 @@ function closeConfirmModal(event) {
                 : null;
             const userId = tgUser ? tgUser.id : 123456789;
 
-         fetch('https://lock-somerset-tired-mature.trycloudflare.com/api/user_purchases', {
+         fetch(`${API_BASE}/api/user_purchases`, {
     method: 'POST',
     headers: { 
         'Content-Type': 'application/json',
@@ -6925,7 +6926,7 @@ function closeConfirmModal(event) {
 
             try {
                 // СЮДА ВСТАВЬТЕ ВАШ URL API БОТА (например, ваш сервер или вебхук)
-              const API_URL = 'https://lock-somerset-tired-mature.trycloudflare.com/api/pay_stars';
+              const API_URL = `${API_BASE}/api/pay_stars`;
 
                const response = await fetch(API_URL, {
         method: 'POST',
@@ -7102,7 +7103,7 @@ function closeConfirmModal(event) {
     }
     try {
        // Укажите ваш адрес сервера/бэкенда, где крутится бот
-const API_URL = 'https://lock-somerset-tired-mature.trycloudflare.com/api/withdraw';
+const API_URL = `${API_BASE}/api/withdraw`;
 
 const response = await fetch(API_URL, {
         method: 'POST',
@@ -8411,8 +8412,7 @@ function handleRocketClick() {
     }
 
     const userId = window.Telegram.WebApp.initDataUnsafe?.user?.id || 0;
-    
-  fetch('https://lock-somerset-tired-mature.trycloudflare.com/api/create-invoice', {
+    fetch(`${API_BASE}/api/create-invoice`, {
         method: 'POST',
         headers: { 
             'Content-Type': 'application/json',
@@ -8576,7 +8576,7 @@ function renderStyledLiveFeed(containerId, item) {
     const userId = tgUser ? tgUser.id : 123456789;
 
        
-fetch('https://lock-somerset-tired-mature.trycloudflare.com/api/user_purchases', {
+fetch(`${API_BASE}/api/user_purchases`, {
     method: 'POST',
     headers: { 
         'Content-Type': 'application/json',
@@ -8617,7 +8617,7 @@ async function syncBalanceFromServer() {
             const currentId = activeTgUser ? activeTgUser.id : userId;
 
             try {
-              const res = await fetch('https://lock-somerset-tired-mature.trycloudflare.com/api/balance', {
+            const res = await fetch(`${API_BASE}/api/balance`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ user_id: currentId })
@@ -8649,7 +8649,7 @@ async function syncBalanceFromServer() {
             const cleanBalance = Number(starsBalance.toFixed(1));
 
             try {
-                await fetch('https://lock-somerset-tired-mature.trycloudflare.com/api/save_balance', {
+                await fetch(`${API_BASE}/api/save_balance`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -8789,7 +8789,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         /* --- РАЗДЕЛ ОТЗЫВОВ (/api/reviews) --- */
-const REVIEWS_API_BASE = 'https://lock-somerset-tired-mature.trycloudflare.com';
+const REVIEWS_API_BASE = API_BASE;
 let activeReviewCategory = 'all';
 
 const REVIEW_CATEGORY_LABELS = {
@@ -8913,7 +8913,7 @@ async function loadReviewsData(category = 'all') {
     }
 }
 
-  const LIVE_FEED_API = 'https://lock-somerset-tired-mature.trycloudflare.com';
+  const LIVE_FEED_API = API_BASE;
 const GAME_HISTORY_STORAGE_KEY = 'xorys_game_personal_history_v1';
 
 function escapeHtml(str) {
