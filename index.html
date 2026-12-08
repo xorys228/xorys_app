@@ -5753,7 +5753,7 @@ img.xorys-game-pointer {
         }
 
         const BOT_USERNAME = 'xorysbot';
-        const API_BASE = 'https://write-reader-bigger-reflects.trycloudflare.com';
+        const API_BASE = 'https://wife-metabolism-including-dispatch.trycloudflare.com';
 
         /* --- АНИМАЦИЯ ПЕЧАТНОГО ТЕКСТА В БАННЕРАХ --- */
         function initBannerTypewriter(elementId, phrases) {
@@ -6157,7 +6157,7 @@ function switchPage(pageId, buttonElement) {
             triggerHaptic('impact', 'light');
         }
 
-        /* --- ТАБЛИЦА ЛИДЕРОВ --- */
+       /* --- ТАБЛИЦА ЛИДЕРОВ --- */
 async function renderLeaderboard() {
     const container = document.getElementById('leaderboardList');
     if (!container) return;
@@ -6200,26 +6200,46 @@ async function renderLeaderboard() {
                 ? (item.avatar_url.startsWith('http') ? item.avatar_url : `${baseUrl}${item.avatar_url}`)
                 : '';
 
-            const fallbackAvatarHtml = `
-                <div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.12);color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">
-                    ${cleanInitial}
-                </div>
-            `;
-
-            const avatarHtml = avatarSrc
-                ? `<img src="${avatarSrc}" alt="${displayName}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);flex-shrink:0;" onerror="this.outerHTML='${fallbackAvatarHtml.replace(/'/g, "\\'")}'">`
-                : fallbackAvatarHtml;
-
             const row = document.createElement('div');
             row.className = 'activity-row';
-            row.innerHTML = `
-                <div class="activity-left" style="display:flex;align-items:center;gap:10px;">
-                    <span style="font-weight:900;width:24px;color:#ffffff">#${rank}</span>
-                    ${avatarHtml}
-                    <span>${displayName}</span>
-                </div>
-                <span class="activity-amount">${stars} ★</span>
-            `;
+
+            const left = document.createElement('div');
+            left.className = 'activity-left';
+            left.style.cssText = 'display:flex;align-items:center;gap:10px;';
+
+            const rankEl = document.createElement('span');
+            rankEl.style.cssText = 'font-weight:900;width:24px;color:#ffffff;';
+            rankEl.textContent = `#${rank}`;
+
+            const fallbackEl = document.createElement('div');
+            fallbackEl.style.cssText = 'width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.12);color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;';
+            fallbackEl.textContent = cleanInitial;
+
+            left.appendChild(rankEl);
+
+            if (avatarSrc) {
+                const imgEl = document.createElement('img');
+                imgEl.src = avatarSrc;
+                imgEl.alt = displayName;
+                imgEl.style.cssText = 'width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);flex-shrink:0;';
+                imgEl.onerror = () => {
+                    imgEl.replaceWith(fallbackEl);
+                };
+                left.appendChild(imgEl);
+            } else {
+                left.appendChild(fallbackEl);
+            }
+
+            const nameEl = document.createElement('span');
+            nameEl.textContent = displayName;
+            left.appendChild(nameEl);
+
+            const amountEl = document.createElement('span');
+            amountEl.className = 'activity-amount';
+            amountEl.textContent = `${stars} ★`;
+
+            row.appendChild(left);
+            row.appendChild(amountEl);
             container.appendChild(row);
         });
     } catch (err) {
