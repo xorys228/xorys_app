@@ -6158,36 +6158,78 @@ function switchPage(pageId, buttonElement) {
         }
 
         /* --- ТАБЛИЦА ЛИДЕРОВ --- */
-        function renderLeaderboard() {
-            const container = document.getElementById('leaderboardList');
-            if (!container) return;
-            container.innerHTML = '';
+async function renderLeaderboard() {
+    const container = document.getElementById('leaderboardList');
+    if (!container) return;
 
-            const mockLeaders = [
-                { name: 'crypto_king', stars: 4850, avatar: '👑' },
-                { name: 'xorys_god', stars: 3200, avatar: '🔥' },
-                { name: 'telegram_star', stars: 2150, avatar: '⭐' },
-                { name: 'lucky_spin', stars: 1420, avatar: '🍀' },
-                { name: 'bonus_hunter', stars: 980, avatar: '🎯' },
-                { name: fullName, stars: Math.floor(totalStarsWon + 100), avatar: '👤' }
-            ];
+    const baseUrl = (typeof API_BASE !== 'undefined' && API_BASE)
+        ? API_BASE.replace(/\/+$/, '')
+        : window.location.origin;
 
-            mockLeaders.sort((a, b) => b.stars - a.stars);
+    container.innerHTML = `
+        <div style="padding:14px;text-align:center;color:rgba(255,255,255,0.65);font-size:13px;">
+            Загрузка таблицы лидеров...
+        </div>
+    `;
 
-            mockLeaders.forEach((item, index) => {
-                const row = document.createElement('div');
-                row.className = 'activity-row';
-                row.innerHTML = `
-                    <div class="activity-left">
-                        <span style="font-weight: 900; width: 22px; color: #ffffff">#${index + 1}</span>
-                        <span>${item.avatar} ${item.name}</span>
-                    </div>
-                    <span class="activity-amount">${item.stars} ★</span>
-                `;
-                container.appendChild(row);
-            });
+    try {
+        const resp = await fetch(`${baseUrl}/api/top`, {
+            headers: { 'ngrok-skip-browser-warning': 'true' }
+        });
+        const data = await resp.json();
+        const leaders = Array.isArray(data.items) ? data.items : [];
+
+        if (!resp.ok || !data.ok || leaders.length === 0) {
+            container.innerHTML = `
+                <div style="padding:14px;text-align:center;color:rgba(255,255,255,0.65);font-size:13px;">
+                    Пока нет игроков с балансом звёзд
+                </div>
+            `;
+            return;
         }
 
+        container.innerHTML = '';
+
+        leaders.forEach((item, index) => {
+            const rank = item.rank || (index + 1);
+            const displayName = item.name || `Игрок #${item.user_id || rank}`;
+            const cleanInitial = (displayName.replace(/^@/, '').trim()[0] || 'U').toUpperCase();
+            const stars = Number(item.stars || 0);
+
+            const avatarSrc = item.avatar_url
+                ? (item.avatar_url.startsWith('http') ? item.avatar_url : `${baseUrl}${item.avatar_url}`)
+                : '';
+
+            const fallbackAvatarHtml = `
+                <div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.12);color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">
+                    ${cleanInitial}
+                </div>
+            `;
+
+            const avatarHtml = avatarSrc
+                ? `<img src="${avatarSrc}" alt="${displayName}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);flex-shrink:0;" onerror="this.outerHTML='${fallbackAvatarHtml.replace(/'/g, "\\'")}'">`
+                : fallbackAvatarHtml;
+
+            const row = document.createElement('div');
+            row.className = 'activity-row';
+            row.innerHTML = `
+                <div class="activity-left" style="display:flex;align-items:center;gap:10px;">
+                    <span style="font-weight:900;width:24px;color:#ffffff">#${rank}</span>
+                    ${avatarHtml}
+                    <span>${displayName}</span>
+                </div>
+                <span class="activity-amount">${stars} ★</span>
+            `;
+            container.appendChild(row);
+        });
+    } catch (err) {
+        container.innerHTML = `
+            <div style="padding:14px;text-align:center;color:rgba(255,255,255,0.65);font-size:13px;">
+                Не удалось загрузить топ игроков
+            </div>
+        `;
+    }
+}
        
 
         /* --- АДМИН-ПАНЕЛЬ --- */
