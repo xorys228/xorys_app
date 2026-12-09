@@ -2680,6 +2680,166 @@
                     from { transform: rotate(0deg); }
                     to { transform: rotate(360deg); }
                 }
+            /* --- СТИЛІ ЖИВОГО ЕКРАНУ ГРИ РАКЕТА --- */
+.rocket-arena {
+    position: relative;
+    width: 100%;
+    height: 255px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: radial-gradient(circle at 75% 22%, #11223a 0%, #070b14 58%, #04060b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75);
+    user-select: none;
+}
+
+#rocketSpaceCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.rocket-nebula {
+    position: absolute;
+    inset: -30%;
+    background:
+        radial-gradient(circle at 25% 75%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.06), transparent 40%);
+    animation: nebulaDrift 14s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.rocket-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+    pointer-events: none;
+}
+
+@keyframes nebulaDrift {
+    0% { transform: translate(-3%, -2%) scale(1); }
+    100% { transform: translate(3%, 2%) scale(1.06); }
+}
+
+.rocket-hud {
+    position: relative;
+    z-index: 4;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.rocket-status-pill {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 4px;
+}
+
+.rocket-multiplier {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #ffffff;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.rocket-arena[data-state="flying"] .rocket-multiplier {
+    text-shadow: 0 0 26px rgba(56, 189, 248, 0.45);
+}
+
+.rocket-arena[data-state="crashed"] .rocket-multiplier {
+    color: #ef4444;
+    text-shadow: 0 0 28px rgba(239, 68, 68, 0.55);
+}
+
+.rocket-pilot-tag {
+    position: absolute;
+    left: 24px;
+    bottom: 22px;
+    z-index: 4;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+}
+
+/* Велика ракета + анімація тяги */
+.rocket-ship-wrap {
+    position: absolute;
+    left: 34px;
+    bottom: 34px;
+    width: 78px;
+    height: 78px;
+    z-index: 5;
+    transform: rotate(38deg);
+    transform-origin: center center;
+    transition: transform 0.18s ease-out;
+    pointer-events: none;
+}
+
+.rocket-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+}
+
+.rocket-thruster-glow {
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 34px;
+    height: 34px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.85) 0%, transparent 72%);
+    filter: blur(6px);
+    animation: thrusterPulse 0.16s infinite alternate;
+}
+
+.rocket-flame-group {
+    transform-origin: 60px 90px;
+    animation: flameFlicker 0.11s infinite alternate;
+}
+
+@keyframes flameFlicker {
+    0% { transform: scaleY(0.86) scaleX(0.95); opacity: 0.88; }
+    100% { transform: scaleY(1.18) scaleX(1.06); opacity: 1; }
+}
+
+@keyframes thrusterPulse {
+    0% { opacity: 0.55; transform: translateX(-50%) scale(0.9); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1.22); }
+}
+
+/* Тряска корпусу на високій швидкості */
+.rocket-arena[data-state="flying"] .rocket-svg {
+    animation: engineShake 0.14s infinite linear;
+}
+
+@keyframes engineShake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(0.7px, -0.7px); }
+    50% { transform: translate(-0.7px, 0.6px); }
+    75% { transform: translate(0.6px, 0.7px); }
+    100% { transform: translate(0, 0); }
+}
             </style>
 
             <!-- Ореол позади колеса -->
@@ -4129,104 +4289,108 @@ img.xorys-game-pointer {
 </style>
 
 <!-- ЭКРАН ИГРЫ "РАКЕТА" -->
-    <div id="rocketGamePage" class="page">
-        <div class="rg-header">
-            <div class="rg-logo">РАКЕТА <span>XORYS</span></div>
-            <div class="rg-balance"><i class="fa-solid fa-star"></i> <span id="userStarsRocket">100</span></div>
-        </div>
-
-        <div class="rg-history" id="rocketHistory">
-            <div class="history-pill">4.20x</div>
-            <div class="history-pill">1.12x</div>
-            <div class="history-pill">2.85x</div>
-            <div class="history-pill">7.50x</div>
-        </div>
-
-        <div id="rocketFreebetBar" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 7px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px;">
-            <span>БОНУСНАЯ ИГРА (10 ★) ЗА 15 РАУНДОВ:</span>
-            <span id="rocketFreebetCount" style="color: #ffffff;">0 / 15</span>
-        </div>
-
-        <div class="rg-display">
-            <div id="spaceStars" class="space-stars"></div>
-            <div class="space-planet"></div>
-
-            <svg id="mountainsLayer" class="mountains-layer" viewBox="0 0 480 90" preserveAspectRatio="none">
-                <path d="M0,90 L0,52 L55,22 L115,58 L185,18 L255,54 L330,24 L405,56 L480,28 L480,90 Z" fill="rgba(255, 255, 255, 0.08)" />
-                <path d="M0,90 L0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62 L480,90 Z" fill="#020203" />
-                <path d="M0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62" fill="none" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.5" />
-            </svg>
-
-            <div id="multiplierText" class="multiplier-val">x1.00</div>
-
-            <div id="rocketObj" class="rocket-container idle-hover">
-                <div class="svg-rocket-wrap">
-                    <svg viewBox="0 0 64 64" width="46" height="46" style="transform: rotate(45deg);">
-                        <defs>
-                            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ffffff" />
-                                <stop offset="65%" stop-color="#e4e4e7" />
-                                <stop offset="100%" stop-color="#71717a" />
-                            </linearGradient>
-                            <linearGradient id="finGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#52525b" />
-                                <stop offset="100%" stop-color="#18181b" />
-                            </linearGradient>
-                            <linearGradient id="flameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-                                <stop offset="0%" stop-color="#ffffff" />
-                                <stop offset="45%" stop-color="#a1a1aa" />
-                                <stop offset="100%" stop-color="rgba(255, 255, 255, 0)" />
-                            </linearGradient>
-                        </defs>
-                        <path class="rocket-flame" d="M26,48 Q32,64 38,48 Q32,54 26,48 Z" fill="url(#flameGrad)" />
-                        <path d="M20,34 L10,46 L21,44 Z" fill="url(#finGrad)" />
-                        <path d="M44,34 L54,46 L43,44 Z" fill="url(#finGrad)" />
-                        <rect x="26" y="44" width="12" height="5" rx="2" fill="#09090b" />
-                        <path d="M32,6 C22,18 20,32 21,44 L43,44 C44,32 42,18 32,6 Z" fill="url(#bodyGrad)" />
-                        <path d="M32,6 C28,11 26,15 25,18 L39,18 C38,15 36,11 32,6 Z" fill="url(#finGrad)" />
-                        <circle cx="32" cy="27" r="6" fill="#27272a" stroke="#09090b" stroke-width="2" />
-                        <circle cx="30" cy="25" r="2" fill="#ffffff" opacity="0.9" />
-                    </svg>
-                </div>
-                <span id="playerNickname" class="player-tag">@игрок</span>
-            </div>
-        </div>
-
-        <div class="game-personal-stats" data-game-stats="РАКЕТА"></div>
-
-        <!-- ПРАВИЛЬНЫЙ БЛОК СТАВОК ДЛЯ РАКЕТЫ (НЕ РЫБОЛОВЛЯ!) -->
-        <div class="betting-box">
-            <div class="betting-info">
-                <span>СТАВКА (ЗВЕЗДЫ)</span>
-                <span id="rocketStatusLabel">КРАШ ИГРА</span>
-            </div>
-
-            <div class="bet-row">
-                <div class="bet-adjuster">
-                    <button class="btn-chg" onclick="changeBet(-5, 'rocket')">-</button>
-                    <span id="betAmountRocket" class="bet-number">10</span>
-                    <button class="btn-chg" onclick="changeBet(5, 'rocket')">+</button>
-                </div>
-                <button id="gameBtn" class="btn-main-action btn-style-start" onclick="handleRocketClick()">СТАВКА</button>
-            </div>
-
-            <div class="slider-container">
-                <span class="slider-label">1</span>
-                <input type="range" id="betSliderRocket" class="bet-slider" min="1" max="100" value="10" oninput="onSliderBet(this.value, 'rocket')">
-                <span class="slider-label" id="maxSliderRocket">100</span>
-            </div>
-
-            <div class="quick-chips">
-                <button class="chip" onclick="setBet(10, 'rocket')">10</button>
-                <button class="chip" onclick="setBet(25, 'rocket')">25</button>
-                <button class="chip" onclick="setBet(50, 'rocket')">50</button>
-                <button class="chip" onclick="setBet(100, 'rocket')">100</button>
-            </div>
-        </div>
-
-        <button class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
+<div id="rocketGamePage" class="page">
+    <div class="rg-header">
+        <div class="rg-logo">РАКЕТА <span>XORYS</span></div>
+        <div class="rg-balance"><i class="fa-solid fa-star"></i> <span id="userStarsRocket">100</span></div>
     </div>
 
+    <div class="rg-history" id="rocketHistory">
+        <div class="history-pill">4.20x</div>
+        <div class="history-pill">1.12x</div>
+        <div class="history-pill">2.85x</div>
+        <div class="history-pill">7.50x</div>
+    </div>
+
+    <div id="rocketFreebetBar" class="rg-freebet-bar">
+        <span>БОНУСНАЯ ИГРА (10 ★) ЗА 15 РАУНДОВ:</span>
+        <span id="rocketFreebetCount">0 / 15</span>
+    </div>
+
+    <div id="rocketStage" class="rg-display rocket-state-idle">
+        <div id="spaceStars" class="space-stars"></div>
+        <div class="space-planet"></div>
+
+        <!-- Полотно траектории и частиц при полете / взрыве -->
+        <canvas id="rocketTrailCanvas" class="rocket-trail-canvas"></canvas>
+
+        <svg id="mountainsLayer" class="mountains-layer" viewBox="0 0 480 90" preserveAspectRatio="none">
+            <path d="M0,90 L0,52 L55,22 L115,58 L185,18 L255,54 L330,24 L405,56 L480,28 L480,90 Z" fill="rgba(255, 255, 255, 0.08)" />
+            <path d="M0,90 L0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62 L480,90 Z" fill="#020203" />
+            <path d="M0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62" fill="none" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.5" />
+        </svg>
+
+        <div id="multiplierText" class="multiplier-val">x1.00</div>
+        <div id="rocketStatusBanner" class="rocket-banner">ОЖИДАНИЕ СТАВКИ</div>
+
+        <div id="rocketObj" class="rocket-container idle-hover">
+            <div class="svg-rocket-wrap">
+                <svg viewBox="0 0 64 64" width="48" height="48" class="rocket-svg">
+                    <defs>
+                        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="65%" stop-color="#e4e4e7" />
+                            <stop offset="100%" stop-color="#71717a" />
+                        </linearGradient>
+                        <linearGradient id="finGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#52525b" />
+                            <stop offset="100%" stop-color="#18181b" />
+                        </linearGradient>
+                        <linearGradient id="flameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="45%" stop-color="#a1a1aa" />
+                            <stop offset="100%" stop-color="rgba(255, 255, 255, 0)" />
+                        </linearGradient>
+                    </defs>
+                    <path class="rocket-flame" d="M26,48 Q32,68 38,48 Q32,55 26,48 Z" fill="url(#flameGrad)" />
+                    <path d="M20,34 L10,46 L21,44 Z" fill="url(#finGrad)" />
+                    <path d="M44,34 L54,46 L43,44 Z" fill="url(#finGrad)" />
+                    <rect x="26" y="44" width="12" height="5" rx="2" fill="#09090b" />
+                    <path d="M32,6 C22,18 20,32 21,44 L43,44 C44,32 42,18 32,6 Z" fill="url(#bodyGrad)" />
+                    <path d="M32,6 C28,11 26,15 25,18 L39,18 C38,15 36,11 32,6 Z" fill="url(#finGrad)" />
+                    <circle cx="32" cy="27" r="6" fill="#27272a" stroke="#09090b" stroke-width="2" />
+                    <circle cx="30" cy="25" r="2" fill="#ffffff" opacity="0.9" />
+                </svg>
+            </div>
+            <span id="playerNickname" class="player-tag">@игрок</span>
+        </div>
+    </div>
+
+    <div class="game-personal-stats" data-game-stats="РАКЕТА"></div>
+
+    <div class="betting-box">
+        <div class="betting-info">
+            <span>СТАВКА (ЗВЕЗДЫ)</span>
+            <span id="rocketStatusLabel">КРАШ ИГРА</span>
+        </div>
+
+        <div class="bet-row">
+            <div class="bet-adjuster">
+                <button type="button" class="btn-chg" onclick="changeBet(-5, 'rocket')">-</button>
+                <span id="betAmountRocket" class="bet-number">10</span>
+                <button type="button" class="btn-chg" onclick="changeBet(5, 'rocket')">+</button>
+            </div>
+            <button type="button" id="gameBtn" class="btn-main-action btn-style-start" onclick="handleRocketClick()">СТАВКА</button>
+        </div>
+
+        <div class="slider-container">
+            <span class="slider-label">1</span>
+            <input type="range" id="betSliderRocket" class="bet-slider" min="1" max="100" value="10" oninput="onSliderBet(this.value, 'rocket')">
+            <span class="slider-label" id="maxSliderRocket">100</span>
+        </div>
+
+        <div class="quick-chips">
+            <button type="button" class="chip" onclick="setBet(10, 'rocket')">10</button>
+            <button type="button" class="chip" onclick="setBet(25, 'rocket')">25</button>
+            <button type="button" class="chip" onclick="setBet(50, 'rocket')">50</button>
+            <button type="button" class="chip" onclick="setBet(100, 'rocket')">100</button>
+            <button type="button" class="chip auto-chip" id="autoCashoutBtn" onclick="toggleAutoCashoutRocket()">АВТО x2.0</button>
+        </div>
+    </div>
+
+    <button type="button" class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
+</div>
+    
    <!-- ЭКРАН ИГРЫ "РУЛЕТКА" -->
     <div id="roulettePage" class="page">
         <div class="rg-header">
@@ -7519,6 +7683,66 @@ const response = await fetch(API_URL, {
             const highMult = 4.51 + Math.random() * (ROCKET_MAX_MULTIPLIER - 4.51);
             return Number(Math.min(ROCKET_MAX_MULTIPLIER, highMult).toFixed(2));
         }
+
+let rocketAutoMultiplier = null;
+
+function toggleAutoCashoutRocket() {
+    rocketAutoMultiplier = rocketAutoMultiplier === 2.0 ? null : 2.0;
+    const btn = document.getElementById("autoCashoutBtn");
+    if (btn) {
+        btn.classList.toggle("active", rocketAutoMultiplier === 2.0);
+    }
+}
+
+function setRocketVisualState(state, labelText) {
+    const stage = document.getElementById("rocketStage");
+    const banner = document.getElementById("rocketStatusBanner");
+    if (!stage) return;
+
+    stage.classList.remove("rocket-state-idle", "rocket-state-flying", "rocket-state-crashed");
+    stage.classList.add(`rocket-state-${state}`);
+
+    if (banner && labelText) {
+        banner.textContent = labelText;
+    }
+}
+
+function drawRocketTrail(points, exploded = false) {
+    const canvas = document.getElementById("rocketTrailCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const rect = canvas.getBoundingClientRect();
+    if (canvas.width !== rect.width || canvas.height !== rect.height) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (points && points.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++) {
+            ctx.lineTo(points[i].x, points[i].y);
+        }
+        ctx.strokeStyle = exploded ? "rgba(248, 113, 113, 0.75)" : "rgba(255, 255, 255, 0.65)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+    }
+
+    if (exploded && points && points.length > 0) {
+        const last = points[points.length - 1];
+        for (let i = 0; i < 14; i++) {
+            const angle = (Math.PI * 2 * i) / 14;
+            const dist = 10 + (i % 3) * 8;
+            ctx.beginPath();
+            ctx.arc(last.x + Math.cos(angle) * dist, last.y + Math.sin(angle) * dist, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+        }
+    }
+}
+
+        
 function handleRocketClick() {
             const btn = document.getElementById('gameBtn');
             const rocket = document.getElementById('rocketObj');
