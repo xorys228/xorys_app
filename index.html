@@ -4288,7 +4288,7 @@ img.xorys-game-pointer {
 }
 </style>
 
-<!-- ЭКРАН ИГРЫ "РАКЕТА" -->
+<!-- ЕКРАН ИГРЫ "РАКЕТА" -->
 <div id="rocketGamePage" class="page">
     <div class="rg-header">
         <div class="rg-logo">РАКЕТА <span>XORYS</span></div>
@@ -4302,54 +4302,44 @@ img.xorys-game-pointer {
         <div class="history-pill">7.50x</div>
     </div>
 
-    <div id="rocketFreebetBar" class="rg-freebet-bar">
+    <div id="rocketFreebetBar" class="rg-freebet-bar" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);font-size:10px;font-weight:800;">
         <span>БОНУСНАЯ ИГРА (10 ★) ЗА 15 РАУНДОВ:</span>
         <span id="rocketFreebetCount">0 / 15</span>
     </div>
 
-    <div id="rocketStage" class="rg-display rocket-state-idle">
+    <div id="rocketStage" class="rg-display">
         <div id="spaceStars" class="space-stars"></div>
         <div class="space-planet"></div>
 
-        <!-- Полотно траектории и частиц при полете / взрыве -->
-        <canvas id="rocketTrailCanvas" class="rocket-trail-canvas"></canvas>
-
         <svg id="mountainsLayer" class="mountains-layer" viewBox="0 0 480 90" preserveAspectRatio="none">
-            <path d="M0,90 L0,52 L55,22 L115,58 L185,18 L255,54 L330,24 L405,56 L480,28 L480,90 Z" fill="rgba(255, 255, 255, 0.08)" />
-            <path d="M0,90 L0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62 L480,90 Z" fill="#020203" />
-            <path d="M0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62" fill="none" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.5" />
+            <path d="M0,90 L0,52 L55,22 L115,58 L185,18 L255,54 L330,24 L405,56 L480,28 L480,90 Z" fill="rgba(56, 189, 248, 0.12)" />
+            <path d="M0,90 L0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62 L480,90 Z" fill="#050811" />
+            <path d="M0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62" fill="none" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.5" />
         </svg>
 
         <div id="multiplierText" class="multiplier-val">x1.00</div>
-        <div id="rocketStatusBanner" class="rocket-banner">ОЖИДАНИЕ СТАВКИ</div>
 
-        <div id="rocketObj" class="rocket-container idle-hover">
+        <div id="rocketObj" class="rocket-container idle-hover" style="bottom: 32px; left: 26px; opacity: 1;">
             <div class="svg-rocket-wrap">
-                <svg viewBox="0 0 64 64" width="48" height="48" class="rocket-svg">
+                <svg viewBox="0 0 64 64" width="48" height="48">
                     <defs>
-                        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="rocketHullFixed" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="65%" stop-color="#e4e4e7" />
-                            <stop offset="100%" stop-color="#71717a" />
+                            <stop offset="65%" stop-color="#bae6fd" />
+                            <stop offset="100%" stop-color="#2563eb" />
                         </linearGradient>
-                        <linearGradient id="finGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#52525b" />
-                            <stop offset="100%" stop-color="#18181b" />
-                        </linearGradient>
-                        <linearGradient id="flameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="45%" stop-color="#a1a1aa" />
-                            <stop offset="100%" stop-color="rgba(255, 255, 255, 0)" />
+                        <linearGradient id="rocketFlameFixed" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#fef08a" />
+                            <stop offset="50%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="rgba(37, 99, 235, 0)" />
                         </linearGradient>
                     </defs>
-                    <path class="rocket-flame" d="M26,48 Q32,68 38,48 Q32,55 26,48 Z" fill="url(#flameGrad)" />
-                    <path d="M20,34 L10,46 L21,44 Z" fill="url(#finGrad)" />
-                    <path d="M44,34 L54,46 L43,44 Z" fill="url(#finGrad)" />
-                    <rect x="26" y="44" width="12" height="5" rx="2" fill="#09090b" />
-                    <path d="M32,6 C22,18 20,32 21,44 L43,44 C44,32 42,18 32,6 Z" fill="url(#bodyGrad)" />
-                    <path d="M32,6 C28,11 26,15 25,18 L39,18 C38,15 36,11 32,6 Z" fill="url(#finGrad)" />
-                    <circle cx="32" cy="27" r="6" fill="#27272a" stroke="#09090b" stroke-width="2" />
-                    <circle cx="30" cy="25" r="2" fill="#ffffff" opacity="0.9" />
+                    <path class="rocket-flame" d="M26,48 Q32,68 38,48 Q32,55 26,48 Z" fill="url(#rocketFlameFixed)" />
+                    <path d="M20,34 L10,46 L21,44 Z" fill="#1d4ed8" />
+                    <path d="M44,34 L54,46 L43,44 Z" fill="#1d4ed8" />
+                    <rect x="26" y="44" width="12" height="5" rx="2" fill="#090d16" />
+                    <path d="M32,6 C22,18 20,32 21,44 L43,44 C44,32 42,18 32,6 Z" fill="url(#rocketHullFixed)" />
+                    <circle cx="32" cy="27" r="6" fill="#090d16" stroke="#38bdf8" stroke-width="2" />
                 </svg>
             </div>
             <span id="playerNickname" class="player-tag">@игрок</span>
@@ -4384,7 +4374,7 @@ img.xorys-game-pointer {
             <button type="button" class="chip" onclick="setBet(25, 'rocket')">25</button>
             <button type="button" class="chip" onclick="setBet(50, 'rocket')">50</button>
             <button type="button" class="chip" onclick="setBet(100, 'rocket')">100</button>
-            <button type="button" class="chip auto-chip" id="autoCashoutBtn" onclick="toggleAutoCashoutRocket()">АВТО x2.0</button>
+            <button type="button" class="chip" id="autoCashoutBtn" onclick="toggleAutoCashoutRocket()">АВТО x2.0</button>
         </div>
     </div>
 
@@ -7686,6 +7676,8 @@ const response = await fetch(API_URL, {
 
 let rocketAutoMultiplier = null;
 
+let rocketResetTimer = null;
+
 function toggleAutoCashoutRocket() {
     rocketAutoMultiplier = rocketAutoMultiplier === 2.0 ? null : 2.0;
     const btn = document.getElementById("autoCashoutBtn");
@@ -7711,6 +7703,7 @@ function drawRocketTrail(points, exploded = false) {
     const canvas = document.getElementById("rocketTrailCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     const rect = canvas.getBoundingClientRect();
     if (canvas.width !== rect.width || canvas.height !== rect.height) {
         canvas.width = rect.width;
@@ -7742,600 +7735,661 @@ function drawRocketTrail(points, exploded = false) {
     }
 }
 
-        
 function handleRocketClick() {
-            const btn = document.getElementById('gameBtn');
-            const rocket = document.getElementById('rocketObj');
-            const multText = document.getElementById('multiplierText');
-            const starsBg = document.getElementById('spaceStars');
-            const mountains = document.getElementById('mountainsLayer');
-            triggerHaptic('impact', 'light');
-
-            if (!isPlayingRocket) {
-                const betToUse = Math.max(1, Number(currentBetRocket) || 1);
-
-                if (rocketFreebetAvailable) {
-                    activeRocketIsFree = true;
-                    activeRocketBet = 10;
-                    rocketFreebetAvailable = false;
-                    localStorage.setItem('rocketFreebetAvailable', 'false');
-                    updateRocketFreebetUI();
-                    showToast('Запущена бесплатная игра на 10 ★!');
-                } else {
-                    if (starsBalance < betToUse) {
-                        showToast('Недостаточно звезд!');
-                        return;
-                    }
-                    starsBalance = Number((starsBalance - betToUse).toFixed(1));
-                    activeRocketIsFree = false;
-                    activeRocketBet = betToUse;
-                }
-
-                totalGamesPlayed += 1;
-                updateBalanceUI();
-
-                if (!activeRocketIsFree) {
-                    registerRocketGamePlayed();
-                }
-
-                isPlayingRocket = true;
-                currentMultiplier = 1.00;
-                crashPoint = generateRocketCrashPoint();
-
-                multText.classList.remove('crashed');
-                multText.innerText = 'x1.00';
-                btn.innerText = `ЗАБРАТЬ (${Math.min(ROCKET_MAX_WIN, Math.floor(activeRocketBet))})`;
-                btn.className = 'btn-main-action btn-style-cashout';
-
-                rocket.style.opacity = '1';
-                rocket.style.bottom = '32px';
-                rocket.style.left = '26px';
-                rocket.classList.remove('idle-hover');
-                starsBg.classList.add('flying');
-                mountains.classList.add('departed');
-
-                clearInterval(gameInterval);
-                gameInterval = setInterval(() => {
-                    currentMultiplier = Number(Math.min(ROCKET_MAX_MULTIPLIER, currentMultiplier + 0.03).toFixed(2));
-                    const potentialWin = Math.min(ROCKET_MAX_WIN, Math.floor(activeRocketBet * currentMultiplier));
-
-                    multText.innerText = 'x' + currentMultiplier.toFixed(2);
-                    btn.innerText = `ЗАБРАТЬ (${potentialWin})`;
-
-                    let b = parseFloat(rocket.style.bottom) || 32;
-                    let l = parseFloat(rocket.style.left) || 26;
-                    if (b < 130) rocket.style.bottom = (b + 1.15) + 'px';
-                    if (l < 235) rocket.style.left = (l + 2.2) + 'px';
-
-                    if (currentMultiplier >= crashPoint || currentMultiplier >= ROCKET_MAX_MULTIPLIER) {
-                        endRocketGame(false);
-                    }
-                }, 100);
-            } else {
-                endRocketGame(true);
-            }
-        }
-
-        function endRocketGame(isWin) {
-            clearInterval(gameInterval);
-            if (!isPlayingRocket) return;
-            isPlayingRocket = false;
-
-            const btn = document.getElementById('gameBtn');
-            const rocket = document.getElementById('rocketObj');
-            const multText = document.getElementById('multiplierText');
-            const starsBg = document.getElementById('spaceStars');
-            const mountains = document.getElementById('mountainsLayer');
-
-            starsBg.classList.remove('flying');
-
-            const historyContainer = document.getElementById('rocketHistory');
-            const pill = document.createElement('div');
-            pill.className = 'history-pill';
-
-            if (isWin) {
-                const safeMultiplier = Math.min(currentMultiplier, crashPoint, ROCKET_MAX_MULTIPLIER);
-                const rawWin = Math.floor(activeRocketBet * safeMultiplier);
-                const winSum = Math.max(0, Math.min(ROCKET_MAX_WIN, rawWin));
-
-                starsBalance = Number((starsBalance + winSum).toFixed(1));
-                totalStarsWon += winSum;
-                updateBalanceUI();
-
-                if (winSum > 0) {
-                    sendGameEventToFeed('win', winSum, 'РАКЕТА');
-                }
-
-                pill.style.borderColor = '#ffffff';
-                pill.innerText = 'x' + safeMultiplier.toFixed(2);
-                triggerHaptic('notification', 'success');
-                playSound('win');
-                showToast(`Выиграно ${winSum} ★ (${safeMultiplier.toFixed(2)}x)!`);
-            } else {
-                const lostBet = Math.max(0, Math.floor(Number(activeRocketBet) || 0));
-                if (lostBet > 0) {
-                    sendGameEventToFeed('loss', lostBet, 'РАКЕТА');
-                }
-
-                triggerHaptic('notification', 'error');
-                playSound('error');
-                multText.classList.add('crashed');
-                multText.innerText = 'СЛИВ!';
-                rocket.style.opacity = '0';
-                pill.style.borderColor = 'rgba(255,255,255,0.2)';
-                pill.innerText = 'x' + crashPoint.toFixed(2);
-            }
-
-            if (historyContainer) {
-                historyContainer.prepend(pill);
-                if (historyContainer.children.length > 5) historyContainer.lastChild.remove();
-            }
-
-            btn.innerText = 'СТАВКА';
-            btn.className = 'btn-main-action btn-style-start';
-
-            setTimeout(() => {
-                if (!isPlayingRocket) {
-                    mountains.classList.remove('departed');
-                    rocket.style.bottom = '32px';
-                    rocket.style.left = '26px';
-                    rocket.style.opacity = '1';
-                    rocket.classList.add('idle-hover');
-                }
-            }, 900);
-        }
-        
-        /* --- 2. РУЛЕТКА (БАЛАНС КАССЫ) --- */
-        const ROULETTE_MAX_WIN = 300; // Максимум выигрыша за один спин в ★
-
-        function setRouletteColor(color, el) {
-            if (isSpinning) return;
-            selectedRouletteColor = color;
-            document.querySelectorAll('#roulettePage .color-btn').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-            const names = { red: 'КРАСНЫЙ', black: 'ЧЕРНЫЙ', green: 'ЗЕЛЕНЫЙ' };
-            document.getElementById('selectedColorLabel').innerText = 'ВЫБОР: ' + names[color];
-            triggerHaptic('impact', 'light');
-        }
-
-        function spinRouletteWheel() {
-            if (isSpinning) return;
-            const betForSpin = Math.max(1, Number(currentBetRoulette) || 1);
-            if (starsBalance < betForSpin) {
-                showToast('Недостаточно звезд!');
-                return;
-            }
-
-            starsBalance = Number((starsBalance - betForSpin).toFixed(1));
-            totalGamesPlayed += 1;
-            updateBalanceUI();
-            isSpinning = true;
-
-            const btn = document.getElementById('rouletteBtn');
-            btn.innerText = 'КРУТИТСЯ...';
-            btn.disabled = true;
-            triggerHaptic('impact', 'medium');
-
-            // Шансы: ~46% КРАСНЫЙ, ~48% ЧЕРНЫЙ, ~6% ЗЕЛЕНЫЙ
-            const outcomeRand = Math.random();
-            let winningIndex = 15, winningColor = 'red', labelText = 'КРАСНЫЙ', pillBorder = '#ffffff', payoutMult = 2;
-
-            if (outcomeRand < 0.46) {
-                winningIndex = 15;
-                winningColor = 'red';
-                labelText = 'КРАСНЫЙ';
-                pillBorder = '#ffffff';
-                payoutMult = 2;
-            } else if (outcomeRand < 0.94) {
-                winningIndex = 45;
-                winningColor = 'black';
-                labelText = 'ЧЕРНЫЙ';
-                pillBorder = '#52525b';
-                payoutMult = 2;
-            } else {
-                winningIndex = 355;
-                winningColor = 'green';
-                labelText = 'ЗЕЛЕНЫЙ';
-                pillBorder = '#a1a1aa';
-                payoutMult = 12;
-            }
-
-            const targetAngle = (360 - winningIndex) % 360;
-            currentWheelAngle += (360 * 6) + (targetAngle - (currentWheelAngle % 360));
-            document.getElementById('rouletteCircle').style.transform = `rotate(${currentWheelAngle}deg)`;
-
-            setTimeout(() => {
-                isSpinning = false;
-                btn.innerText = 'КРУТИТЬ';
-                btn.disabled = false;
-
-                const historyContainer = document.getElementById('rouletteHistory');
-                if (historyContainer) {
-                    const pill = document.createElement('div');
-                    pill.className = 'history-pill';
-                    pill.style.borderColor = pillBorder;
-                    pill.innerText = labelText;
-                    historyContainer.prepend(pill);
-                    if (historyContainer.children.length > 5) historyContainer.lastChild.remove();
-                }
-
-                if (winningColor === selectedRouletteColor) {
-                    const rawWin = Math.floor(betForSpin * payoutMult);
-                    const winSum = Math.max(0, Math.min(ROULETTE_MAX_WIN, rawWin));
-                    starsBalance = Number((starsBalance + winSum).toFixed(1));
-                    totalStarsWon += winSum;
-                    updateBalanceUI();
-                    if (winSum > 0) {
-                        sendGameEventToFeed('win', winSum, 'РУЛЕТКА');
-                    }
-                    triggerHaptic('notification', 'success');
-                    playSound('win');
-                    showToast(`Выпал ${labelText}! Выигрыш +${winSum} ★`);
-                } else {
-                    const lostBet = Math.max(0, Math.floor(betForSpin));
-                    if (lostBet > 0) {
-                        sendGameEventToFeed('loss', lostBet, 'РУЛЕТКА');
-                    }
-                    triggerHaptic('notification', 'error');
-                    playSound('error');
-                    showToast(`Выпал ${labelText}. Попробуйте ещё!`);
-                }
-            }, 4100);
-        }
-        
-
-        /* --- 3. МИНЫ (БАЛАНС КАССЫ) --- */
-        const MINES_MAX_WIN = 400; // Максимум выигрыша за один раунд в ★
-        let activeMinesBet = 0;
-
-        function setMinesCount(count, el) {
-            if (isPlayingMines) return;
-            minesCount = count;
-            document.querySelectorAll('.mine-count-btn').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-            triggerHaptic('impact', 'light');
-        }
-
-        function initMinesGrid() {
-            const grid = document.getElementById('minesGrid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            for (let i = 0; i < 25; i++) {
-                const tile = document.createElement('div');
-                tile.className = 'mine-tile';
-                tile.onclick = () => clickMineTile(i);
-                grid.appendChild(tile);
-            }
-        }
-
-        function handleMinesBtnClick() {
-            const btn = document.getElementById('minesBtn');
-            if (!isPlayingMines) {
-                const betToUse = Math.max(1, Number(currentBetMines) || 1);
-                if (starsBalance < betToUse) {
-                    showToast('Недостаточно звезд!');
-                    return;
-                }
-
-                starsBalance = Number((starsBalance - betToUse).toFixed(1));
-                activeMinesBet = betToUse;
-                totalGamesPlayed += 1;
-                updateBalanceUI();
-                isPlayingMines = true;
-                openedCount = 0;
-                currentMinesMult = 1.00;
-
-                mineLocations = [];
-                while (mineLocations.length < minesCount) {
-                    let p = Math.floor(Math.random() * 25);
-                    if (!mineLocations.includes(p)) mineLocations.push(p);
-                }
-
-                initMinesGrid();
-                btn.innerText = 'ЗАБРАТЬ';
-                btn.className = 'btn-main-action btn-style-cashout';
-                document.getElementById('minesMultLabel').innerText = 'МНОЖИТЕЛЬ: x1.00';
-                triggerHaptic('impact', 'medium');
-            } else {
-                if (openedCount === 0) {
-                    showToast('Откройте хотя бы одну клетку!');
-                    return;
-                }
-                const rawWin = Math.floor(activeMinesBet * currentMinesMult);
-                const winSum = Math.max(0, Math.min(MINES_MAX_WIN, rawWin));
-                starsBalance = Number((starsBalance + winSum).toFixed(1));
-                totalStarsWon += winSum;
-                updateBalanceUI();
-                if (winSum > 0) {
-                    sendGameEventToFeed('win', winSum, 'МИНЫ');
-                }
-                playSound('win');
-                showToast(`Забрано +${winSum} ★!`);
-                endMinesGame(true);
-            }
-        }
-
-        function clickMineTile(index) {
-            if (!isPlayingMines) return;
-            const tiles = document.querySelectorAll('.mine-tile');
-            const tile = tiles[index];
-            if (!tile || tile.classList.contains('revealed-star') || tile.classList.contains('revealed-bomb')) return;
-
-            if (mineLocations.includes(index)) {
-                const lostBet = Math.max(0, Math.floor(Number(activeMinesBet) || 0));
-                if (lostBet > 0) {
-                    sendGameEventToFeed('loss', lostBet, 'МИНЫ');
-                }
-                tile.classList.add('revealed-bomb');
-                tile.innerHTML = '<i class="fa-solid fa-bomb"></i>';
-                triggerHaptic('notification', 'error');
-                playSound('error');
-                tiles.forEach((t, idx) => {
-                    if (mineLocations.includes(idx)) {
-                        t.classList.add('revealed-bomb');
-                        t.innerHTML = '<i class="fa-solid fa-bomb"></i>';
-                    }
-                });
-                endMinesGame(false);
-            } else {
-                tile.classList.add('revealed-star');
-                tile.innerHTML = '<i class="fa-solid fa-star"></i>';
-                openedCount++;
-
-                // Более умеренный рост множителя для плюса кассы
-                const stepMult = minesCount === 3 ? 1.08 : (minesCount === 5 ? 1.15 : 1.32);
-                currentMinesMult = Number((currentMinesMult * stepMult).toFixed(2));
-                const potentialWin = Math.min(MINES_MAX_WIN, Math.floor(activeMinesBet * currentMinesMult));
-
-                document.getElementById('minesMultLabel').innerText = 'МНОЖИТЕЛЬ: x' + currentMinesMult.toFixed(2);
-                document.getElementById('minesBtn').innerText = `ЗАБРАТЬ (${potentialWin})`;
-                triggerHaptic('impact', 'light');
-            }
-        }
-
-        function endMinesGame(isWin) {
-            isPlayingMines = false;
-            activeMinesBet = 0;
-            const btn = document.getElementById('minesBtn');
-            btn.innerText = 'ИГРАТЬ';
-            btn.className = 'btn-main-action btn-style-start';
-            if (isWin) triggerHaptic('notification', 'success');
-            else document.getElementById('minesMultLabel').innerText = 'ВЗРЫВ!';
-        }
-        
-
-       /* --- 4. ПЛИНКО (БАЛАНС КАССЫ) --- */
-        const plinkoMultipliers = [5, 2, 1, 0.4, 0.4, 1, 2, 5];
-        const plinkoSlotWeights = [1, 4, 14, 31, 31, 14, 4, 1]; // Веса слотов (сумма = 100)
-        const PLINKO_MAX_WIN = 200; // Максимум выигрыша с одного шара в ★
-        const PLINKO_MAX_ACTIVE_BALLS = 5;
-
-        let activePlinkoBalls = [];
-        let plinkoAnimId = null;
-
-        function getPlinkoLayout(w, h) {
-            const rows = 7;
-            const pegs = [];
-            const startY = 34;
-            const endY = h - 42;
-            const rowGap = (endY - startY) / (rows - 1);
-            const colGap = 28;
-
-            for (let r = 0; r < rows; r++) {
-                const count = r + 3;
-                const rowWidth = (count - 1) * colGap;
-                const startX = (w - rowWidth) / 2;
-                for (let c = 0; c < count; c++) {
-                    pegs.push({
-                        x: startX + c * colGap,
-                        y: startY + r * rowGap,
-                        row: r,
-                        col: c
-                    });
-                }
-            }
-            return { rows, pegs, startY, endY, rowGap, colGap };
-        }
-
-        function pickWeightedPlinkoSlot() {
-            const totalWeight = plinkoSlotWeights.reduce((acc, val) => acc + val, 0);
-            let roll = Math.random() * totalWeight;
-            for (let i = 0; i < plinkoSlotWeights.length; i++) {
-                roll -= plinkoSlotWeights[i];
-                if (roll <= 0) return i;
-            }
-            return Math.floor(plinkoMultipliers.length / 2);
-        }
-
-        function buildPlinkoPathToSlot(targetSlotIndex, w, h) {
-            const { rows, startY, rowGap, colGap } = getPlinkoLayout(w, h);
-            const maxRightTurns = rows;
-            const safeTargetSlot = Math.max(0, Math.min(maxRightTurns, targetSlotIndex));
-
-            // Собираем шаги вправо (1) и влево (0), чтобы попасть ровно в safeTargetSlot
-            const steps = [];
-            let rightsLeft = safeTargetSlot;
-            let leftsLeft = maxRightTurns - safeTargetSlot;
-
-            for (let i = 0; i < maxRightTurns; i++) {
-                if (rightsLeft > 0 && leftsLeft > 0) {
-                    const dir = Math.random() < 0.5 ? 1 : 0;
-                    steps.push(dir);
-                    if (dir === 1) rightsLeft--;
-                    else leftsLeft--;
-                } else if (rightsLeft > 0) {
-                    steps.push(1);
-                    rightsLeft--;
-                } else {
-                    steps.push(0);
-                    leftsLeft--;
-                }
-            }
-
-            let rightTurns = 0;
-            const path = [{ x: w / 2, y: 12 }];
-
-            for (let r = 0; r < rows; r++) {
-                rightTurns += steps[r];
-                const countInNext = r + 3;
-                const rowWidth = (countInNext - 1) * colGap;
-                const rowStartX = (w - rowWidth) / 2;
-                const px = rowStartX + rightTurns * colGap;
-                const py = startY + r * rowGap - 5;
-                path.push({ x: px, y: py });
-            }
-
-            const slotCount = plinkoMultipliers.length;
-            const totalSlotsWidth = slotCount * colGap;
-            const slotsStartX = (w - totalSlotsWidth) / 2 + colGap / 2;
-            path.push({ x: slotsStartX + rightTurns * colGap, y: h - 22 });
-
-            return path;
-        }
-
-        function initPlinkoCanvas() {
-            const canvas = document.getElementById('plinkoCanvas');
-            if (!canvas) return;
-            if (!plinkoAnimId) {
-                renderPlinkoLoop();
-            }
-        }
-
-        function renderPlinkoLoop() {
-            const canvas = document.getElementById('plinkoCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width;
-            const h = canvas.height;
-
-            ctx.clearRect(0, 0, w, h);
-
-            const { pegs, colGap } = getPlinkoLayout(w, h);
-
-            pegs.forEach(p => {
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffffff';
-                ctx.fill();
-            });
-
-            const slotCount = plinkoMultipliers.length;
-            const slotWidth = colGap - 3;
-            const totalSlotsWidth = slotCount * colGap;
-            const slotsStartX = (w - totalSlotsWidth) / 2 + 1.5;
-            const slotY = h - 26;
-
-            plinkoMultipliers.forEach((mult, idx) => {
-                const sx = slotsStartX + idx * colGap;
-                ctx.fillStyle = mult >= 5 ? '#ffffff' : (mult >= 2 ? '#52525b' : 'rgba(255,255,255,0.12)');
-                ctx.beginPath();
-                ctx.roundRect(sx, slotY, slotWidth, 20, 4);
-                ctx.fill();
-
-                ctx.fillStyle = mult >= 5 ? '#020203' : '#ffffff';
-                ctx.font = '900 9px system-ui, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('x' + mult, sx + slotWidth / 2, slotY + 10.5);
-            });
-
-            for (let i = activePlinkoBalls.length - 1; i >= 0; i--) {
-                const ball = activePlinkoBalls[i];
-                ball.progress += 0.045;
-
-                const totalSteps = ball.path.length - 1;
-                const exactStep = Math.min(1, ball.progress) * totalSteps;
-                const stepIdx = Math.min(Math.floor(exactStep), totalSteps - 1);
-                const t = exactStep - stepIdx;
-
-                const p1 = ball.path[stepIdx];
-                const p2 = ball.path[stepIdx + 1];
-
-                const bx = p1.x + (p2.x - p1.x) * t;
-                const arc = Math.sin(t * Math.PI) * 6;
-                const by = p1.y + (p2.y - p1.y) * t - arc;
-
-                ctx.beginPath();
-                ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffffff';
-                ctx.shadowColor = '#ffffff';
-                ctx.shadowBlur = 10;
-                ctx.fill();
-                ctx.shadowBlur = 0;
-
-                if (ball.progress >= 1) {
-                    const mult = plinkoMultipliers[ball.slotIndex];
-                    const rawWin = Number((ball.bet * mult).toFixed(1));
-                    const winSum = Math.max(0, Math.min(PLINKO_MAX_WIN, rawWin));
-
-                    if (winSum > 0) {
-                        starsBalance = Number((starsBalance + winSum).toFixed(1));
-                        if (mult >= 1) totalStarsWon += winSum;
-                        updateBalanceUI();
-                    }
-
-                    if (mult >= 1 && winSum > 0) {
-                        sendGameEventToFeed('win', winSum, 'ПЛИНКО');
-                    } else if (mult < 1) {
-                        const netLoss = Math.max(0, Math.floor(ball.bet - winSum));
-                        if (netLoss > 0) {
-                            sendGameEventToFeed('loss', netLoss, 'ПЛИНКО');
-                        }
-                    }
-
-                    const historyContainer = document.getElementById('plinkoHistory');
-                    if (historyContainer) {
-                        const pill = document.createElement('div');
-                        pill.className = 'history-pill';
-                        pill.style.borderColor = mult >= 2 ? '#ffffff' : 'rgba(255,255,255,0.2)';
-                        pill.innerText = 'x' + mult;
-                        historyContainer.prepend(pill);
-                        if (historyContainer.children.length > 5) historyContainer.lastChild.remove();
-                    }
-
-                    if (mult >= 1.5 || mult >= 2) {
-                        playSound('win');
-                        triggerHaptic('notification', 'success');
-                        showToast(`Плинко x${mult}! Выигрыш +${winSum} ★`);
-                    }
-
-                    activePlinkoBalls.splice(i, 1);
-                }
-            }
-
-            plinkoAnimId = requestAnimationFrame(renderPlinkoLoop);
-        }
-
-        function dropPlinkoBall() {
-            if (activePlinkoBalls.length >= PLINKO_MAX_ACTIVE_BALLS) {
-                showToast('Дождитесь падения шаров!');
-                return;
-            }
-
-            const betToUse = Math.max(1, Number(currentBetPlinko) || 1);
+    const btn = document.getElementById('gameBtn');
+    const rocket = document.getElementById('rocketObj');
+    const multText = document.getElementById('multiplierText');
+    const starsBg = document.getElementById('spaceStars');
+    const mountains = document.getElementById('mountainsLayer');
+    triggerHaptic('impact', 'light');
+
+    if (rocketResetTimer) {
+        clearTimeout(rocketResetTimer);
+        rocketResetTimer = null;
+    }
+
+    if (!isPlayingRocket) {
+        const betToUse = Math.max(1, Number(currentBetRocket) || 1);
+
+        if (rocketFreebetAvailable) {
+            activeRocketIsFree = true;
+            activeRocketBet = 10;
+            rocketFreebetAvailable = false;
+            try { localStorage.setItem('rocketFreebetAvailable', 'false'); } catch (e) {}
+            updateRocketFreebetUI();
+            showToast('Запущена бесплатная игра на 10 ★!');
+        } else {
             if (starsBalance < betToUse) {
                 showToast('Недостаточно звезд!');
                 return;
             }
-
             starsBalance = Number((starsBalance - betToUse).toFixed(1));
-            totalGamesPlayed += 1;
+            activeRocketIsFree = false;
+            activeRocketBet = betToUse;
+        }
+
+        totalGamesPlayed += 1;
+        updateBalanceUI();
+
+        if (!activeRocketIsFree) {
+            registerRocketGamePlayed();
+        }
+
+        isPlayingRocket = true;
+        currentMultiplier = 1.00;
+        crashPoint = generateRocketCrashPoint();
+
+        if (multText) {
+            multText.classList.remove('crashed');
+            multText.innerText = 'x1.00';
+        }
+        if (btn) {
+            btn.innerText = `ЗАБРАТЬ (${Math.min(ROCKET_MAX_WIN, Math.floor(activeRocketBet))})`;
+            btn.className = 'btn-main-action btn-style-cashout';
+        }
+        if (rocket) {
+            rocket.style.opacity = '1';
+            rocket.style.bottom = '32px';
+            rocket.style.left = '26px';
+            rocket.classList.remove('idle-hover');
+        }
+        if (starsBg) starsBg.classList.add('flying');
+        if (mountains) mountains.classList.add('departed');
+
+        clearInterval(gameInterval);
+        gameInterval = setInterval(() => {
+            if (!isPlayingRocket) return;
+            currentMultiplier = Number(Math.min(ROCKET_MAX_MULTIPLIER, currentMultiplier + 0.03).toFixed(2));
+            const potentialWin = Math.min(ROCKET_MAX_WIN, Math.floor(activeRocketBet * currentMultiplier));
+
+            if (multText) multText.innerText = 'x' + currentMultiplier.toFixed(2);
+            if (btn) btn.innerText = `ЗАБРАТЬ (${potentialWin})`;
+
+            if (rocket) {
+                let b = parseFloat(rocket.style.bottom) || 32;
+                let l = parseFloat(rocket.style.left) || 26;
+                if (b < 130) rocket.style.bottom = (b + 1.15) + 'px';
+                if (l < 235) rocket.style.left = (l + 2.2) + 'px';
+            }
+
+            if (rocketAutoMultiplier && currentMultiplier >= rocketAutoMultiplier && currentMultiplier < crashPoint) {
+                endRocketGame(true);
+                return;
+            }
+
+            if (currentMultiplier >= crashPoint || currentMultiplier >= ROCKET_MAX_MULTIPLIER) {
+                endRocketGame(false);
+            }
+        }, 100);
+    } else {
+        endRocketGame(true);
+    }
+}
+
+function endRocketGame(isWin) {
+    clearInterval(gameInterval);
+    if (!isPlayingRocket) return;
+    isPlayingRocket = false;
+
+    const btn = document.getElementById('gameBtn');
+    const rocket = document.getElementById('rocketObj');
+    const multText = document.getElementById('multiplierText');
+    const starsBg = document.getElementById('spaceStars');
+    const mountains = document.getElementById('mountainsLayer');
+
+    if (starsBg) starsBg.classList.remove('flying');
+
+    const historyContainer = document.getElementById('rocketHistory');
+    const pill = document.createElement('div');
+    pill.className = 'history-pill';
+
+    if (isWin) {
+        const safeMultiplier = Math.min(currentMultiplier, crashPoint, ROCKET_MAX_MULTIPLIER);
+        const rawWin = Math.floor(activeRocketBet * safeMultiplier);
+        const winSum = Math.max(0, Math.min(ROCKET_MAX_WIN, rawWin));
+
+        starsBalance = Number((starsBalance + winSum).toFixed(1));
+        totalStarsWon += winSum;
+        updateBalanceUI();
+
+        if (winSum > 0) {
+            sendGameEventToFeed('win', winSum, 'РАКЕТА');
+        }
+
+        pill.style.borderColor = '#ffffff';
+        pill.innerText = 'x' + safeMultiplier.toFixed(2);
+        triggerHaptic('notification', 'success');
+        playSound('win');
+        showToast(`Выиграно ${winSum} ★ (${safeMultiplier.toFixed(2)}x)!`);
+    } else {
+        const lostBet = Math.max(0, Math.floor(Number(activeRocketBet) || 0));
+        if (lostBet > 0) {
+            sendGameEventToFeed('loss', lostBet, 'РАКЕТА');
+        }
+
+        triggerHaptic('notification', 'error');
+        playSound('error');
+        if (multText) {
+            multText.classList.add('crashed');
+            multText.innerText = 'СЛИВ!';
+        }
+        if (rocket) rocket.style.opacity = '0';
+        pill.style.borderColor = 'rgba(255,255,255,0.2)';
+        pill.innerText = 'x' + crashPoint.toFixed(2);
+    }
+
+    if (historyContainer) {
+        historyContainer.prepend(pill);
+        if (historyContainer.children.length > 5) historyContainer.lastChild.remove();
+    }
+
+    if (btn) {
+        btn.innerText = 'СТАВКА';
+        btn.className = 'btn-main-action btn-style-start';
+    }
+
+    rocketResetTimer = setTimeout(() => {
+        if (!isPlayingRocket) {
+            if (mountains) mountains.classList.remove('departed');
+            if (rocket) {
+                rocket.style.bottom = '32px';
+                rocket.style.left = '26px';
+                rocket.style.opacity = '1';
+                rocket.classList.add('idle-hover');
+            }
+        }
+    }, 900);
+}
+
+/* --- 2. РУЛЕТКА (БАЛАНС КАССЫ) --- */
+const ROULETTE_MAX_WIN = 300; // Максимум выигрыша за один спин в ★
+
+function setRouletteColor(color, el) {
+    if (isSpinning) return;
+    selectedRouletteColor = color;
+    document.querySelectorAll('#roulettePage .color-btn').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+    const names = { red: 'КРАСНЫЙ', black: 'ЧЕРНЫЙ', green: 'ЗЕЛЕНЫЙ' };
+    const label = document.getElementById('selectedColorLabel');
+    if (label) label.innerText = 'ВЫБОР: ' + names[color];
+    triggerHaptic('impact', 'light');
+}
+
+function spinRouletteWheel() {
+    if (isSpinning) return;
+    const betForSpin = Math.max(1, Number(currentBetRoulette) || 1);
+    if (starsBalance < betForSpin) {
+        showToast('Недостаточно звезд!');
+        return;
+    }
+
+    starsBalance = Number((starsBalance - betForSpin).toFixed(1));
+    totalGamesPlayed += 1;
+    updateBalanceUI();
+    isSpinning = true;
+
+    const btn = document.getElementById('rouletteBtn');
+    if (btn) {
+        btn.innerText = 'КРУТИТСЯ...';
+        btn.disabled = true;
+    }
+    triggerHaptic('impact', 'medium');
+
+    // Шансы: ~46% КРАСНЫЙ, ~48% ЧЕРНЫЙ, ~6% ЗЕЛЕНЫЙ
+    const outcomeRand = Math.random();
+    let winningIndex = 15, winningColor = 'red', labelText = 'КРАСНЫЙ', pillBorder = '#ffffff', payoutMult = 2;
+
+    if (outcomeRand < 0.46) {
+        winningIndex = 15;
+        winningColor = 'red';
+        labelText = 'КРАСНЫЙ';
+        pillBorder = '#ffffff';
+        payoutMult = 2;
+    } else if (outcomeRand < 0.94) {
+        winningIndex = 45;
+        winningColor = 'black';
+        labelText = 'ЧЕРНЫЙ';
+        pillBorder = '#52525b';
+        payoutMult = 2;
+    } else {
+        winningIndex = 355;
+        winningColor = 'green';
+        labelText = 'ЗЕЛЕНЫЙ';
+        pillBorder = '#a1a1aa';
+        payoutMult = 12;
+    }
+
+    const targetAngle = (360 - winningIndex) % 360;
+    currentWheelAngle += (360 * 6) + (targetAngle - (currentWheelAngle % 360));
+    const wheel = document.getElementById('rouletteCircle');
+    if (wheel) wheel.style.transform = `rotate(${currentWheelAngle}deg)`;
+
+    setTimeout(() => {
+        isSpinning = false;
+        if (btn) {
+            btn.innerText = 'КРУТИТЬ';
+            btn.disabled = false;
+        }
+
+        const historyContainer = document.getElementById('rouletteHistory');
+        if (historyContainer) {
+            const pill = document.createElement('div');
+            pill.className = 'history-pill';
+            pill.style.borderColor = pillBorder;
+            pill.innerText = labelText;
+            historyContainer.prepend(pill);
+            if (historyContainer.children.length > 5) historyContainer.lastChild.remove();
+        }
+
+        if (winningColor === selectedRouletteColor) {
+            const rawWin = Math.floor(betForSpin * payoutMult);
+            const winSum = Math.max(0, Math.min(ROULETTE_MAX_WIN, rawWin));
+            starsBalance = Number((starsBalance + winSum).toFixed(1));
+            totalStarsWon += winSum;
             updateBalanceUI();
-            triggerHaptic('impact', 'light');
+            if (winSum > 0) {
+                sendGameEventToFeed('win', winSum, 'РУЛЕТКА');
+            }
+            triggerHaptic('notification', 'success');
+            playSound('win');
+            showToast(`Выпал ${labelText}! Выигрыш +${winSum} ★`);
+        } else {
+            const lostBet = Math.max(0, Math.floor(betForSpin));
+            if (lostBet > 0) {
+                sendGameEventToFeed('loss', lostBet, 'РУЛЕТКА');
+            }
+            triggerHaptic('notification', 'error');
+            playSound('error');
+            showToast(`Выпал ${labelText}. Попробуйте ещё!`);
+        }
+    }, 4100);
+}
 
-            const canvas = document.getElementById('plinkoCanvas');
-            const w = canvas.width;
-            const h = canvas.height;
-            const slotIndex = pickWeightedPlinkoSlot();
-            const path = buildPlinkoPathToSlot(slotIndex, w, h);
+/* --- 3. МИНЫ (БАЛАНС КАССЫ) --- */
+const MINES_MAX_WIN = 400; // Максимум выигрыша за один раунд в ★
+let activeMinesBet = 0;
 
-            activePlinkoBalls.push({
-                bet: betToUse,
-                path,
-                slotIndex,
-                progress: 0
+function setMinesCount(count, el) {
+    if (isPlayingMines) return;
+    minesCount = count;
+    document.querySelectorAll('.mine-count-btn').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+    triggerHaptic('impact', 'light');
+}
+
+function initMinesGrid() {
+    const grid = document.getElementById('minesGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    for (let i = 0; i < 25; i++) {
+        const tile = document.createElement('div');
+        tile.className = 'mine-tile';
+        tile.onclick = () => clickMineTile(i);
+        grid.appendChild(tile);
+    }
+}
+
+function handleMinesBtnClick() {
+    const btn = document.getElementById('minesBtn');
+    if (!isPlayingMines) {
+        const betToUse = Math.max(1, Number(currentBetMines) || 1);
+        if (starsBalance < betToUse) {
+            showToast('Недостаточно звезд!');
+            return;
+        }
+
+        starsBalance = Number((starsBalance - betToUse).toFixed(1));
+        activeMinesBet = betToUse;
+        totalGamesPlayed += 1;
+        updateBalanceUI();
+        isPlayingMines = true;
+        openedCount = 0;
+        currentMinesMult = 1.00;
+
+        mineLocations = [];
+        while (mineLocations.length < minesCount) {
+            let p = Math.floor(Math.random() * 25);
+            if (!mineLocations.includes(p)) mineLocations.push(p);
+        }
+
+        initMinesGrid();
+        if (btn) {
+            btn.innerText = 'ЗАБРАТЬ';
+            btn.className = 'btn-main-action btn-style-cashout';
+        }
+        const multLabel = document.getElementById('minesMultLabel');
+        if (multLabel) multLabel.innerText = 'МНОЖИТЕЛЬ: x1.00';
+        triggerHaptic('impact', 'medium');
+    } else {
+        if (openedCount === 0) {
+            showToast('Откройте хотя бы одну клетку!');
+            return;
+        }
+        const rawWin = Math.floor(activeMinesBet * currentMinesMult);
+        const winSum = Math.max(0, Math.min(MINES_MAX_WIN, rawWin));
+        starsBalance = Number((starsBalance + winSum).toFixed(1));
+        totalStarsWon += winSum;
+        updateBalanceUI();
+        if (winSum > 0) {
+            sendGameEventToFeed('win', winSum, 'МИНЫ');
+        }
+        playSound('win');
+        showToast(`Забрано +${winSum} ★!`);
+        endMinesGame(true);
+    }
+}
+
+function clickMineTile(index) {
+    if (!isPlayingMines) return;
+    const tiles = document.querySelectorAll('.mine-tile');
+    const tile = tiles[index];
+    if (!tile || tile.classList.contains('revealed-star') || tile.classList.contains('revealed-bomb')) return;
+
+    if (mineLocations.includes(index)) {
+        const lostBet = Math.max(0, Math.floor(Number(activeMinesBet) || 0));
+        if (lostBet > 0) {
+            sendGameEventToFeed('loss', lostBet, 'МИНЫ');
+        }
+        tile.classList.add('revealed-bomb');
+        tile.innerHTML = '<i class="fa-solid fa-bomb"></i>';
+        triggerHaptic('notification', 'error');
+        playSound('error');
+        tiles.forEach((t, idx) => {
+            if (mineLocations.includes(idx)) {
+                t.classList.add('revealed-bomb');
+                t.innerHTML = '<i class="fa-solid fa-bomb"></i>';
+            }
+        });
+        endMinesGame(false);
+    } else {
+        tile.classList.add('revealed-star');
+        tile.innerHTML = '<i class="fa-solid fa-star"></i>';
+        openedCount++;
+
+        // Более умеренный рост множителя для плюса кассы
+        const stepMult = minesCount === 3 ? 1.08 : (minesCount === 5 ? 1.15 : 1.32);
+        currentMinesMult = Number((currentMinesMult * stepMult).toFixed(2));
+        const potentialWin = Math.min(MINES_MAX_WIN, Math.floor(activeMinesBet * currentMinesMult));
+
+        const multLabel = document.getElementById('minesMultLabel');
+        if (multLabel) multLabel.innerText = 'МНОЖИТЕЛЬ: x' + currentMinesMult.toFixed(2);
+        const btn = document.getElementById('minesBtn');
+        if (btn) btn.innerText = `ЗАБРАТЬ (${potentialWin})`;
+        triggerHaptic('impact', 'light');
+    }
+}
+
+function endMinesGame(isWin) {
+    isPlayingMines = false;
+    activeMinesBet = 0;
+    const btn = document.getElementById('minesBtn');
+    if (btn) {
+        btn.innerText = 'ИГРАТЬ';
+        btn.className = 'btn-main-action btn-style-start';
+    }
+    if (isWin) {
+        triggerHaptic('notification', 'success');
+    } else {
+        const multLabel = document.getElementById('minesMultLabel');
+        if (multLabel) multLabel.innerText = 'ВЗРЫВ!';
+    }
+}
+
+/* --- 4. ПЛИНКО (БАЛАНС КАССЫ) --- */
+const plinkoMultipliers = [5, 2, 1, 0.4, 0.4, 1, 2, 5];
+const plinkoSlotWeights = [1, 4, 14, 31, 31, 14, 4, 1]; // Веса слотов (сумма = 100)
+const PLINKO_MAX_WIN = 200; // Максимум выигрыша с одного шара в ★
+const PLINKO_MAX_ACTIVE_BALLS = 5;
+
+let activePlinkoBalls = [];
+let plinkoAnimId = null;
+
+function getPlinkoLayout(w, h) {
+    const rows = 7;
+    const pegs = [];
+    const startY = 34;
+    const endY = h - 42;
+    const rowGap = (endY - startY) / (rows - 1);
+    const colGap = 28;
+
+    for (let r = 0; r < rows; r++) {
+        const count = r + 3;
+        const rowWidth = (count - 1) * colGap;
+        const startX = (w - rowWidth) / 2;
+        for (let c = 0; c < count; c++) {
+            pegs.push({
+                x: startX + c * colGap,
+                y: startY + r * rowGap,
+                row: r,
+                col: c
             });
         }
+    }
+    return { rows, pegs, startY, endY, rowGap, colGap };
+}
+
+function pickWeightedPlinkoSlot() {
+    const totalWeight = plinkoSlotWeights.reduce((acc, val) => acc + val, 0);
+    let roll = Math.random() * totalWeight;
+    for (let i = 0; i < plinkoSlotWeights.length; i++) {
+        roll -= plinkoSlotWeights[i];
+        if (roll <= 0) return i;
+    }
+    return Math.floor(plinkoMultipliers.length / 2);
+}
+
+function buildPlinkoPathToSlot(targetSlotIndex, w, h) {
+    const { rows, startY, rowGap, colGap } = getPlinkoLayout(w, h);
+    const maxRightTurns = rows;
+    const safeTargetSlot = Math.max(0, Math.min(maxRightTurns, targetSlotIndex));
+
+    // Собираем шаги вправо (1) и влево (0), чтобы попасть ровно в safeTargetSlot
+    const steps = [];
+    let rightsLeft = safeTargetSlot;
+    let leftsLeft = maxRightTurns - safeTargetSlot;
+
+    for (let i = 0; i < maxRightTurns; i++) {
+        if (rightsLeft > 0 && leftsLeft > 0) {
+            const dir = Math.random() < 0.5 ? 1 : 0;
+            steps.push(dir);
+            if (dir === 1) rightsLeft--;
+            else leftsLeft--;
+        } else if (rightsLeft > 0) {
+            steps.push(1);
+            rightsLeft--;
+        } else {
+            steps.push(0);
+            leftsLeft--;
+        }
+    }
+
+    let rightTurns = 0;
+    const path = [{ x: w / 2, y: 12 }];
+
+    for (let r = 0; r < rows; r++) {
+        rightTurns += steps[r];
+        const countInNext = r + 3;
+        const rowWidth = (countInNext - 1) * colGap;
+        const rowStartX = (w - rowWidth) / 2;
+        const px = rowStartX + rightTurns * colGap;
+        const py = startY + r * rowGap - 5;
+        path.push({ x: px, y: py });
+    }
+
+    const slotCount = plinkoMultipliers.length;
+    const totalSlotsWidth = slotCount * colGap;
+    const slotsStartX = (w - totalSlotsWidth) / 2 + colGap / 2;
+    path.push({ x: slotsStartX + rightTurns * colGap, y: h - 22 });
+
+    return path;
+}
+
+function initPlinkoCanvas() {
+    const canvas = document.getElementById('plinkoCanvas');
+    if (!canvas) return;
+    if (!plinkoAnimId) {
+        renderPlinkoLoop();
+    }
+}
+
+function drawRoundedSlot(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(x, y, w, h, r);
+    } else {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+    }
+    ctx.fill();
+}
+
+function renderPlinkoLoop() {
+    const canvas = document.getElementById('plinkoCanvas');
+    if (!canvas) {
+        plinkoAnimId = null;
+        return;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+        plinkoAnimId = null;
+        return;
+    }
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const { pegs, colGap } = getPlinkoLayout(w, h);
+
+    pegs.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+    });
+
+    const slotCount = plinkoMultipliers.length;
+    const slotWidth = colGap - 3;
+    const totalSlotsWidth = slotCount * colGap;
+    const slotsStartX = (w - totalSlotsWidth) / 2 + 1.5;
+    const slotY = h - 26;
+
+    plinkoMultipliers.forEach((mult, idx) => {
+        const sx = slotsStartX + idx * colGap;
+        ctx.fillStyle = mult >= 5 ? '#ffffff' : (mult >= 2 ? '#52525b' : 'rgba(255,255,255,0.12)');
+        drawRoundedSlot(ctx, sx, slotY, slotWidth, 20, 4);
+
+        ctx.fillStyle = mult >= 5 ? '#020203' : '#ffffff';
+        ctx.font = '900 9px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('x' + mult, sx + slotWidth / 2, slotY + 10.5);
+    });
+
+    for (let i = activePlinkoBalls.length - 1; i >= 0; i--) {
+        const ball = activePlinkoBalls[i];
+        ball.progress += 0.045;
+
+        const totalSteps = ball.path.length - 1;
+        const exactStep = Math.min(1, ball.progress) * totalSteps;
+        const stepIdx = Math.min(Math.floor(exactStep), totalSteps - 1);
+        const t = exactStep - stepIdx;
+
+        const p1 = ball.path[stepIdx];
+        const p2 = ball.path[stepIdx + 1];
+
+        const bx = p1.x + (p2.x - p1.x) * t;
+        const arc = Math.sin(t * Math.PI) * 6;
+        const by = p1.y + (p2.y - p1.y) * t - arc;
+
+        ctx.beginPath();
+        ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = '#ffffff';
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        if (ball.progress >= 1) {
+            const mult = plinkoMultipliers[ball.slotIndex];
+            const rawWin = Number((ball.bet * mult).toFixed(1));
+            const winSum = Math.max(0, Math.min(PLINKO_MAX_WIN, rawWin));
+
+            if (winSum > 0) {
+                starsBalance = Number((starsBalance + winSum).toFixed(1));
+                if (mult >= 1) totalStarsWon += winSum;
+                updateBalanceUI();
+            }
+
+            if (mult >= 1 && winSum > 0) {
+                sendGameEventToFeed('win', winSum, 'ПЛИНКО');
+            } else if (mult < 1) {
+                const netLoss = Math.max(0, Math.floor(ball.bet - winSum));
+                if (netLoss > 0) {
+                    sendGameEventToFeed('loss', netLoss, 'ПЛИНКО');
+                }
+            }
+
+            const historyContainer = document.getElementById('plinkoHistory');
+            if (historyContainer) {
+                const pill = document.createElement('div');
+                pill.className = 'history-pill';
+                pill.style.borderColor = mult >= 2 ? '#ffffff' : 'rgba(255,255,255,0.2)';
+                pill.innerText = 'x' + mult;
+                historyContainer.prepend(pill);
+                if (historyContainer.children.length > 5) historyContainer.lastChild.remove();
+            }
+
+            if (mult >= 1.5 || mult >= 2) {
+                playSound('win');
+                triggerHaptic('notification', 'success');
+                showToast(`Плинко x${mult}! Выигрыш +${winSum} ★`);
+            }
+
+            activePlinkoBalls.splice(i, 1);
+        }
+    }
+
+    plinkoAnimId = requestAnimationFrame(renderPlinkoLoop);
+}
+
+function dropPlinkoBall() {
+    if (activePlinkoBalls.length >= PLINKO_MAX_ACTIVE_BALLS) {
+        showToast('Дождитесь падения шаров!');
+        return;
+    }
+
+    const canvas = document.getElementById('plinkoCanvas');
+    if (!canvas) return;
+
+    const betToUse = Math.max(1, Number(currentBetPlinko) || 1);
+    if (starsBalance < betToUse) {
+        showToast('Недостаточно звезд!');
+        return;
+    }
+
+    starsBalance = Number((starsBalance - betToUse).toFixed(1));
+    totalGamesPlayed += 1;
+    updateBalanceUI();
+    triggerHaptic('impact', 'light');
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const slotIndex = pickWeightedPlinkoSlot();
+    const path = buildPlinkoPathToSlot(slotIndex, w, h);
+
+    activePlinkoBalls.push({
+        bet: betToUse,
+        path,
+        slotIndex,
+        progress: 0
+    });
+}
         
 
       /* --- 5. 3D ОРЕЛ И РЕШКА --- */
