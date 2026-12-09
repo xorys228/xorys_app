@@ -6974,6 +6974,25 @@ function executeCountryPurchase() {
 });
 saveOrdersAndWithdrawals();
 renderMyOrders();
+
+const cashbackAmt = Number(data.cashback || 0);
+            if (cashbackAmt > 0) {
+                if (typeof pushWalletHistoryEntry === 'function') {
+                    pushWalletHistoryEntry({
+                        type: 'deposit',
+                        title: 'Кешбэк с покупки в маркет',
+                        amount: cashbackAmt,
+                        minus: false
+                    });
+                }
+                if (typeof showToast === 'function') {
+                    showToast(`Начислен кешбэк +${cashbackAmt} ★`);
+                }
+            }
+            if (typeof syncBalanceFromServer === 'function') {
+                syncBalanceFromServer();
+            }
+        
             // Успешная покупка
             const realPurchaseId = data.purchase_id;
             const assignedPhone = "Ожидает выдачи...";
