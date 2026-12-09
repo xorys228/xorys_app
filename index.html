@@ -5968,7 +5968,7 @@ img.xorys-game-pointer {
         }
 
         const BOT_USERNAME = 'xorysbot';
-        const API_BASE = 'https://time-workflow-scale-appendix.trycloudflare.com';
+        const API_BASE = 'https://proven-subsidiaries-conversations-stud.trycloudflare.com';
 
         /* --- АНИМАЦИЯ ПЕЧАТНОГО ТЕКСТА В БАННЕРАХ --- */
         function initBannerTypewriter(elementId, phrases) {
@@ -9773,7 +9773,107 @@ function escapeTopHtml(str) {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[ch]));
 }
-        
+
+/* --- РЕФЕРАЛЬНАЯ СИСТЕМА (/api/referral) --- */
+async function syncReferralFromServer() {
+    const baseUrl = (typeof API_BASE !== 'undefined' && API_BASE)
+        ? String(API_BASE).replace(/\/+$/, '')
+        : window.location.origin;
+
+    const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
+        ? window.Telegram.WebApp.initDataUnsafe.user
+        : null;
+    const currentUserId = activeTgUser?.id || (typeof userId !== 'undefined' ? userId : window.userId) || 0;
+
+    if (!currentUserId) return;
+
+    try {
+        const resp = await fetch(`${baseUrl}/api/referral`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true'
+            },
+            body: JSON.stringify({ user_id: Number(currentUserId) })
+        });
+
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) return;
+
+        if (typeof referralsCount !== 'undefined') {
+            referralsCount = Number(data.referrals_count || 0);
+        }
+
+        const linkEl = document.getElementById('refLinkDisplay');
+        if (linkEl && data.ref_link) {
+            linkEl.innerText = data.ref_link;
+        }
+
+        const statEl = document.getElementById('statReferralsCount');
+        if (statEl) {
+            statEl.innerText = String(data.referrals_count || 0);
+        }
+
+        const earnedEl = document.getElementById('statReferralEarned');
+        if (earnedEl && typeof data.earned_stars !== 'undefined') {
+            earnedEl.innerText = `${data.earned_stars} ★`;
+        }
+
+        const countNow = Number(data.referrals_count || 0);
+        const lobbyBadge = document.getElementById('lobbyRefBadge');
+        if (lobbyBadge) {
+            lobbyBadge.innerHTML = `<i class="fa-solid fa-user-group"></i> ${countNow} / 3 друзей`;
+        }
+
+        const rouletteBadge = document.getElementById('rouletteRefBadge');
+        if (rouletteBadge) {
+            rouletteBadge.innerText = `${countNow} / 3 друзей`;
+        }
+    } catch (err) {
+        console.error('Referral sync error:', err);
+    }
+}
+
+function getCurrentReferralLink() {
+    const linkEl = document.getElementById('refLinkDisplay');
+    const text = linkEl ? linkEl.innerText.trim() : '';
+    if (text && text.startsWith('https://t.me/')) return text;
+
+    const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
+        ? window.Telegram.WebApp.initDataUnsafe.user
+        : null;
+    const uid = activeTgUser?.id || (typeof userId !== 'undefined' ? userId : window.userId) || 0;
+    return `https://t.me/xorysbot?start=ref_${uid}`;
+}
+
+async function copyReferralLink() {
+    const link = getCurrentReferralLink();
+    try {
+        await navigator.clipboard.writeText(link);
+    } catch (_) {
+        const tmp = document.createElement('textarea');
+        tmp.value = link;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+    }
+    if (typeof showToast === 'function') {
+        showToast('Реферальное посилання скопійовано');
+    }
+}
+
+function inviteFriendTelegram() {
+    const link = getCurrentReferralLink();
+    const shareText = encodeURIComponent('Заходь у XORYS SHOP — номери, зірки, TG Premium та ігри:');
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${shareText}`;
+
+    if (window.Telegram?.WebApp?.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(shareUrl);
+    } else {
+        window.open(shareUrl, '_blank');
+    }
+}
 
         /* --- ИНИЦИАЛИЗАЦИЯ --- */
         updateBalanceUI();
@@ -9784,6 +9884,7 @@ function escapeTopHtml(str) {
         updateRocketFreebetUI();
         startLiveFeedTicker();
         syncBalanceFromServer();
+        syncReferralFromServer();
         renderMyOrders();
         renderWithdrawalsSection();
         loadTopPlayers();
