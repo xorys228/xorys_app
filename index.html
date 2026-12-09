@@ -646,49 +646,59 @@
     .mountains-layer.departed { transform: translateY(95px); opacity: 0.15; }
 
     .multiplier-val {
-        font-size: 40px;
-        font-weight: 800;
-        color: #ffffff;
-        text-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
-        z-index: 5;
-        letter-spacing: 0.02em;
-        margin-bottom: 18px;
-    }
-    .multiplier-val.crashed { color: #ef4444; text-shadow: 0 0 24px rgba(239, 68, 68, 0.55); }
+    font-size: 42px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+    z-index: 5;
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+}
+.multiplier-val.crashed {
+    color: #ef4444;
+    text-shadow: 0 0 24px rgba(239, 68, 68, 0.55);
+}
 
-    .rocket-container {
-        position: absolute;
-        bottom: 32px;
-        left: 26px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        transition: bottom 0.12s linear, left 0.12s linear, transform 0.3s ease;
-        z-index: 6;
-    }
-    .rocket-container.idle-hover { animation: rocketIdle 2.2s ease-in-out infinite; }
+.rocket-container {
+    position: absolute;
+    bottom: 24px;
+    left: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: bottom 0.12s linear, left 0.12s linear, transform 0.3s ease;
+    z-index: 6;
+}
+.rocket-container.idle-hover {
+    animation: rocketIdle 2.2s ease-in-out infinite;
+}
 
-    .svg-rocket-wrap {
-        width: 48px;
-        height: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
-    }
+.svg-rocket-wrap {
+    width: 92px;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.75));
+}
 
-    .rocket-flame { transform-origin: 24px 52px; animation: flameFlicker 0.14s infinite alternate; }
+.rocket-flame {
+    transform-origin: 24px 52px;
+    animation: flameFlicker 0.14s infinite alternate;
+}
 
-    .player-tag {
-        background: rgba(15, 23, 42, 0.92);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        padding: 3px 8px;
-        border-radius: 6px;
-        font-size: 9px;
-        font-weight: 700;
-        color: #ffffff;
-    }
-
+.player-tag {
+    background: rgba(15, 18, 25, 0.88);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+}
     .roulette-display, .mines-display, .plinko-display, .coinflip-display {
         border-radius: 16px;
         position: relative;
@@ -2680,15 +2690,17 @@
                     from { transform: rotate(0deg); }
                     to { transform: rotate(360deg); }
                 }
-            /* --- СТИЛІ ЖИВОГО ЕКРАНУ ГРИ РАКЕТА --- */
+/* --- СТИЛІ ЖИВОГО ЕКРАНУ ГРИ РАКЕТА --- */
 .rocket-arena {
     position: relative;
     width: 100%;
     height: 255px;
     border-radius: 20px;
     overflow: hidden;
-    background: radial-gradient(circle at 75% 22%, #11223a 0%, #070b14 58%, #04060b 100%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background:
+        radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.06), transparent 45%),
+        linear-gradient(180deg, #05070a 0%, #0b0f16 58%, #121720 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75);
     user-select: none;
 }
@@ -2705,8 +2717,8 @@
     position: absolute;
     inset: -30%;
     background:
-        radial-gradient(circle at 25% 75%, rgba(56, 189, 248, 0.12), transparent 45%),
-        radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.06), transparent 40%);
+        radial-gradient(circle at 25% 75%, rgba(255, 255, 255, 0.04), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.05), transparent 40%);
     animation: nebulaDrift 14s ease-in-out infinite alternate;
     pointer-events: none;
 }
@@ -2715,10 +2727,10 @@
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 36px 36px;
-    mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
     pointer-events: none;
 }
 
@@ -2752,12 +2764,12 @@
     font-weight: 900;
     letter-spacing: -1px;
     color: #ffffff;
-    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
     transition: color 0.2s ease, transform 0.15s ease;
 }
 
 .rocket-arena[data-state="flying"] .rocket-multiplier {
-    text-shadow: 0 0 26px rgba(56, 189, 248, 0.45);
+    text-shadow: 0 4px 26px rgba(255, 255, 255, 0.22);
 }
 
 .rocket-arena[data-state="crashed"] .rocket-multiplier {
@@ -2772,21 +2784,22 @@
     z-index: 4;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(15, 23, 42, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.85);
+    background: rgba(15, 18, 25, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.9);
     font-size: 11px;
     font-weight: 700;
+    white-space: nowrap;
     backdrop-filter: blur(6px);
 }
 
 /* Велика ракета + анімація тяги */
 .rocket-ship-wrap {
     position: absolute;
-    left: 34px;
-    bottom: 34px;
-    width: 78px;
-    height: 78px;
+    left: 30px;
+    bottom: 28px;
+    width: 88px;
+    height: 88px;
     z-index: 5;
     transform: rotate(38deg);
     transform-origin: center center;
@@ -2797,7 +2810,7 @@
 .rocket-svg {
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.75));
 }
 
 .rocket-thruster-glow {
@@ -2808,7 +2821,7 @@
     height: 34px;
     transform: translateX(-50%);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.85) 0%, transparent 72%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 72%);
     filter: blur(6px);
     animation: thrusterPulse 0.16s infinite alternate;
 }
@@ -2824,8 +2837,8 @@
 }
 
 @keyframes thrusterPulse {
-    0% { opacity: 0.55; transform: translateX(-50%) scale(0.9); }
-    100% { opacity: 1; transform: translateX(-50%) scale(1.22); }
+    0% { opacity: 0.5; transform: translateX(-50%) scale(0.9); }
+    100% { opacity: 0.95; transform: translateX(-50%) scale(1.2); }
 }
 
 /* Тряска корпусу на високій швидкості */
@@ -2840,29 +2853,29 @@
     75% { transform: translate(0.6px, 0.7px); }
     100% { transform: translate(0, 0); }
 }
-            </style>
+</style>
 
-            <!-- Ореол позади колеса -->
-            <circle class="ref-back-glow" cx="54" cy="60" r="58" fill="url(#refBackGlow)" />
+<!-- Ореол позади колеса -->
+<circle class="ref-back-glow" cx="54" cy="60" r="58" fill="url(#refBackGlow)" />
 
-            <g class="ref-wheel-spin">
-                <path d="M54 60 L54 8 A52 52 0 0 1 106 60 Z" fill="#1d4ed8" fill-opacity="0.72" />
-                <path d="M54 60 L106 60 A52 52 0 0 1 54 112 Z" fill="#0284c7" fill-opacity="0.72" />
-                <path d="M54 60 L54 112 A52 52 0 0 1 2 60 Z" fill="#4f46e5" fill-opacity="0.72" />
-                <path d="M54 60 L2 60 A52 52 0 0 1 54 8 Z" fill="#0ea5e9" fill-opacity="0.72" />
+<g class="ref-wheel-spin">
+    <path d="M54 60 L54 8 A52 52 0 0 1 106 60 Z" fill="#1d4ed8" fill-opacity="0.72" />
+    <path d="M54 60 L106 60 A52 52 0 0 1 54 112 Z" fill="#0284c7" fill-opacity="0.72" />
+    <path d="M54 60 L54 112 A52 52 0 0 1 2 60 Z" fill="#4f46e5" fill-opacity="0.72" />
+    <path d="M54 60 L2 60 A52 52 0 0 1 54 8 Z" fill="#0ea5e9" fill-opacity="0.72" />
 
-                <circle cx="54" cy="60" r="52" fill="none" stroke="#60a5fa" stroke-width="3.5" />
-                <circle cx="54" cy="60" r="45" fill="none" stroke="#bae6fd" stroke-width="1.2" stroke-opacity="0.45" />
-                <line x1="54" y1="8" x2="54" y2="112" stroke="#93c5fd" stroke-width="1.8" stroke-opacity="0.55" />
-                <line x1="2" y1="60" x2="106" y2="60" stroke="#93c5fd" stroke-width="1.8" stroke-opacity="0.55" />
-                <circle cx="54" cy="14" r="2.6" fill="#e0f2fe" />
-                <circle cx="100" cy="60" r="2.6" fill="#e0f2fe" />
-                <circle cx="54" cy="106" r="2.6" fill="#e0f2fe" />
-                <circle cx="8" cy="60" r="2.6" fill="#e0f2fe" />
-            </g>
+    <circle cx="54" cy="60" r="52" fill="none" stroke="#60a5fa" stroke-width="3.5" />
+    <circle cx="54" cy="60" r="45" fill="none" stroke="#bae6fd" stroke-width="1.2" stroke-opacity="0.45" />
+    <line x1="54" y1="8" x2="54" y2="112" stroke="#93c5fd" stroke-width="1.8" stroke-opacity="0.55" />
+    <line x1="2" y1="60" x2="106" y2="60" stroke="#93c5fd" stroke-width="1.8" stroke-opacity="0.55" />
+    <circle cx="54" cy="14" r="2.6" fill="#e0f2fe" />
+    <circle cx="100" cy="60" r="2.6" fill="#e0f2fe" />
+    <circle cx="54" cy="106" r="2.6" fill="#e0f2fe" />
+    <circle cx="8" cy="60" r="2.6" fill="#e0f2fe" />
+</g>
 
-            <circle cx="54" cy="60" r="20" fill="url(#refCenterBg)" stroke="#93c5fd" stroke-width="2.5" />
-            <text x="54" y="65" fill="#f8fafc" font-size="14" font-weight="900" text-anchor="middle">0⭐</text>
+<circle cx="54" cy="60" r="20" fill="url(#refCenterBg)" stroke="#93c5fd" stroke-width="2.5" />
+<text x="54" y="65" fill="#f8fafc" font-size="14" font-weight="900" text-anchor="middle">0⭐</text>
         </svg>
     </div>
     <div class="game-info-right">
@@ -2874,8 +2887,7 @@
         </div>
     </div>
 </div>
-            
-<!-- 1. РАКЕТА -->
+
 <!-- 1. РАКЕТА -->
 <div class="game-card-row game-card-rocket" onclick="openRocketGame()">
     <div class="game-visual-left">
@@ -2888,23 +2900,23 @@
                     <stop offset="100%" stop-color="#cbd5e1"/>
                 </linearGradient>
                 <linearGradient id="rocketTipGrad" x1="72" y1="20" x2="98" y2="48" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#fb7185"/>
-                    <stop offset="100%" stop-color="#e11d48"/>
+                    <stop offset="0%" stop-color="#ef4444"/>
+                    <stop offset="100%" stop-color="#b91c1c"/>
                 </linearGradient>
                 <linearGradient id="rocketWingGrad" x1="35" y1="55" x2="75" y2="95" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#f59e0b"/>
-                    <stop offset="100%" stop-color="#ea580c"/>
+                    <stop offset="0%" stop-color="#334155"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
                 </linearGradient>
                 <linearGradient id="rocketPlumeGrad" x1="48" y1="72" x2="18" y2="104" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#fde047"/>
-                    <stop offset="55%" stop-color="#fb923c"/>
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="55%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/>
                 </linearGradient>
             </defs>
 
             <g class="rocket-plume-group">
                 <path d="M46 72C34 78 24 88 18 102C32 96 42 86 48 74Z" fill="url(#rocketPlumeGrad)"/>
-                <path d="M44 74C36 79 30 85 26 93C35 89 41 83 45 75Z" fill="#fef9c3"/>
+                <path d="M44 74C36 79 30 85 26 93C35 89 41 83 45 75Z" fill="#ffffff"/>
             </g>
 
             <g class="rocket-body-group">
@@ -2912,9 +2924,9 @@
                 <path d="M66 68L54 88L42 80L56 64Z" fill="url(#rocketWingGrad)"/>
                 <path d="M96 24C74 26 55 39 44 58L62 76C81 65 94 46 96 24Z" fill="url(#rocketHullGrad)"/>
                 <path d="M96 24C85 25 75 29 67 35L85 53C91 45 95 35 96 24Z" fill="url(#rocketTipGrad)"/>
-                <circle cx="74" cy="46" r="8.5" fill="#0b1120" stroke="#38bdf8" stroke-width="2.5"/>
-                <circle cx="71.5" cy="43.5" r="2.5" fill="#bae6fd" opacity="0.9"/>
-                <path d="M44 58L38 64L56 82L62 76Z" fill="#475569"/>
+                <circle cx="74" cy="46" r="8.5" fill="#0b1120" stroke="#475569" stroke-width="2.5"/>
+                <circle cx="71.5" cy="43.5" r="2.5" fill="#f8fafc" opacity="0.85"/>
+                <path d="M44 58L38 64L56 82L62 76Z" fill="#334155"/>
             </g>
         </svg>
     </div>
@@ -2939,16 +2951,16 @@
 
 .game-card-rocket .icon-blue-aura {
     position: absolute;
-    width: 96px;
-    height: 96px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
     background: radial-gradient(
         circle,
-        rgba(56, 189, 248, 0.52) 0%,
-        rgba(37, 99, 235, 0.26) 48%,
-        rgba(14, 165, 233, 0) 75%
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(148, 163, 184, 0.08) 52%,
+        rgba(15, 23, 42, 0) 75%
     );
-    filter: blur(13px);
+    filter: blur(12px);
     pointer-events: none;
     animation: blueAuraPulse 3.2s ease-in-out infinite;
 }
@@ -3003,6 +3015,7 @@
         opacity: 1;
     }
 }
+</style>
     /* --- ДИЗАЙН ВНУТРИ ТАБЛИЦЫ ЛИДЕРОВ --- */
 #leaderboardList {
     display: flex;
@@ -4309,37 +4322,62 @@ img.xorys-game-pointer {
 
     <div id="rocketStage" class="rg-display">
         <div id="spaceStars" class="space-stars"></div>
-        <div class="space-planet"></div>
+        <div class="rocket-bg-grid"></div>
 
-        <svg id="mountainsLayer" class="mountains-layer" viewBox="0 0 480 90" preserveAspectRatio="none">
-            <path d="M0,90 L0,52 L55,22 L115,58 L185,18 L255,54 L330,24 L405,56 L480,28 L480,90 Z" fill="rgba(56, 189, 248, 0.12)" />
-            <path d="M0,90 L0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62 L480,90 Z" fill="#050811" />
-            <path d="M0,68 L40,42 L95,70 L155,34 L225,68 L295,38 L365,72 L430,40 L480,62" fill="none" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.5" />
+        <svg class="rocket-bg-waves" viewBox="0 0 400 95" preserveAspectRatio="none">
+            <path d="M0,62 Q75,28 155,58 T315,46 T400,66" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" />
+            <path d="M0,76 Q95,48 185,72 T360,54 T400,74" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
         </svg>
+
+        <div class="rocket-streaks" id="rocketStreaks">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="rocket-bg-clouds"></div>
 
         <div id="multiplierText" class="multiplier-val">x1.00</div>
 
-        <div id="rocketObj" class="rocket-container idle-hover" style="bottom: 32px; left: 26px; opacity: 1;">
+        <div id="rocketObj" class="rocket-container idle-hover" style="bottom: 24px; left: 22px; opacity: 1;">
             <div class="svg-rocket-wrap">
-                <svg viewBox="0 0 64 64" width="48" height="48">
+                <svg class="big-rocket-svg" viewBox="0 0 64 64">
                     <defs>
-                        <linearGradient id="rocketHullFixed" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="65%" stop-color="#bae6fd" />
-                            <stop offset="100%" stop-color="#2563eb" />
+                        <linearGradient id="rocketBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#f8fafc" />
+                            <stop offset="55%" stop-color="#e2e8f0" />
+                            <stop offset="100%" stop-color="#94a3b8" />
                         </linearGradient>
-                        <linearGradient id="rocketFlameFixed" x1="50%" y1="0%" x2="50%" y2="100%">
-                            <stop offset="0%" stop-color="#fef08a" />
-                            <stop offset="50%" stop-color="#38bdf8" />
-                            <stop offset="100%" stop-color="rgba(37, 99, 235, 0)" />
+                        <linearGradient id="rocketNoseRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff4d4d" />
+                            <stop offset="100%" stop-color="#b91c1c" />
+                        </linearGradient>
+                        <linearGradient id="rocketFinDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#334155" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+                        <linearGradient id="rocketExhaustGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="45%" stop-color="#e2e8f0" />
+                            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
                         </linearGradient>
                     </defs>
-                    <path class="rocket-flame" d="M26,48 Q32,68 38,48 Q32,55 26,48 Z" fill="url(#rocketFlameFixed)" />
-                    <path d="M20,34 L10,46 L21,44 Z" fill="#1d4ed8" />
-                    <path d="M44,34 L54,46 L43,44 Z" fill="#1d4ed8" />
-                    <rect x="26" y="44" width="12" height="5" rx="2" fill="#090d16" />
-                    <path d="M32,6 C22,18 20,32 21,44 L43,44 C44,32 42,18 32,6 Z" fill="url(#rocketHullFixed)" />
-                    <circle cx="32" cy="27" r="6" fill="#090d16" stroke="#38bdf8" stroke-width="2" />
+
+                    <g class="big-rocket-flame rocket-flame">
+                        <path d="M25,47 L32,63 L39,47 Z" fill="url(#rocketExhaustGrad)" />
+                        <path d="M28,47 L32,57 L36,47 Z" fill="#ffffff" />
+                    </g>
+
+                    <path d="M21,33 L9,45 L12,49 L23,43 Z" fill="url(#rocketFinDark)" stroke="#090d16" stroke-width="1.4" />
+                    <path d="M43,33 L55,45 L52,49 L41,43 Z" fill="url(#rocketFinDark)" stroke="#090d16" stroke-width="1.4" />
+                    <path d="M32,34 L29,48 L35,48 Z" fill="#1e293b" stroke="#090d16" stroke-width="1.2" />
+
+                    <path d="M32,6 C22,16 20,30 21,46 L43,46 C44,30 42,16 32,6 Z" fill="url(#rocketBodyGrad)" stroke="#090d16" stroke-width="1.6" />
+                    <path d="M32,6 C27.5,11.5 25.3,16.5 24.4,20.5 L39.6,20.5 C38.7,16.5 36.5,11.5 32,6 Z" fill="url(#rocketNoseRed)" stroke="#090d16" stroke-width="1.4" />
+
+                    <circle cx="32" cy="30" r="6.2" fill="#0f172a" stroke="#475569" stroke-width="2" />
+                    <circle cx="30.2" cy="28.2" r="1.8" fill="rgba(255,255,255,0.7)" />
                 </svg>
             </div>
             <span id="playerNickname" class="player-tag">@игрок</span>
