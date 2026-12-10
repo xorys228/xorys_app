@@ -9047,78 +9047,95 @@ fetch(`${API_BASE}/api/user_purchases`, {
 
 
 async function syncBalanceFromServer() {
-            const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
-                ? window.Telegram.WebApp.initDataUnsafe.user
-                : null;
-            const currentId = activeTgUser ? activeTgUser.id : userId;
+    const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
+        ? window.Telegram.WebApp.initDataUnsafe.user
+        : null;
+    const currentId = activeTgUser ? activeTgUser.id : userId;
 
+    try {
+        const res = await fetch(`${API_BASE}/api/balance`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: currentId })
+        });
+        const data = await res.json();
+        if (data && data.ok && typeof data.stars_balance === 'number') {
+            starsBalance = Number(data.stars_balance.toFixed(1));
             try {
-            const res = await fetch(`${API_BASE}/api/balance`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ user_id: currentId })
-                });
-                const data = await res.json();
-                if (data && data.ok && typeof data.stars_balance === 'number') {
-                    starsBalance = Number(data.stars_balance.toFixed(1));
-                    try {
-                        localStorage.setItem('xorys_saved_stars_' + currentId, starsBalance.toString());
-                    } catch (e) {}
-                    updateBalanceUI();
-                }
-            } catch (err) {
-                try {
-                    const cached = localStorage.getItem('xorys_saved_stars_' + currentId);
-                    if (cached !== null && !isNaN(parseFloat(cached))) {
-                        starsBalance = parseFloat(cached);
-                        updateBalanceUI();
-                    }
-                } catch (e) {}
-            }
-        }
-
-        async function saveBalanceToServer() {
-            const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
-                ? window.Telegram.WebApp.initDataUnsafe.user
-                : null;
-            const currentId = activeTgUser ? activeTgUser.id : userId;
-            const cleanBalance = Number(starsBalance.toFixed(1));
-
-            try {
-                await fetch(`${API_BASE}/api/save_balance`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        user_id: currentId,
-                        stars_balance: cleanBalance
-                    })
-                });
-            } catch (e) {}
-        }
-let _saveBalanceTimer = null;
-        function scheduleSaveBalance() {
-            clearTimeout(_saveBalanceTimer);
-            _saveBalanceTimer = setTimeout(() => {
-                if (typeof saveBalanceToServer === 'function') {
-                    saveBalanceToServer();
-                }
-            }, 250);
-        }
-
-        const _origUpdateBalanceUI = updateBalanceUI;
-        updateBalanceUI = function() {
-            _origUpdateBalanceUI();
-            try {
-                const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
-                    ? window.Telegram.WebApp.initDataUnsafe.user
-                    : null;
-                const currentId = activeTgUser ? activeTgUser.id : userId;
                 localStorage.setItem('xorys_saved_stars_' + currentId, starsBalance.toString());
             } catch (e) {}
-            scheduleSaveBalance();
-        };
+            updateBalanceUI({ skipServerSave: true });
+        }
+    } catch (err) {
+        try {
+            const cached = localStorage.getItem('xorys_saved_stars_' + currentId);
+            if (cached !== null && !isNaN(parseFloat(cached))) {
+                starsBalance = parseFloat(cached);
+                updateBalanceUI({ skipServerSave: true });
+            }
+        } catch (e) {}
+    }
+}
 
-   const XORYS_GAME_ICONS = {
+async function saveBalanceToServer() {
+    const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
+        ? window.Telegram.WebApp.initDataUnsafe.user
+        : null;
+    const currentId = activeTgUser ? activeTgUser.id : userId;
+    const cleanBalance = Number(starsBalance.toFixed(1));
+
+    try {
+        const res = await fetch(`${API_BASE}/api/save_balance`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: currentId,
+                stars_balance: cleanBalance
+            })
+        });
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+        }
+    } catch (e) {}
+}
+
+let _saveBalanceTimer = null;
+function scheduleSaveBalance() {
+    clearTimeout(_saveBalanceTimer);
+    _saveBalanceTimer = setTimeout(() => {
+        if (typeof saveBalanceToServer === 'function') {
+            saveBalanceToServer();
+        }
+    }, 250);
+}
+
+function installBalanceSyncHook() {
+    if (typeof updateBalanceUI !== 'function' || updateBalanceUI._xorysHooked) return;
+    const _origUpdateBalanceUI = updateBalanceUI;
+
+    const wrappedUpdateBalanceUI = function(options = {}) {
+        _origUpdateBalanceUI.apply(this, arguments);
+        try {
+            const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
+                ? window.Telegram.WebApp.initDataUnsafe.user
+                : null;
+            const currentId = activeTgUser ? activeTgUser.id : userId;
+            localStorage.setItem('xorys_saved_stars_' + currentId, starsBalance.toString());
+        } catch (e) {}
+
+        if (!options || !options.skipServerSave) {
+            scheduleSaveBalance();
+        }
+    };
+
+    wrappedUpdateBalanceUI._xorysHooked = true;
+    updateBalanceUI = wrappedUpdateBalanceUI;
+}
+
+installBalanceSyncHook();
+document.addEventListener('DOMContentLoaded', installBalanceSyncHook);
+
+const XORYS_GAME_ICONS = {
     rocket: {
         match: ['RAKETA', 'РАКЕТА'],
         src: 'images/rocket.png',
@@ -9137,7 +9154,7 @@ let _saveBalanceTimer = null;
     },
     freeRoulette: {
         match: ['РУЛЕТКА FREE', 'FREE'],
-        src: 'images/free_rylete.png', // или 'images/free-roulette.png' — укажи точное имя файла на GitHub
+        src: 'images/free_rylete.png',
         pointerSrc: 'images/pimpochka.png',
         animClass: 'xorys-anim-free-roulette'
     }
@@ -9223,8 +9240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(applyAnimatedGameIcons, 1200);
 });
 
-
-        /* --- РАЗДЕЛ ОТЗЫВОВ (/api/reviews) --- */
+/* --- РАЗДЕЛ ОТЗЫВОВ (/api/reviews) --- */
 const REVIEWS_API_BASE = API_BASE;
 let activeReviewCategory = 'all';
 
@@ -9301,10 +9317,11 @@ function renderReviewsList(items = []) {
 
     container.innerHTML = items.map(item => {
         const catKey = String(item.category || '').toLowerCase();
-        const catLabel = REVIEW_CATEGORY_LABELS[catKey] || catKey.toUpperCase();
-        const userName = String(item.user_name || 'Пользователь');
-        const commentText = String(item.comment || item.amount_text || '');
-        const dateStr = formatReviewDate(item.created_at);
+        const catLabel = escapeHtml(REVIEW_CATEGORY_LABELS[catKey] || catKey.toUpperCase());
+        const userName = escapeHtml(String(item.user_name || 'Пользователь'));
+        const commentText = escapeHtml(String(item.comment || item.amount_text || ''));
+        const dateStr = escapeHtml(formatReviewDate(item.created_at));
+        const itemId = escapeHtml(item.id || '');
 
         return `
             <div class="review-item-card">
@@ -9314,7 +9331,7 @@ function renderReviewsList(items = []) {
                 </div>
                 <div class="review-item-comment">${commentText}</div>
                 <div class="review-item-footer">
-                    <span>#${item.id || ''}</span>
+                    <span>#${itemId}</span>
                     <span>${dateStr}</span>
                 </div>
             </div>
@@ -9349,202 +9366,238 @@ async function loadReviewsData(category = 'all') {
     }
 }
 
-  const LIVE_FEED_API = API_BASE;
+const LIVE_FEED_API = API_BASE;
 const GAME_HISTORY_STORAGE_KEY = 'xorys_game_personal_history_v1';
 
 function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 function getCurrentPlayerIdentity() {
-  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-  const userId = tgUser?.id || window.userId || '';
-  const rawNick = tgUser?.username
-    ? `@${tgUser.username}`
-    : (tgUser?.first_name || window.username || (userId ? `Игрок #${userId}` : '@игрок'));
-  const avatarUrl = tgUser?.photo_url || window.avatarUrl || '';
-  return { userId, nick: rawNick, avatarUrl };
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const userId = tgUser?.id || window.userId || '';
+    const rawNick = tgUser?.username
+        ? `@${tgUser.username}`
+        : (tgUser?.first_name || window.username || (userId ? `Игрок #${userId}` : '@игрок'));
+    const avatarUrl = tgUser?.photo_url || window.avatarUrl || '';
+    return { userId, nick: rawNick, avatarUrl };
+}
+
+function renderAvatarFallbackHtml(letter) {
+    return `<div class="live-feed-avatar">${letter}</div>`;
+}
+
+function handleAvatarLoadError(imgEl, letter) {
+    if (!imgEl || !imgEl.parentNode) return;
+    const fallback = document.createElement('div');
+    fallback.className = 'live-feed-avatar';
+    fallback.textContent = letter;
+    imgEl.replaceWith(fallback);
 }
 
 function renderAvatarHtml(nick, avatarUrl) {
-  const letter = escapeHtml(String(nick || 'X').replace(/^@/, '').trim().charAt(0).toUpperCase() || 'X');
-  const safeNick = escapeHtml(nick || 'Игрок');
-  const src = avatarUrl
-    ? (avatarUrl.startsWith('http') ? avatarUrl : `${LIVE_FEED_API}${avatarUrl}`)
-    : '';
+    const letter = String(nick || 'X').replace(/^@/, '').trim().charAt(0).toUpperCase() || 'X';
+    const safeLetter = escapeHtml(letter);
+    const safeNick = escapeHtml(nick || 'Игрок');
+    const src = avatarUrl
+        ? (avatarUrl.startsWith('http') ? avatarUrl : `${LIVE_FEED_API}${avatarUrl}`)
+        : '';
 
-  if (!src) {
-    return `<div class="live-feed-avatar">${letter}</div>`;
-  }
+    if (!src) {
+        return renderAvatarFallbackHtml(safeLetter);
+    }
 
-  return `<img class="live-feed-avatar" src="${escapeHtml(src)}" alt="${safeNick}" onerror="this.outerHTML='<div class=\\'live-feed-avatar\\'>${letter}</div>'">`;
+    return `<img class="live-feed-avatar" src="${escapeHtml(src)}" alt="${safeNick}" onerror="handleAvatarLoadError(this, '${safeLetter}')">`;
 }
 
 function loadAllGameHistories() {
-  try {
-    const raw = localStorage.getItem(GAME_HISTORY_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch (e) {
-    return {};
-  }
+    try {
+        const raw = localStorage.getItem(GAME_HISTORY_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+        return {};
+    }
 }
 
 function saveAllGameHistories(obj) {
-  try {
-    localStorage.setItem(GAME_HISTORY_STORAGE_KEY, JSON.stringify(obj));
-  } catch (e) {}
+    try {
+        localStorage.setItem(GAME_HISTORY_STORAGE_KEY, JSON.stringify(obj));
+    } catch (e) {}
 }
 
 function renderGameStatsBoxes(targetGameName = null) {
-  const all = loadAllGameHistories();
-  const me = getCurrentPlayerIdentity();
-  const boxes = document.querySelectorAll('[data-game-stats]');
+    const all = loadAllGameHistories();
+    const me = getCurrentPlayerIdentity();
+    const boxes = document.querySelectorAll('[data-game-stats]');
 
-  boxes.forEach(box => {
-    const gameName = box.getAttribute('data-game-stats');
-    if (!gameName) return;
-    if (targetGameName && gameName !== targetGameName) return;
+    boxes.forEach(box => {
+        const gameName = box.getAttribute('data-game-stats');
+        if (!gameName) return;
+        if (targetGameName && gameName !== targetGameName) return;
 
-    const list = Array.isArray(all[gameName]) ? all[gameName] : [];
-    if (!list.length) {
-      box.innerHTML = `
-        <div class="live-feed-chip">
-          ${renderAvatarHtml(me.nick, me.avatarUrl)}
-          <span class="live-feed-nick">${escapeHtml(me.nick)}</span>
-          <span class="live-feed-game">пока нет игр</span>
-        </div>
-      `;
-      return;
-    }
+        const list = Array.isArray(all[gameName]) ? all[gameName] : [];
+        if (!list.length) {
+            box.innerHTML = `
+                <div class="live-feed-chip">
+                    ${renderAvatarHtml(me.nick, me.avatarUrl)}
+                    <span class="live-feed-nick">${escapeHtml(me.nick)}</span>
+                    <span class="live-feed-game">пока нет игр</span>
+                </div>
+            `;
+            return;
+        }
 
-    const prevScrollLeft = box.scrollLeft;
-    box.innerHTML = list.slice(0, 10).map(entry => {
-      const isWin = entry.outcome === 'win';
-      const amount = Math.abs(Number(entry.amount) || 0);
-      const deltaText = isWin ? `+${amount} ★` : `-${amount} ★`;
-      const nick = entry.username || me.nick;
-      const avatar = entry.avatar_url || me.avatarUrl;
+        const prevScrollLeft = box.scrollLeft;
+        box.innerHTML = list.slice(0, 10).map(entry => {
+            const isWin = entry.outcome === 'win';
+            const amount = Math.abs(Number(entry.amount) || 0);
+            const deltaText = isWin ? `+${amount} ★` : `-${amount} ★`;
+            const nick = entry.username || me.nick;
+            const avatar = entry.avatar_url || me.avatarUrl;
 
-      return `
-        <div class="live-feed-chip">
-          ${renderAvatarHtml(nick, avatar)}
-          <span class="live-feed-nick">${escapeHtml(nick)}</span>
-          <span class="live-feed-delta ${isWin ? 'win' : 'loss'}">${deltaText}</span>
-        </div>
-      `;
-    }).join('');
-    box.scrollLeft = prevScrollLeft;
-  });
+            return `
+                <div class="live-feed-chip">
+                    ${renderAvatarHtml(nick, avatar)}
+                    <span class="live-feed-nick">${escapeHtml(nick)}</span>
+                    <span class="live-feed-delta ${isWin ? 'win' : 'loss'}">${deltaText}</span>
+                </div>
+            `;
+        }).join('');
+        box.scrollLeft = prevScrollLeft;
+    });
 }
 
 function recordPersonalGameOutcome(outcome, amount, gameName) {
-  if (!gameName) return;
-  const me = getCurrentPlayerIdentity();
-  const all = loadAllGameHistories();
-  const list = Array.isArray(all[gameName]) ? all[gameName] : [];
+    if (!gameName) return;
+    const me = getCurrentPlayerIdentity();
+    const all = loadAllGameHistories();
+    const list = Array.isArray(all[gameName]) ? all[gameName] : [];
 
-  list.unshift({
-    outcome,
-    amount: Math.abs(Number(amount) || 0),
-    username: me.nick,
-    avatar_url: me.avatarUrl,
-    ts: Date.now()
-  });
+    list.unshift({
+        outcome,
+        amount: Math.abs(Number(amount) || 0),
+        username: me.nick,
+        avatar_url: me.avatarUrl,
+        ts: Date.now()
+    });
 
-  all[gameName] = list.slice(0, 15);
-  saveAllGameHistories(all);
-  renderGameStatsBoxes(gameName);
+    all[gameName] = list.slice(0, 15);
+    saveAllGameHistories(all);
+    renderGameStatsBoxes(gameName);
 }
 
 function renderLiveFeedRow(item) {
-  const nick = item.username || `Игрок #${item.user_id || ''}`;
-  const isWin = item.outcome === 'win';
-  const amount = Math.abs(Number(item.amount) || 0);
-  const deltaText = isWin ? `+${amount} ★` : `-${amount} ★`;
-  const gameName = escapeHtml(item.game || 'РАКЕТА');
-  const safeNick = escapeHtml(nick);
+    const nick = item.username || `Игрок #${item.user_id || ''}`;
+    const isWin = item.outcome === 'win';
+    const amount = Math.abs(Number(item.amount) || 0);
+    const deltaText = isWin ? `+${amount} ★` : `-${amount} ★`;
+    const gameName = escapeHtml(item.game || 'РАКЕТА');
+    const safeNick = escapeHtml(nick);
 
-  return `
-    <div class="live-feed-chip">
-      ${renderAvatarHtml(nick, item.avatar_url || '')}
-      <span class="live-feed-nick">${safeNick}</span>
-      <span class="live-feed-delta ${isWin ? 'win' : 'loss'}">${deltaText}</span>
-      <span class="live-feed-game">${gameName}</span>
-    </div>
-  `;
+    return `
+        <div class="live-feed-chip">
+            ${renderAvatarHtml(nick, item.avatar_url || '')}
+            <span class="live-feed-nick">${safeNick}</span>
+            <span class="live-feed-delta ${isWin ? 'win' : 'loss'}">${deltaText}</span>
+            <span class="live-feed-game">${gameName}</span>
+        </div>
+    `;
 }
 
 async function loadLiveFeed() {
-  const box = document.getElementById('liveFeedBox');
-  if (!box) return;
+    const box = document.getElementById('liveFeedBox');
+    if (!box) return;
 
-  try {
-    const res = await fetch(`${LIVE_FEED_API}/api/live_feed`);
-    const data = await res.json();
-    const items = Array.isArray(data.items) ? data.items : [];
+    try {
+        const res = await fetch(`${LIVE_FEED_API}/api/live_feed`);
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const items = Array.isArray(data.items) ? data.items : [];
 
-    if (!items.length) {
-      box.innerHTML = `
-        <div class="live-feed-chip">
-          <div class="live-feed-avatar">X</div>
-          <span class="live-feed-nick">Пока нет реальных игр</span>
-        </div>
-      `;
-      return;
+        if (!items.length) {
+            box.innerHTML = `
+                <div class="live-feed-chip">
+                    <div class="live-feed-avatar">X</div>
+                    <span class="live-feed-nick">Пока нет реальных игр</span>
+                </div>
+            `;
+            return;
+        }
+
+        const prevScrollLeft = box.scrollLeft;
+        box.innerHTML = items.map(renderLiveFeedRow).join('');
+        box.scrollLeft = prevScrollLeft;
+    } catch (err) {
+        console.error('Ошибка загрузки /api/live_feed:', err);
     }
+}
 
-    const prevScrollLeft = box.scrollLeft;
-    box.innerHTML = items.slice(0, 4).map(renderLiveFeedRow).join('');
-    box.scrollLeft = prevScrollLeft;
-  } catch (err) {
+
+    function getApiBaseUrl() {
+    if (typeof API_BASE !== 'undefined' && API_BASE) {
+        return String(API_BASE).replace(/\/+$/, '');
+    }
+    if (window.location.origin && window.location.origin.startsWith('http')) {
+        return window.location.origin.replace(/\/+$/, '');
+    }
+    return 'https://lock-somerset-tired-mature.trycloudflare.com';
+}
+
+const prevScrollLeft = box.scrollLeft;
+box.innerHTML = items.slice(0, 4).map(renderLiveFeedRow).join('');
+box.scrollLeft = prevScrollLeft;
+} catch (err) {
     console.error('Live feed error:', err);
-  }
+}
 }
 
 async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
-  recordPersonalGameOutcome(outcome, amount, game);
+    recordPersonalGameOutcome(outcome, amount, game);
 
-  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-  const userId = tgUser?.id || window.userId;
-  if (!userId) return;
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const userId = tgUser?.id || window.userId;
+    if (!userId) return;
 
-  const username = tgUser?.username || tgUser?.first_name || window.username || '';
+    const username = tgUser?.username || tgUser?.first_name || window.username || '';
+    const apiBase = getApiBaseUrl();
 
-  try {
-    await fetch(`${LIVE_FEED_API}/api/game_event`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        user_id: userId,
-        username,
-        outcome,
-        amount: Math.abs(Number(amount) || 0),
-        game
-      })
-    });
-    await loadLiveFeed();
-  } catch (err) {
-    console.error('Send game event error:', err);
-  }
+    try {
+        const res = await fetch(`${apiBase}/api/game_event`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: userId,
+                username,
+                outcome,
+                amount: Math.abs(Number(amount) || 0),
+                game
+            })
+        });
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+        }
+        await loadLiveFeed();
+    } catch (err) {
+        console.error('Send game event error:', err);
+    }
 }
 
 renderGameStatsBoxes();
 loadLiveFeed();
 setInterval(loadLiveFeed, 4000);
-        
+
 let activeWalletFilter = 'all';
 let currentWalletMode = 'deposit'; // 'deposit' | 'withdraw'
-const MIN_WALLET_WITHDRAW = 50;        
+const MIN_WALLET_WITHDRAW = 50;
 
 function getWalletApiBaseUrl() {
-    if (window.location.origin && window.location.origin.startsWith('http')) {
-        return window.location.origin;
-    }
-    return 'https://lock-somerset-tired-mature.trycloudflare.com';
+    return getApiBaseUrl();
 }
 
 function getWalletRawBalance() {
@@ -9552,7 +9605,7 @@ function getWalletRawBalance() {
         document.getElementById('userStarsLobby')?.textContent ||
         document.querySelector('.rg-balance span')?.textContent ||
         document.querySelector('[data-stars-balance]')?.textContent ||
-        (typeof userStars !== 'undefined' ? `${userStars}` : '0');
+        (typeof starsBalance !== 'undefined' ? `${starsBalance}` : (typeof userStars !== 'undefined' ? `${userStars}` : '0'));
 
     const cleaned = String(raw).replace(/^★\s*/, '').replace(/\s*★$/, '').trim();
     return cleaned || '0';
@@ -9597,17 +9650,6 @@ function getWalletRecentItems(filter = 'all') {
         console.warn('Wallet history parse error:', e);
     }
 
-    if (!items.length) {
-        items.push({
-            type: 'deposit',
-            date: 'Сегодня',
-            title: 'Пополнение счёта',
-            time: '12:00',
-            amount: '+100 ★',
-            minus: false
-        });
-    }
-
     if (filter === 'all') return items;
     return items.filter((item) => item.type === filter);
 }
@@ -9628,15 +9670,21 @@ function renderWalletHistory(filter = activeWalletFilter) {
         return;
     }
 
-    box.innerHTML = items.slice(0, 4).map((item) => `
-        <div class="stars-wallet-row ${item.minus ? 'minus' : ''}">
-            <div>
-                <div class="stars-wallet-row-title">${item.title}</div>
-                <div class="stars-wallet-row-meta">${item.date}${item.time ? ` • ${item.time}` : ''}</div>
+    box.innerHTML = items.slice(0, 4).map((item) => {
+        const safeTitle = escapeHtml(item.title);
+        const safeDate = escapeHtml(item.date);
+        const safeTime = item.time ? ` • ${escapeHtml(item.time)}` : '';
+        const safeAmount = escapeHtml(item.amount);
+        return `
+            <div class="stars-wallet-row ${item.minus ? 'minus' : ''}">
+                <div>
+                    <div class="stars-wallet-row-title">${safeTitle}</div>
+                    <div class="stars-wallet-row-meta">${safeDate}${safeTime}</div>
+                </div>
+                <div class="stars-wallet-row-amount ${item.minus ? 'minus' : ''}">${safeAmount}</div>
             </div>
-            <div class="stars-wallet-row-amount ${item.minus ? 'minus' : ''}">${item.amount}</div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 function setWalletHistoryFilter(filter, btnEl) {
@@ -9651,6 +9699,7 @@ function showWalletDefaultView() {
     if (panel) panel.style.display = 'none';
     if (defView) defView.style.display = 'block';
 }
+
 function openWalletActionPanel(mode) {
     currentWalletMode = mode;
     const defView = document.getElementById('starsWalletDefaultView');
@@ -9672,7 +9721,6 @@ function openWalletActionPanel(mode) {
         if (confirmBtn) confirmBtn.textContent = 'Перейти к оплате ★';
         if (noteEl) noteEl.textContent = 'Откроется окно оплаты звёздами Telegram.';
     } else {
-        const bal = getWalletNumericBalance();
         if (titleEl) titleEl.textContent = 'Вывод звёзд';
         if (inputEl) {
             inputEl.min = String(MIN_WALLET_WITHDRAW);
@@ -9720,6 +9768,14 @@ function notifyWalletUser(msg) {
     }
 }
 
+function refreshBalanceAfterWalletChange() {
+    if (typeof syncBalanceFromServer === 'function') {
+        syncBalanceFromServer();
+    } else if (typeof fetchUserBalance === 'function') {
+        fetchUserBalance();
+    }
+}
+
 async function submitWalletAction() {
     const inputEl = document.getElementById('starsWalletAmountInput');
     const amount = Number(inputEl?.value || 0);
@@ -9760,9 +9816,7 @@ async function submitWalletAction() {
                             amount,
                             minus: false
                         });
-                        if (typeof fetchUserBalance === 'function') {
-                            fetchUserBalance();
-                        }
+                        refreshBalanceAfterWalletChange();
                         notifyWalletUser(`Оплата ${amount} ★ прошла успешно!`);
                     }
                 });
@@ -9775,7 +9829,7 @@ async function submitWalletAction() {
         return;
     }
 
-   const currentBal = getWalletNumericBalance();
+    const currentBal = getWalletNumericBalance();
     if (amount < MIN_WALLET_WITHDRAW) {
         return notifyWalletUser(`Минимальная сумма вывода — ${MIN_WALLET_WITHDRAW} ★`);
     }
@@ -9818,9 +9872,7 @@ async function submitWalletAction() {
             minus: true
         });
 
-        if (typeof fetchUserBalance === 'function') {
-            fetchUserBalance();
-        }
+        refreshBalanceAfterWalletChange();
 
         closeStarsWalletModal();
         notifyWalletUser(`Заявка на вывод ${amount} ★ отправлена!`);
@@ -9856,47 +9908,44 @@ function onWalletWithdrawClick() {
     openWalletActionPanel('withdraw');
 }
 
-
 async function loadTopPlayers() {
-  const container = document.getElementById('topList'); // замени на свой id контейнера
-  if (!container) return;
+    const container = document.getElementById('topList');
+    if (!container) return;
 
-  container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Загрузка топа...</div>';
+    container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Загрузка топа...</div>';
 
-  try {
-    const res = await fetch(`${API_BASE}/api/top`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    try {
+        const res = await fetch(`${getApiBaseUrl()}/api/top`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-    const data = await res.json();
-    const players = data.items || [];
+        const data = await res.json();
+        const players = data.items || [];
 
-    if (!players.length) {
-      container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Пока игроков в топе нет</div>';
-      return;
+        if (!players.length) {
+            container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Пока игроков в топе нет</div>';
+            return;
+        }
+
+        container.innerHTML = players.map(player => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.08);">
+                <span><b>#${escapeTopHtml(player.rank)}</b> ${escapeTopHtml(player.name)}</span>
+                <span><b>${Number(player.stars).toLocaleString('ru-RU')} ★</b></span>
+            </div>
+        `).join('');
+    } catch (err) {
+        container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Ошибка загрузки топа</div>';
     }
-
-    container.innerHTML = players.map(player => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.08);">
-        <span><b>#${player.rank}</b> ${escapeTopHtml(player.name)}</span>
-        <span><b>${Number(player.stars).toLocaleString('ru-RU')} ★</b></span>
-      </div>
-    `).join('');
-  } catch (err) {
-    container.innerHTML = '<div style="text-align:center; opacity:0.6; padding:12px;">Ошибка загрузки топа</div>';
-  }
 }
 
 function escapeTopHtml(str) {
-  return String(str).replace(/[&<>"']/g, ch => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[ch]));
+    return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
 }
 
 /* --- РЕФЕРАЛЬНАЯ СИСТЕМА (/api/referral) --- */
 async function syncReferralFromServer() {
-    const baseUrl = (typeof API_BASE !== 'undefined' && API_BASE)
-        ? String(API_BASE).replace(/\/+$/, '')
-        : window.location.origin;
+    const baseUrl = getApiBaseUrl();
 
     const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
         ? window.Telegram.WebApp.initDataUnsafe.user
@@ -9977,7 +10026,7 @@ async function copyReferralLink() {
         document.body.removeChild(tmp);
     }
     if (typeof showToast === 'function') {
-        showToast('Реферальное посилання скопійовано');
+        showToast('Реферальная ссылка скопирована');
     }
 }
 
@@ -9992,7 +10041,8 @@ function inviteFriendTelegram() {
         window.open(shareUrl, '_blank');
     }
 }
-        const CASHBACK_STORAGE_KEY = 'xorys_total_cashback_v1';
+
+const CASHBACK_STORAGE_KEY = 'xorys_total_cashback_v1';
 
 function getSavedCashbackTotal() {
     try {
@@ -10014,66 +10064,9 @@ function updateProfileCashbackUI(addedAmount = 0) {
         } catch (_) {}
     }
 
-    const CASHBACK_STORAGE_PREFIX = 'xorys_ref_cashback_';
-
-function formatCashbackStars(value) {
-    const num = Number(value || 0);
-    if (!Number.isFinite(num) || num <= 0) return '0';
-    return Number(num.toFixed(1)).toString();
-}
-
-function updateProfileCashbackUI(total) {
-    const formatted = formatCashbackStars(total);
     const el = document.getElementById('profileCashbackTotal');
     if (el) {
-        el.textContent = formatted;
-    }
-}
-
-const CASHBACK_STORAGE_PREFIX =
-    typeof window.CASHBACK_STORAGE_PREFIX === 'string'
-        ? window.CASHBACK_STORAGE_PREFIX
-        : 'xorys_ref_cashback_';
-
-function setCashbackText(total) {
-    if (typeof updateProfileCashbackUI === 'function') {
-        updateProfileCashbackUI(total);
-        return;
-    }
-    const el = document.getElementById('profileCashbackTotal');
-    if (el) {
-        const num = Number(total || 0);
-        el.textContent = Number.isFinite(num) && num > 0 ? Number(num.toFixed(1)).toString() : '0';
-    }
-}
-
-async function refreshReferralCashback() {
-    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-    const userId = Number(tgUser?.id || window.currentUserId || 0);
-    if (!userId) {
-        setCashbackText(0);
-        return;
-    }
-
-    const cacheKey = `${CASHBACK_STORAGE_PREFIX}${userId}`;
-    const cached = localStorage.getItem(cacheKey);
-    if (cached !== null) {
-        setCashbackText(cached);
-    }
-
-    const baseUrl = (window.API_BASE_URL || window.location.origin || '').replace(/\/$/, '');
-    try {
-        const res = await fetch(`${baseUrl}/api/referral?user_id=${encodeURIComponent(userId)}`, {
-            headers: { 'ngrok-skip-browser-warning': '1' }
-        });
-        const data = await res.json();
-        if (data && data.ok) {
-            const serverValue = Number(data.ref_cashback_earned ?? data.cashback_earned ?? 0);
-            localStorage.setItem(cacheKey, String(serverValue));
-            setCashbackText(serverValue);
-        }
-    } catch (e) {
-        console.error('Failed to refresh referral cashback:', e);
+        el.textContent = total.toString();
     }
 }
 
@@ -10094,22 +10087,32 @@ function showCashbackInfo() {
     }
 }
 
-refreshReferralCashback();
-    
+updateProfileCashbackUI(0);
 
-        /* --- ИНИЦИАЛИЗАЦИЯ --- */
-        updateBalanceUI();
-        updateSettingsUI();
-        initDailyBonusState();
-        renderProfileActivity();
-        initRefRouletteState();
-        updateRocketFreebetUI();
-        startLiveFeedTicker();
-        syncBalanceFromServer();
-        syncReferralFromServer();
-        renderMyOrders();
-        renderWithdrawalsSection();
-        loadTopPlayers();
+/* --- ИНИЦИАЛИЗАЦИЯ --- */
+[
+    'updateBalanceUI',
+    'updateSettingsUI',
+    'initDailyBonusState',
+    'renderProfileActivity',
+    'initRefRouletteState',
+    'updateRocketFreebetUI',
+    'startLiveFeedTicker',
+    'syncBalanceFromServer',
+    'syncReferralFromServer',
+    'renderMyOrders',
+    'renderWithdrawalsSection',
+    'loadTopPlayers'
+].forEach((fnName) => {
+    if (typeof window[fnName] === 'function') {
+        try {
+            window[fnName]();
+        } catch (err) {
+            console.error(`Init error in ${fnName}:`, err);
+        }
+    }
+});
     </script>
 </body>
 </html>
+
