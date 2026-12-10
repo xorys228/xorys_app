@@ -10014,9 +10014,66 @@ function updateProfileCashbackUI(addedAmount = 0) {
         } catch (_) {}
     }
 
+    const CASHBACK_STORAGE_PREFIX = 'xorys_ref_cashback_';
+
+function formatCashbackStars(value) {
+    const num = Number(value || 0);
+    if (!Number.isFinite(num) || num <= 0) return '0';
+    return Number(num.toFixed(1)).toString();
+}
+
+function updateProfileCashbackUI(total) {
+    const formatted = formatCashbackStars(total);
     const el = document.getElementById('profileCashbackTotal');
     if (el) {
-        el.textContent = total.toString();
+        el.textContent = formatted;
+    }
+}
+
+const CASHBACK_STORAGE_PREFIX =
+    typeof window.CASHBACK_STORAGE_PREFIX === 'string'
+        ? window.CASHBACK_STORAGE_PREFIX
+        : 'xorys_ref_cashback_';
+
+function setCashbackText(total) {
+    if (typeof updateProfileCashbackUI === 'function') {
+        updateProfileCashbackUI(total);
+        return;
+    }
+    const el = document.getElementById('profileCashbackTotal');
+    if (el) {
+        const num = Number(total || 0);
+        el.textContent = Number.isFinite(num) && num > 0 ? Number(num.toFixed(1)).toString() : '0';
+    }
+}
+
+async function refreshReferralCashback() {
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const userId = Number(tgUser?.id || window.currentUserId || 0);
+    if (!userId) {
+        setCashbackText(0);
+        return;
+    }
+
+    const cacheKey = `${CASHBACK_STORAGE_PREFIX}${userId}`;
+    const cached = localStorage.getItem(cacheKey);
+    if (cached !== null) {
+        setCashbackText(cached);
+    }
+
+    const baseUrl = (window.API_BASE_URL || window.location.origin || '').replace(/\/$/, '');
+    try {
+        const res = await fetch(`${baseUrl}/api/referral?user_id=${encodeURIComponent(userId)}`, {
+            headers: { 'ngrok-skip-browser-warning': '1' }
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+            const serverValue = Number(data.ref_cashback_earned ?? data.cashback_earned ?? 0);
+            localStorage.setItem(cacheKey, String(serverValue));
+            setCashbackText(serverValue);
+        }
+    } catch (e) {
+        console.error('Failed to refresh referral cashback:', e);
     }
 }
 
@@ -10037,7 +10094,8 @@ function showCashbackInfo() {
     }
 }
 
-updateProfileCashbackUI(0);
+refreshReferralCashback();
+    
 
         /* --- ИНИЦИАЛИЗАЦИЯ --- */
         updateBalanceUI();
