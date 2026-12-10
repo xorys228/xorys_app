@@ -2653,6 +2653,13 @@
     font-weight: 700;
     cursor: pointer;
 }
+.xorys-cb-sub {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.82);
+}
 </style>
 </head>
 <body>
@@ -5621,8 +5628,9 @@ img.xorys-game-pointer {
         <div class="xorys-cashback-card" id="profileCashbackCard">
             <div class="xorys-cb-top">
                 <div>
-                    <div class="xorys-cb-label">Кешбэк маркета (2.4%)</div>
+                    <div class="xorys-cb-label">Кешбэк с покупок друзей (2.4%)</div>
                     <div class="xorys-cb-value"><span id="profileCashbackTotal">0</span> ★</div>
+                    <div class="xorys-cb-sub">Зачем: бонус за друзей • От кого: покупки рефералов в маркете • Куда: на баланс ★</div>
                 </div>
                 <div class="xorys-cb-badge">50 ★ → 1.2 ★</div>
             </div>
@@ -5777,7 +5785,7 @@ img.xorys-game-pointer {
             <div class="activity-list" id="profileActivityList"></div>
         </div>
     </div>
-
+    
     <!-- Нижняя панель навигации -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchPage('casino', this)">
@@ -10019,11 +10027,11 @@ function openMarketFromCashback() {
 }
 
 function showCashbackInfo() {
-    const msg = 'За каждую покупку в маркете возвращается 2.4% звёздами (например, с 50 ★ — 1.2 ★).';
+    const msg = 'Для чего: награда за активность приглашённых друзей.\nОт кого: 2.4% с каждой покупки вашего реферала в маркете (с 50 ★ — 1.2 ★).\nКуда: зачисляется сразу на ваш баланс звёзд в XORYS.';
     if (window.Telegram?.WebApp?.showAlert) {
         window.Telegram.WebApp.showAlert(msg);
     } else if (typeof showToast === 'function') {
-        showToast(msg);
+        showToast('2.4% с покупок друзей идут сразу на ваш баланс ★');
     } else {
         alert(msg);
     }
