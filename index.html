@@ -9540,53 +9540,60 @@ async function loadLiveFeed() {
 
 
     function getApiBaseUrl() {
-    if (typeof API_BASE !== 'undefined' && API_BASE) {
-        return String(API_BASE).replace(/\/+$/, '');
-    }
-    if (window.location.origin && window.location.origin.startsWith('http')) {
-        return window.location.origin.replace(/\/+$/, '');
-    }
-    return 'https://lock-somerset-tired-mature.trycloudflare.com';
+  if (typeof API_BASE !== 'undefined' && API_BASE) {
+    return String(API_BASE).replace(/\/+$/, '');
+  }
+  if (window.location.origin && window.location.origin.startsWith('http')) {
+    return window.location.origin.replace(/\/+$/, '');
+  }
+  return 'https://lock-somerset-tired-mature.trycloudflare.com';
 }
 
-const prevScrollLeft = box.scrollLeft;
-box.innerHTML = items.slice(0, 4).map(renderLiveFeedRow).join('');
-box.scrollLeft = prevScrollLeft;
+try {
+  const prevScrollLeft = box.scrollLeft;
+  box.innerHTML = items.slice(0, 4).map(renderLiveFeedRow).join('');
+  box.scrollLeft = prevScrollLeft;
 } catch (err) {
-    console.error('Live feed error:', err);
-}
+  console.error('Live feed error:', err);
 }
 
 async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
+  if (typeof recordPersonalGameOutcome === 'function') {
     recordPersonalGameOutcome(outcome, amount, game);
+  }
 
-    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-    const userId = tgUser?.id || window.userId;
-    if (!userId) return;
+  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+  const userId = tgUser?.id || window.userId;
+  if (!userId) return;
 
-    const username = tgUser?.username || tgUser?.first_name || window.username || '';
-    const apiBase = getApiBaseUrl();
+  const username = tgUser?.username || tgUser?.first_name || window.username || '';
+  const apiBase = getApiBaseUrl();
+  const safeAmount = Math.abs(Number(amount) || 0);
 
-    try {
-        const res = await fetch(`${apiBase}/api/game_event`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                user_id: userId,
-                username,
-                outcome,
-                amount: Math.abs(Number(amount) || 0),
-                game
-            })
-        });
-        if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-        }
-        await loadLiveFeed();
-    } catch (err) {
-        console.error('Send game event error:', err);
+  try {
+    const res = await fetch(`${apiBase}/api/game_event`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        user_id: userId,
+        username,
+        outcome,
+        amount: safeAmount,
+        game
+      })
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
     }
+    if (typeof loadLiveFeed === 'function') {
+      await loadLiveFeed();
+    }
+  } catch (err) {
+    console.error('Send game event error:', err);
+  }
 }
+
+
 
 renderGameStatsBoxes();
 loadLiveFeed();
