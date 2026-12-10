@@ -9983,6 +9983,34 @@ function escapeTopHtml(str) {
 }
 
 /* --- РЕФЕРАЛЬНАЯ СИСТЕМА (/api/referral) --- */
+const CASHBACK_STORAGE_KEY = 'xorys_total_cashback_v1';
+
+function getSavedCashbackTotal() {
+    try {
+        const val = parseFloat(localStorage.getItem(CASHBACK_STORAGE_KEY) || '0');
+        return Number.isFinite(val) ? Number(val.toFixed(1)) : 0;
+    } catch (_) {
+        return 0;
+    }
+}
+
+function setSavedCashbackTotal(amount) {
+    const clean = Number(Number(amount || 0).toFixed(1));
+    try {
+        localStorage.setItem(CASHBACK_STORAGE_KEY, String(clean));
+    } catch (_) {}
+    return clean;
+}
+
+function renderCashbackTotal(total) {
+    const clean = Number(Number(total || 0).toFixed(1));
+    const el = document.getElementById('profileCashbackTotal');
+    if (el) {
+        el.textContent = clean.toString();
+    }
+    return clean;
+}
+
 async function syncReferralFromServer() {
     const baseUrl = getApiBaseUrl();
 
@@ -10023,6 +10051,11 @@ async function syncReferralFromServer() {
         const earnedEl = document.getElementById('statReferralEarned');
         if (earnedEl && typeof data.earned_stars !== 'undefined') {
             earnedEl.innerText = `${data.earned_stars} ★`;
+        }
+
+        if (typeof data.ref_cashback_earned !== 'undefined') {
+            const serverCashback = setSavedCashbackTotal(data.ref_cashback_earned);
+            renderCashbackTotal(serverCashback);
         }
 
         const countNow = Number(data.referrals_count || 0);
@@ -10081,32 +10114,15 @@ function inviteFriendTelegram() {
     }
 }
 
-const CASHBACK_STORAGE_KEY = 'xorys_total_cashback_v1';
-
-function getSavedCashbackTotal() {
-    try {
-        const val = parseFloat(localStorage.getItem(CASHBACK_STORAGE_KEY) || '0');
-        return Number.isFinite(val) ? val : 0;
-    } catch (_) {
-        return 0;
-    }
-}
-
 function updateProfileCashbackUI(addedAmount = 0) {
     let total = getSavedCashbackTotal();
     const add = Number(addedAmount || 0);
 
     if (add > 0) {
-        total = Number((total + add).toFixed(1));
-        try {
-            localStorage.setItem(CASHBACK_STORAGE_KEY, String(total));
-        } catch (_) {}
+        total = setSavedCashbackTotal(total + add);
     }
 
-    const el = document.getElementById('profileCashbackTotal');
-    if (el) {
-        el.textContent = total.toString();
-    }
+    renderCashbackTotal(total);
 }
 
 function openMarketFromCashback() {
@@ -10125,6 +10141,9 @@ function showCashbackInfo() {
         alert(msg);
     }
 }
+
+renderCashbackTotal(getSavedCashbackTotal());
+
 
 updateProfileCashbackUI(0);
 
