@@ -6511,7 +6511,7 @@ async function renderLeaderboard() {
 
         leaders.forEach((item, index) => {
             const rank = Number(item.rank || (index + 1));
-            const displayName = item.name || `Гравець #${item.user_id || rank}`;
+            const displayName = item.name || `Игрок #${item.user_id || rank}`;
             const cleanInitial = (displayName.replace(/^@/, '').trim()[0] || 'U').toUpperCase();
             const stars = Number(item.stars || 0);
             const isMe = currentUserId && Number(item.user_id) === currentUserId;
@@ -9983,7 +9983,7 @@ async function copyReferralLink() {
 
 function inviteFriendTelegram() {
     const link = getCurrentReferralLink();
-    const shareText = encodeURIComponent('Заходь у XORYS SHOP — номери, зірки, TG Premium та ігри:');
+    const shareText = encodeURIComponent('Заходи в XORYS SHOP — номера, звёзды, TG Premium и игры:');
     const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${shareText}`;
 
     if (window.Telegram?.WebApp?.openTelegramLink) {
