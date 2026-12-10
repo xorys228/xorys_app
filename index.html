@@ -7072,181 +7072,213 @@ saveOrdersAndWithdrawals();
 renderMyOrders();
 
 const cashbackAmt = Number(data.cashback || 0);
-            if (cashbackAmt > 0) {
-                if (typeof updateProfileCashbackUI === 'function') {
-                    updateProfileCashbackUI(cashbackAmt);
-                }
-                if (typeof pushWalletHistoryEntry === 'function') {
-                    pushWalletHistoryEntry({
-                        type: 'deposit',
-                        title: 'Кешбэк с покупки в маркет',
-                        amount: cashbackAmt,
-                        minus: false
-                    });
-                }
-                if (typeof showToast === 'function') {
-                    showToast(`Начислен кешбэк +${cashbackAmt} ★`);
-                }
-            }
-            if (typeof syncBalanceFromServer === 'function') {
-                syncBalanceFromServer();
-            }
-        
-            // Успешная покупка
-            const realPurchaseId = data.purchase_id;
-            const assignedPhone = "Ожидает выдачи...";
+if (cashbackAmt > 0) {
+    if (typeof updateProfileCashbackUI === 'function') {
+        updateProfileCashbackUI(cashbackAmt);
+    }
+    if (typeof pushWalletHistoryEntry === 'function') {
+        pushWalletHistoryEntry({
+            type: 'deposit',
+            title: 'Кешбэк с покупки в маркет',
+            amount: cashbackAmt,
+            minus: false
+        });
+    }
+    if (typeof showToast === 'function') {
+        showToast(`Начислен кешбэк +${cashbackAmt} ★`);
+    }
+}
+if (typeof syncBalanceFromServer === 'function') {
+    syncBalanceFromServer();
+}
 
-            activeNumberOrder = {
-                order_id: realPurchaseId,
-                country: item.name,
-                dial_code: item.code,
-                phone: assignedPhone,
-                price_stars: item.stars
-            };
+// Успешная покупка
+const realPurchaseId = data.purchase_id;
+const assignedPhone = 'Ожидает выдачи...';
 
-            sendPayloadToXorysBot({
-                action: 'market_number_selected',
-                notify_admin_bot: '@xorysbot',
-                order_id: realPurchaseId,
-                country: item.name,
-                dial_code: item.code,
-                assigned_phone: assignedPhone,
-                price_stars: item.stars,
-                delivery_target: 'bot_and_app'
-            });
+activeNumberOrder = {
+    order_id: realPurchaseId,
+    country: item.name,
+    dial_code: item.code,
+    phone: assignedPhone,
+    price_stars: item.stars
+};
 
-            adminWithdrawRequests.push({
-                username: username,
-                user_id: userId,
-                amount: 0,
-                label: `📱 Номер ${item.name} (${assignedPhone})`
-            });
+const confirmModal = document.getElementById('numberConfirmModal');
+if (confirmModal) {
+    confirmModal.classList.remove('open');
+}
 
-            showToast(`Заказ #${realPurchaseId} отправлен в @xorysbot!`);
-            triggerHaptic('notification', 'success');
-            playSound('win');
-            
-        } else {
-            // Возвращаем баланс при ошибке бэкенда
-            starsBalance = Number((starsBalance + item.stars).toFixed(1));
-            updateBalanceUI();
-            showToast("Ошибка: " + (data.error || "Не удалось купить"));
-            triggerHaptic('notification', 'error');
-        }
-    })
-    .catch(err => {
-        console.error("Ошибка сети:", err);
-        starsBalance = Number((starsBalance + item.stars).toFixed(1));
-        updateBalanceUI();
-        showToast("Ошибка соединения с сервером");
-        triggerHaptic('notification', 'error');
+if (typeof sendPayloadToXorysBot === 'function') {
+    sendPayloadToXorysBot({
+        action: 'market_number_selected',
+        notify_admin_bot: '@xorysbot',
+        order_id: realPurchaseId,
+        country: item.name,
+        dial_code: item.code,
+        assigned_phone: assignedPhone,
+        price_stars: item.stars,
+        delivery_target: 'bot_and_app'
     });
 }
 
-function closeConfirmModal(event) {
-    if (event && event.target !== document.getElementById('numberConfirmModal')) return;
-    document.getElementById('numberConfirmModal').classList.remove('open');
+if (typeof renderMyOrders === 'function') {
+    renderMyOrders();
 }
 
-     function requestNumberCodeRefresh() {
-            if (!activeNumberOrder) return;
-            const codeEl = document.getElementById('smsVerificationCode');
-            const hintEl = document.getElementById('smsStatusHint');
-            const phoneEl = document.getElementById('issuedPhoneNumber') || document.querySelector('.issued-phone');
-
-            codeEl.innerText = 'ПРОВЕРКА...';
-            triggerHaptic('impact', 'medium');
-
-            const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
-                ? window.Telegram.WebApp.initDataUnsafe.user
-                : null;
-            const userId = tgUser ? tgUser.id : 123456789;
-
-         fetch(`${API_BASE}/api/user_purchases`, {
-    method: 'POST',
-    headers: { 
-        'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ user_id: userId })
+if (typeof showToast === 'function') {
+    showToast(`Заказ #${realPurchaseId} отправлен в @xorysbot!`);
+}
+if (typeof triggerHaptic === 'function') triggerHaptic('notification', 'success');
+if (typeof playSound === 'function') playSound('win');
+} else {
+    // Возвращаем баланс при ошибке бэкенда
+    starsBalance = Number((starsBalance + item.stars).toFixed(1));
+    if (typeof updateBalanceUI === 'function') updateBalanceUI();
+    if (typeof showToast === 'function') {
+        showToast('Ошибка: ' + (data.error || 'Не удалось купить'));
+    }
+    if (typeof triggerHaptic === 'function') triggerHaptic('notification', 'error');
+}
 })
-               
-            .then(res => res.json())
-            .then(data => {
-                if (data.ok && data.purchases) {
-                    const order = data.purchases.find(p => p.id === activeNumberOrder.order_id);
-                    
-                    if (order && order.status === 'ready') {
-                        activeNumberOrder.phone = order.phone_number;
-                        if (phoneEl) phoneEl.innerText = order.phone_number;
-                        codeEl.innerText = order.code;
+.catch(err => {
+    console.error('Ошибка сети:', err);
+    starsBalance = Number((starsBalance + item.stars).toFixed(1));
+    if (typeof updateBalanceUI === 'function') updateBalanceUI();
+    if (typeof showToast === 'function') {
+        showToast('Ошибка соединения с сервером');
+    }
+    if (typeof triggerHaptic === 'function') triggerHaptic('notification', 'error');
+});
+}
+
+function closeConfirmModal(event) {
+    const modal = document.getElementById('numberConfirmModal');
+    if (!modal) return;
+    if (event && event.target !== modal) return;
+    modal.classList.remove('open');
+}
+
+function requestNumberCodeRefresh() {
+    if (!activeNumberOrder) return;
+    const codeEl = document.getElementById('smsVerificationCode');
+    const hintEl = document.getElementById('smsStatusHint');
+    const phoneEl = document.getElementById('issuedPhoneNumber') || document.querySelector('.issued-phone');
+
+    if (codeEl) codeEl.innerText = 'ПРОВЕРКА...';
+    if (typeof triggerHaptic === 'function') triggerHaptic('impact', 'medium');
+
+    const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
+        ? window.Telegram.WebApp.initDataUnsafe.user
+        : null;
+    const currentUserId = tgUser?.id || (typeof userId !== 'undefined' ? userId : window.userId) || 0;
+    const apiBase = typeof getApiBaseUrl === 'function'
+        ? getApiBaseUrl()
+        : (typeof API_BASE !== 'undefined' ? API_BASE : '');
+
+    fetch(`${apiBase}/api/user_purchases`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ user_id: currentUserId })
+    })
+        .then(res => res.json())
+        .then(data => {
+            if (data && data.ok && Array.isArray(data.purchases)) {
+                const order = data.purchases.find(p => p.id === activeNumberOrder.order_id);
+
+                if (order && order.status === 'ready') {
+                    activeNumberOrder.phone = order.phone_number;
+                    if (phoneEl) phoneEl.innerText = order.phone_number;
+                    if (codeEl) codeEl.innerText = order.code;
+                    if (hintEl) {
                         hintEl.innerText = `Код ${order.code} получен и продублирован вам в @xorysbot!`;
-                        if (typeof playSound === 'function') playSound('win');
-                        showToast('✅ Номер и код получены!');
-                    } else {
-                        codeEl.innerText = 'ОЖИДАНИЕ...';
-                        hintEl.innerText = 'Администратор еще не выдал номер и код. Нажмите «ПОЛУЧИТЬ КОД» чуть позже.';
-                        showToast('⏳ Заказ еще в обработке');
                     }
+                    if (typeof playSound === 'function') playSound('win');
+                    if (typeof showToast === 'function') showToast('✅ Номер и код получены!');
+                } else {
+                    if (codeEl) codeEl.innerText = 'ОЖИДАНИЕ...';
+                    if (hintEl) {
+                        hintEl.innerText = 'Администратор еще не выдал номер и код. Нажмите «ПОЛУЧИТЬ КОД» чуть позже.';
+                    }
+                    if (typeof showToast === 'function') showToast('⏳ Заказ еще в обработке');
                 }
-            })
-            .catch(err => {
-                console.error('Ошибка проверки заказа:', err);
-                codeEl.innerText = 'ОШИБКА';
-                showToast('Ошибка связи с сервером');
-            });
-        }
-        
-
-        function copyIssuedNumber() {
-            const num = document.getElementById('issuedPhoneNumber').innerText;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(num).catch(() => {});
             }
-            showToast('Номер скопирован: ' + num);
-            triggerHaptic('impact', 'light');
-        }
+        })
+        .catch(err => {
+            console.error('Ошибка проверки заказа:', err);
+            if (codeEl) codeEl.innerText = 'ОШИБКА';
+            if (typeof showToast === 'function') showToast('Ошибка связи с сервером');
+        });
+}
 
-        function openBotForCode() {
-            const url = `https://t.me/${BOT_USERNAME}?start=order_${activeNumberOrder ? activeNumberOrder.order_id : 'code'}`;
-            if (tg && tg.openTelegramLink) {
-                tg.openTelegramLink(url);
-            } else {
-                window.open(url, '_blank');
-            }
-        }
+function copyIssuedNumber() {
+    const phoneEl = document.getElementById('issuedPhoneNumber');
+    const num = phoneEl ? phoneEl.innerText : '';
+    if (!num) return;
 
-        function closeNumberOrderModal(event) {
-            if (event && event.target !== document.getElementById('numberOrderModal')) return;
-            document.getElementById('numberOrderModal').classList.remove('open');
-        }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).catch(() => {});
+    }
+    if (typeof showToast === 'function') showToast('Номер скопирован: ' + num);
+    if (typeof triggerHaptic === 'function') triggerHaptic('impact', 'light');
+}
 
-        function openMarketModal(categoryName) {
-            const data = marketCatalogData[categoryName];
-            if (!data) return;
+function openBotForCode() {
+    const botName = typeof BOT_USERNAME !== 'undefined' && BOT_USERNAME ? BOT_USERNAME : 'xorysbot';
+    const orderParam = activeNumberOrder && activeNumberOrder.order_id
+        ? `order_${activeNumberOrder.order_id}`
+        : 'code';
+    const url = `https://t.me/${botName}?start=${orderParam}`;
+    const tgApp = window.Telegram?.WebApp || (typeof tg !== 'undefined' ? tg : null);
 
-            activeMarketCategory = categoryName;
-            selectedPackageIndex = 0;
+    if (tgApp && typeof tgApp.openTelegramLink === 'function') {
+        tgApp.openTelegramLink(url);
+    } else {
+        window.open(url, '_blank');
+    }
+}
 
-            document.getElementById('modalCategorySub').innerText = data.sub;
-            document.getElementById('modalCategoryTitle').innerText = categoryName;
+function closeNumberOrderModal(event) {
+    const modal = document.getElementById('numberOrderModal');
+    if (!modal) return;
+    if (event && event.target !== modal) return;
+    modal.classList.remove('open');
+}
 
-            const starsBox = document.getElementById('starsCustomConfig');
-            const pkgGrid = document.getElementById('modalPackagesGrid');
+function openMarketModal(categoryName) {
+    const catalog = typeof marketCatalogData !== 'undefined' ? marketCatalogData : null;
+    const data = catalog ? catalog[categoryName] : null;
+    if (!data) return;
 
-            if (categoryName === 'ЗВЁЗДЫ') {
-                starsBox.style.display = 'block';
-                pkgGrid.style.display = 'none';
-                selectedCustomStars = 100;
-                syncStarsControls(100);
-            } else {
-                starsBox.style.display = 'none';
-                pkgGrid.style.display = 'grid';
-                renderMarketPackages();
-            }
+    activeMarketCategory = categoryName;
+    selectedPackageIndex = 0;
 
-            document.getElementById('marketModal').classList.add('open');
-            triggerHaptic('impact', 'medium');
-        }
+    const subEl = document.getElementById('modalCategorySub');
+    const titleEl = document.getElementById('modalCategoryTitle');
+    if (subEl) subEl.innerText = data.sub;
+    if (titleEl) titleEl.innerText = categoryName;
+
+    const starsBox = document.getElementById('starsCustomConfig');
+    const pkgGrid = document.getElementById('modalPackagesGrid');
+
+    if (categoryName === 'ЗВЁЗДЫ') {
+        if (starsBox) starsBox.style.display = 'block';
+        if (pkgGrid) pkgGrid.style.display = 'none';
+        selectedCustomStars = 100;
+        if (typeof syncStarsControls === 'function') syncStarsControls(100);
+    } else {
+        if (starsBox) starsBox.style.display = 'none';
+        if (pkgGrid) pkgGrid.style.display = 'grid';
+        if (typeof renderMarketPackages === 'function') renderMarketPackages();
+    }
+
+    const marketModal = document.getElementById('marketModal');
+    if (marketModal) marketModal.classList.add('open');
+    if (typeof triggerHaptic === 'function') triggerHaptic('impact', 'medium');
+}
+
 
         function syncStarsControls(amount) {
             selectedCustomStars = Math.max(1, parseInt(amount) || 50);
