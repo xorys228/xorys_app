@@ -8334,121 +8334,153 @@ function handleRocketClick() {
         }
 
         /* --- 6. БЕСПЛАТНАЯ РУЛЕТКА ЗА ДРУЗЕЙ --- */
-        let refInvitedCount = 0; 
-        let isRefSpinning = false;
-        let refWheelAngle = 0;
+let refInvitedCount = 0;
+let isRefSpinning = false;
+let refWheelAngle = 0;
 
-        function initRefRouletteState() {
-            try {
-                const saved = localStorage.getItem('xorys_ref_roulette_count');
-                if (saved !== null) refInvitedCount = parseInt(saved) || 0;
-            } catch (e) {}
-            updateRefRouletteUI();
+function setRefRouletteCount(count) {
+    const clean = Math.max(0, parseInt(count, 10) || 0);
+    refInvitedCount = clean;
+    try {
+        localStorage.setItem('xorys_ref_roulette_count', String(clean));
+    } catch (e) {}
+    updateRefRouletteUI();
+}
+
+function initRefRouletteState() {
+    let savedCount = 0;
+    try {
+        const saved = localStorage.getItem('xorys_ref_roulette_count');
+        if (saved !== null) savedCount = parseInt(saved, 10) || 0;
+    } catch (e) {}
+
+    const serverCount = (typeof referralsCount !== 'undefined') ? (parseInt(referralsCount, 10) || 0) : 0;
+    refInvitedCount = Math.max(savedCount, serverCount);
+    updateRefRouletteUI();
+}
+
+function openRefRouletteGame() {
+    switchPage('refRoulettePage');
+    triggerHaptic('impact', 'medium');
+    initRefRouletteState();
+    if (typeof syncReferralFromServer === 'function') {
+        syncReferralFromServer();
+    }
+}
+
+function updateRefRouletteUI() {
+    const statusText = document.getElementById('refSpinStatusText');
+    const btn = document.getElementById('refSpinMainBtn');
+    const inviteBtn = document.getElementById('refInviteBtn');
+    const lobbyBadge = document.getElementById('lobbyRefBadge');
+    const shownCount = Math.min(3, refInvitedCount);
+
+    if (lobbyBadge) {
+        lobbyBadge.innerHTML = `<i class="fa-solid fa-user-group"></i> ${shownCount} / 3 друзей`;
+    }
+
+    if (inviteBtn) {
+        inviteBtn.innerHTML = `<i class="fa-solid fa-user-plus" style="margin-right: 6px;"></i> ПРИГЛАСИТЬ ДРУЗЕЙ (${shownCount}/3)`;
+    }
+
+    if (statusText) {
+        statusText.innerText = refInvitedCount >= 3
+            ? 'СТАТУС: ГОТОВО К ВРАЩЕНИЮ!'
+            : `ПРИГЛАШЕНО ДРУЗЕЙ: ${shownCount} / 3`;
+    }
+
+    if (btn && !isRefSpinning) {
+        btn.innerText = refInvitedCount >= 3
+            ? 'КРУТИТЬ БЕСПЛАТНО!'
+            : `КРУТИТЬ ЗА 0 ⭐️ (${shownCount}/3)`;
+    }
+
+    const starsEl = document.getElementById('userStarsRefRoulette');
+    if (starsEl && typeof starsBalance !== 'undefined' && typeof formatStars === 'function') {
+        starsEl.innerText = formatStars(starsBalance);
+    }
+}
+
+function inviteFriendForRefRoulette() {
+    triggerHaptic('impact', 'medium');
+    if (refInvitedCount >= 3) {
+        showToast('Вы уже пригласили 3 друзей! Можно крутить.');
+        return;
+    }
+
+    const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${userId}`;
+    const text = encodeURIComponent('Залетай в XORYS и выигрывай бесплатные звезды ⭐!');
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${text}`;
+
+    if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(shareUrl);
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(refLink).catch(() => {});
+        showToast('Реферальная ссылка скопирована!');
+    }
+}
+
+function trySpinRefRoulette() {
+    if (isRefSpinning) return;
+
+    if (refInvitedCount < 3) {
+        showToast(`Необходимо пригласить 3 друзей! Сейчас: ${refInvitedCount}/3`);
+        triggerHaptic('notification', 'error');
+        inviteFriendForRefRoulette();
+        return;
+    }
+
+    isRefSpinning = true;
+    const btn = document.getElementById('refSpinMainBtn');
+    if (btn) {
+        btn.innerText = 'КРУТИТСЯ...';
+        btn.disabled = true;
+    }
+    triggerHaptic('impact', 'medium');
+
+    const sectors = [
+        { prize: 10, angle: 22.5 },
+        { prize: 1,  angle: 67.5 },
+        { prize: 5,  angle: 112.5 },
+        { prize: 2,  angle: 157.5 }
+    ];
+    const chosen = sectors[Math.floor(Math.random() * sectors.length)];
+    const targetRotation = (360 - chosen.angle) % 360;
+
+    refWheelAngle += (360 * 6) + (targetRotation - (refWheelAngle % 360));
+    const circleEl = document.getElementById('refRouletteCircle');
+    if (circleEl) {
+        circleEl.style.transform = `rotate(${refWheelAngle}deg)`;
+    }
+
+    setTimeout(() => {
+        isRefSpinning = false;
+        if (btn) btn.disabled = false;
+        starsBalance = Number((starsBalance + chosen.prize).toFixed(1));
+        totalStarsWon += chosen.prize;
+        refInvitedCount = Math.max(0, refInvitedCount - 3);
+        try {
+            localStorage.setItem('xorys_ref_roulette_count', refInvitedCount.toString());
+        } catch (e) {}
+
+        updateBalanceUI();
+        updateRefRouletteUI();
+        if (chosen.prize > 0 && typeof sendGameEventToFeed === 'function') {
+            sendGameEventToFeed('win', chosen.prize, 'РУЛЕТКА FREE');
+        }
+        if (typeof addProfileActivity === 'function') {
+            addProfileActivity('Приз в Рулетке Free', `+${chosen.prize} ★`, 'fa-gift');
         }
 
-        function openRefRouletteGame() {
-            switchPage('refRoulettePage');
-            triggerHaptic('impact', 'medium');
-            initRefRouletteState();
-        }
+        showToast(`Выигрыш! Начислено +${chosen.prize} ★!`);
+        triggerHaptic('notification', 'success');
+        if (typeof playSound === 'function') playSound('win');
 
-        function updateRefRouletteUI() {
-            const statusText = document.getElementById('refSpinStatusText');
-            const btn = document.getElementById('refSpinMainBtn');
-            const inviteBtn = document.getElementById('refInviteBtn');
-            const lobbyBadge = document.getElementById('lobbyRefBadge');
+        const hubEl = document.getElementById('refHubText');
+        if (hubEl) hubEl.innerText = `${chosen.prize}⭐️`;
+    }, 4300);
+}
 
-            if (lobbyBadge) {
-                lobbyBadge.innerHTML = `<i class="fa-solid fa-user-group"></i> ${Math.min(3, refInvitedCount)} / 3 друзей`;
-            }
-
-            if (inviteBtn) {
-                inviteBtn.innerHTML = `<i class="fa-solid fa-user-plus" style="margin-right: 6px;"></i> ПРИГЛАСИТЬ ДРУЗЕЙ (${Math.min(3, refInvitedCount)}/3)`;
-            }
-
-            if (!statusText || !btn) return;
-
-            if (refInvitedCount >= 3) {
-                statusText.innerText = 'СТАТУС: ГОТОВО К ВРАЩЕНИЮ!';
-                btn.innerText = 'КРУТИТЬ БЕСПЛАТНО!';
-            } else {
-                statusText.innerText = `ПРИГЛАШЕНО ДРУЗЕЙ: ${refInvitedCount} / 3`;
-                btn.innerText = `КРУТИТЬ ЗА 0 ⭐️ (${refInvitedCount}/3)`;
-            }
-            document.getElementById('userStarsRefRoulette').innerText = formatStars(starsBalance);
-        }
-
-        function inviteFriendForRefRoulette() {
-            triggerHaptic('impact', 'medium');
-            if (refInvitedCount >= 3) {
-                showToast('Вы уже пригласили 3 друзей! Можно крутить.');
-                return;
-            }
-
-            const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${userId}`;
-            const text = encodeURIComponent('Залетай в XORYS и выигрывай бесплатные звезды ⭐!');
-            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${text}`;
-
-            if (tg && tg.openTelegramLink) {
-                tg.openTelegramLink(shareUrl);
-            } else if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(refLink).catch(() => {});
-                showToast('Реферальная ссылка скопирована!');
-            }
-        }
-
-        function trySpinRefRoulette() {
-            if (isRefSpinning) return;
-
-            if (refInvitedCount < 3) {
-                showToast(`Необходимо пригласить 3 друзей! Сейчас: ${refInvitedCount}/3`);
-                triggerHaptic('notification', 'error');
-                inviteFriendForRefRoulette();
-                return;
-            }
-
-            isRefSpinning = true;
-            const btn = document.getElementById('refSpinMainBtn');
-            btn.innerText = 'КРУТИТСЯ...';
-            btn.disabled = true;
-            triggerHaptic('impact', 'medium');
-
-            const sectors = [
-                { prize: 10, angle: 22.5 },
-                { prize: 1,  angle: 67.5 },
-                { prize: 5,  angle: 112.5 },
-                { prize: 2,  angle: 157.5 }
-            ];
-            const chosen = sectors[Math.floor(Math.random() * sectors.length)];
-            const targetRotation = (360 - chosen.angle) % 360;
-
-            refWheelAngle += (360 * 6) + (targetRotation - (refWheelAngle % 360));
-            document.getElementById('refRouletteCircle').style.transform = `rotate(${refWheelAngle}deg)`;
-
-            setTimeout(() => {
-                isRefSpinning = false;
-                btn.disabled = false;
-                starsBalance = Number((starsBalance + chosen.prize).toFixed(1));
-                totalStarsWon += chosen.prize;
-                refInvitedCount = Math.max(0, refInvitedCount - 3);
-                try {
-                    localStorage.setItem('xorys_ref_roulette_count', refInvitedCount.toString());
-                } catch (e) {}
-
-                updateBalanceUI();
-                updateRefRouletteUI();
-                if (chosen.prize > 0) {
-                    sendGameEventToFeed('win', chosen.prize, 'РУЛЕТКА FREE');
-                }
-                addProfileActivity('Приз в Рулетке Free', `+${chosen.prize} ★`, 'fa-gift');
-
-                showToast(`Выигрыш! Начислено +${chosen.prize} ★!`);
-                triggerHaptic('notification', 'success');
-                playSound('win');
-                
-                document.getElementById('refHubText').innerText = `${chosen.prize}⭐️`;
-            }, 4300);
-        }
 
    /* --- 7. ICE FISHING: HOLD & RELEASE (ЗАЖМИ И ОТПУСТИ, RTP ~84%) --- */
         let currentBetFishing = 10;
@@ -10058,7 +10090,7 @@ async function syncReferralFromServer() {
             renderCashbackTotal(serverCashback);
         }
 
-        const countNow = Number(data.referrals_count || 0);
+                const countNow = Number(data.referrals_count || 0);
         const lobbyBadge = document.getElementById('lobbyRefBadge');
         if (lobbyBadge) {
             lobbyBadge.innerHTML = `<i class="fa-solid fa-user-group"></i> ${countNow} / 3 друзей`;
@@ -10068,10 +10100,15 @@ async function syncReferralFromServer() {
         if (rouletteBadge) {
             rouletteBadge.innerText = `${countNow} / 3 друзей`;
         }
+
+        if (typeof setRefRouletteCount === 'function') {
+            setRefRouletteCount(countNow);
+        }
     } catch (err) {
         console.error('Referral sync error:', err);
     }
 }
+
 
 function getCurrentReferralLink() {
     const linkEl = document.getElementById('refLinkDisplay');
