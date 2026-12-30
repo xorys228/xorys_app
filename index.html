@@ -2674,22 +2674,42 @@
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.82);
 }
-@property --h{syntax:'<number>';inherits:true;initial-value:175}
-@property --xh{syntax:'<number>';inherits:true;initial-value:145}
+@property --xh{syntax:'<number>';inherits:true;initial-value:195}
+@property --xp{syntax:'<number>';inherits:true;initial-value:0}
 
 #upgradeView{
-    --xh:145;
-    --c:hsl(var(--xh) 90% 58%);
-    --c-soft:hsl(var(--xh) 90% 58% / .16);
-    --c-glow:hsl(var(--xh) 90% 55% / .42);
+    --xh:195;
+    --xp:0;
+    --c:hsl(var(--xh) 92% 58%);
+    --c-soft:hsl(var(--xh) 92% 58% / .16);
+    --c-glow:hsl(var(--xh) 92% 55% / .48);
+    position:relative;
     padding:4px 0 28px;
     color:#fff;
-    transition:--xh .45s ease;
+    transition:--xh .45s ease, --xp .45s ease;
 }
+#upgradeView > *{position:relative;z-index:1}
 #upgradeView *{box-sizing:border-box}
 
+/* Динамический задний градиент в зависимости от суммы ставки */
+#upgradeView::before{
+    content:"";
+    position:fixed;
+    inset:-40px;
+    z-index:0;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at 50% 28%,
+            hsl(var(--xh) 92% 56% / calc(.16 + var(--xp) * .20)) 0%,
+            hsl(calc(var(--xh) - 22) 88% 45% / calc(.07 + var(--xp) * .11)) 36%,
+            transparent 70%),
+        radial-gradient(ellipse 95% 48% at 50% 96%,
+            hsl(calc(var(--xh) + 10) 90% 50% / calc(.08 + var(--xp) * .16)) 0%,
+            transparent 70%);
+}
+
 #upgradeView button{
-    border:1px solid rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.10);
     color:#fff;
     font-weight:800;
     background:rgba(255,255,255,.05);
@@ -2699,7 +2719,7 @@
 #upgradeView button:active:not(:disabled){transform:scale(.96)}
 #upgradeView button:disabled{opacity:.5;cursor:not-allowed}
 #upgradeView button:focus-visible,
-#upgradeView input:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+#upgradeView input:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 
 /* Шапка */
 #upgradeView .xu-head{
@@ -2718,32 +2738,39 @@
 #upgradeView .xu-pill{
     padding:7px 13px;
     border-radius:10px;
-    background:linear-gradient(145deg,#0f172a,#070b14);
-    border:1px solid rgba(56,189,248,.28);
+    background:rgba(12,18,34,.55);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid hsl(var(--xh) 90% 62% / .32);
     font-size:12px;
     font-weight:800;
-    box-shadow:0 4px 12px rgba(0,0,0,.55);
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
 }
 
-/* Циферблат */
+/* Прозрачное колесо без тёмного фона */
 #upgradeView .xu-dial{
     position:relative;
     width:min(100%,292px);
     aspect-ratio:1;
     margin:14px auto 10px;
     border-radius:50%;
-    background:radial-gradient(circle at 50% 42%, rgba(16,24,42,.95) 0%, rgba(5,8,17,.98) 72%);
-    box-shadow:
-        0 18px 40px rgba(0,0,0,.78),
-        inset 0 0 0 1px rgba(255,255,255,.07),
-        inset 0 0 28px rgba(0,0,0,.85);
+    background:transparent;
+    box-shadow:none;
 }
 #upgradeView .xu-dial::before{
     content:"";
     position:absolute;
-    inset:9%;
+    inset:10.5%;
     border-radius:50%;
-    border:1px dashed rgba(255,255,255,.12);
+    border:1px dashed rgba(255,255,255,.16);
+    pointer-events:none;
+}
+#upgradeView .xu-dial::after{
+    content:"";
+    position:absolute;
+    inset:1%;
+    border-radius:50%;
+    border:1px solid hsl(var(--xh) 90% 65% / .16);
     pointer-events:none;
 }
 #upgradeView .xu-dial svg{
@@ -2755,16 +2782,16 @@
     overflow:visible;
 }
 #upgradeView .xu-glow{
-    filter:drop-shadow(0 0 12px var(--c-glow));
+    filter:drop-shadow(0 0 14px var(--c-glow));
 }
 #upgradeView .xu-track,
 #upgradeView .xu-win{
     fill:none;
-    stroke-width:18;
+    stroke-width:14;
     transform-origin:150px 150px;
 }
 #upgradeView .xu-track{
-    stroke:rgba(255,255,255,.07);
+    stroke:rgba(255,255,255,.08);
 }
 #upgradeView .xu-win{
     stroke:var(--c);
@@ -2772,10 +2799,10 @@
     transition:stroke-dasharray .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1);
 }
 
-/* Центр циферблата */
+/* Прозрачный центр колеса */
 #upgradeView .xu-core{
     position:absolute;
-    inset:18%;
+    inset:19%;
     z-index:2;
     border-radius:50%;
     display:flex;
@@ -2783,9 +2810,9 @@
     align-items:center;
     justify-content:center;
     gap:4px;
-    background:radial-gradient(circle at 50% 35%, hsl(var(--xh) 85% 50% / .16), rgba(7,11,20,.92) 74%);
-    border:1px solid rgba(255,255,255,.08);
-    box-shadow:inset 0 0 24px rgba(0,0,0,.75);
+    background:radial-gradient(circle, hsl(var(--xh) 90% 58% / .10) 0%, transparent 70%);
+    border:1px solid hsl(var(--xh) 90% 65% / .16);
+    box-shadow:none;
     transition:background .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
 #upgradeView .xu-chance{
@@ -2793,7 +2820,7 @@
     font-weight:800;
     line-height:1.05;
     font-variant-numeric:tabular-nums;
-    text-shadow:0 4px 16px rgba(0,0,0,.7);
+    text-shadow:0 2px 16px rgba(0,0,0,.55);
 }
 #upgradeView .xu-prize{
     font-size:15px;
@@ -2802,12 +2829,12 @@
     letter-spacing:.03em;
 }
 #upgradeView.is-win .xu-core{--xh:145}
-#upgradeView.is-lose .xu-core{--xh:350}
+#upgradeView.is-lose .xu-core{--xh:355}
 #upgradeView.is-win .xu-core,
 #upgradeView.is-lose .xu-core{
-    background:radial-gradient(circle at 50% 45%, hsl(var(--xh) 85% 45% / .38), rgba(7,11,20,.94) 76%);
-    border-color:hsl(var(--xh) 90% 60% / .65);
-    box-shadow:0 0 32px hsl(var(--xh) 90% 50% / .45), inset 0 0 24px hsl(var(--xh) 90% 45% / .25);
+    background:radial-gradient(circle, hsl(var(--xh) 90% 52% / .32) 0%, hsl(var(--xh) 90% 40% / .08) 72%, transparent 100%);
+    border-color:hsl(var(--xh) 92% 62% / .65);
+    box-shadow:0 0 34px hsl(var(--xh) 90% 55% / .42);
 }
 #upgradeView.is-win .xu-prize,
 #upgradeView.is-lose .xu-prize{
@@ -2815,7 +2842,7 @@
     font-size:22px;
 }
 
-/* Стрелка-указатель */
+/* Указатель на кольце */
 #upgradeView .xu-needle{
     position:absolute;
     inset:0;
@@ -2826,15 +2853,15 @@
 #upgradeView .xu-needle::after{
     content:"";
     position:absolute;
-    top:4.2%;
+    top:4.8%;
     left:50%;
-    width:20px;
-    height:20px;
+    width:18px;
+    height:18px;
     transform:translateX(-50%);
     border-radius:50%;
     background:#fff;
-    border:4px solid #090e1a;
-    box-shadow:0 0 0 2px rgba(255,255,255,.9), 0 0 18px 3px var(--c);
+    border:3px solid rgba(10,14,26,.85);
+    box-shadow:0 0 0 2px rgba(255,255,255,.9), 0 0 18px 4px var(--c);
 }
 
 #upgradeView .xu-status{
@@ -2843,10 +2870,10 @@
     font-weight:700;
     min-height:18px;
     margin:4px 0 10px;
-    color:rgba(255,255,255,.68);
+    color:rgba(255,255,255,.72);
 }
 
-/* Кнопки множителей */
+/* Кнопки множителей (полупрозрачные, чтобы просвечивал градиент) */
 #upgradeView .xu-mults{
     display:grid;
     grid-template-columns:repeat(5,1fr);
@@ -2856,13 +2883,15 @@
     padding:9px 2px;
     border-radius:12px;
     font-size:15px;
-    background:linear-gradient(160deg,rgba(16,24,42,.95),rgba(7,11,20,.98));
-    border:1px solid rgba(255,255,255,.08);
+    background:rgba(12,18,34,.56);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.09);
 }
 #upgradeView .xu-mults button[aria-pressed="true"]{
-    background:linear-gradient(160deg,var(--c-soft),rgba(11,17,32,.98));
+    background:linear-gradient(160deg,var(--c-soft),rgba(12,18,34,.68));
     border-color:var(--c);
-    box-shadow:0 6px 16px -4px var(--c-glow);
+    box-shadow:0 6px 18px -4px var(--c-glow);
     transform:translateY(-2px);
 }
 #upgradeView small{
@@ -2878,9 +2907,11 @@
     margin-top:11px;
     padding:14px;
     border-radius:16px;
-    background:linear-gradient(145deg,rgba(15,23,42,.94),rgba(6,9,17,.98));
-    border:1px solid rgba(255,255,255,.08);
-    box-shadow:0 10px 24px rgba(0,0,0,.55);
+    background:rgba(12,18,34,.56);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 10px 26px rgba(0,0,0,.38);
 }
 #upgradeView .xu-bet{
     display:flex;
@@ -2895,7 +2926,7 @@
     height:42px;
     border-radius:11px;
     font-size:21px;
-    background:rgba(255,255,255,.06);
+    background:rgba(255,255,255,.07);
 }
 #upgradeView input[type="range"]{
     -webkit-appearance:none;
@@ -2904,7 +2935,7 @@
     height:6px;
     margin:14px 0 10px;
     border-radius:9px;
-    background:linear-gradient(90deg,var(--c) var(--f,0%),rgba(255,255,255,.1) var(--f,0%));
+    background:linear-gradient(90deg,var(--c) var(--f,0%),rgba(255,255,255,.12) var(--f,0%));
 }
 #upgradeView input[type="range"]::-webkit-slider-thumb{
     -webkit-appearance:none;
@@ -2913,7 +2944,7 @@
     border-radius:7px;
     background:var(--c);
     border:3px solid #fff;
-    box-shadow:0 0 10px var(--c-glow);
+    box-shadow:0 0 12px var(--c-glow);
     transform:rotate(45deg);
     cursor:pointer;
 }
@@ -2930,7 +2961,7 @@
     display:flex;
     justify-content:space-between;
     font-size:11px;
-    color:rgba(255,255,255,.52);
+    color:rgba(255,255,255,.56);
 }
 #upgradeView .xu-pcts{
     display:grid;
@@ -2942,11 +2973,11 @@
     padding:8px 0;
     border-radius:9px;
     font-size:11.5px;
-    background:rgba(255,255,255,.04);
+    background:rgba(255,255,255,.05);
 }
 #upgradeView .xu-pcts button:hover:not(:disabled){
-    border-color:rgba(255,255,255,.22);
-    background:rgba(255,255,255,.09);
+    border-color:rgba(255,255,255,.24);
+    background:rgba(255,255,255,.10);
 }
 
 /* Главная кнопка */
@@ -2967,8 +2998,8 @@
     letter-spacing:.05em;
     text-transform:uppercase;
     color:#060911;
-    background:linear-gradient(135deg,var(--c),hsl(calc(var(--xh) + 16) 95% 68%));
-    box-shadow:0 8px 24px -4px var(--c-glow), inset 0 1px 0 rgba(255,255,255,.45);
+    background:linear-gradient(135deg,var(--c),hsl(calc(var(--xh) + 18) 95% 66%));
+    box-shadow:0 8px 26px -4px var(--c-glow), inset 0 1px 0 rgba(255,255,255,.45);
 }
 #upgradeView .xu-cta:active:not(:disabled){
     transform:translateY(2px) scale(.99);
@@ -2997,18 +3028,20 @@
     align-items:center;
     padding:10px 14px;
     border-radius:12px;
-    background:linear-gradient(135deg,rgba(15,23,42,.85),rgba(7,11,20,.95));
-    border:1px solid rgba(255,255,255,.07);
-    border-left:3px solid rgba(255,255,255,.18);
+    background:rgba(12,18,34,.55);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.08);
+    border-left:3px solid rgba(255,255,255,.20);
 }
-#upgradeView li small{margin:0;font-size:12px;color:rgba(255,255,255,.78)}
+#upgradeView li small{margin:0;font-size:12px;color:rgba(255,255,255,.80)}
 #upgradeView li strong{font-size:13px}
 #upgradeView li.is-win{border-left-color:#3dff9a}
 #upgradeView li.is-win strong{color:#3dff9a}
 #upgradeView li.is-lose{border-left-color:#ff4d6d}
 #upgradeView li.is-lose strong{color:#ff4d6d}
 
-/* Лобби-карточка и общие анимации апгрейдера */
+/* Лобби-карточка и общие анимации */
 .xu-arrows{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
 .xu-arrows path{animation:xuRise 1.2s ease-in-out infinite}
 .xu-arrows path:nth-child(2){animation-delay:.15s}
@@ -10553,13 +10586,15 @@ function showCashbackInfo() {
   const chance = () => Math.min(85, (100 / mult) * HOUSE_EDGE);
   const bet = () => Math.floor(Number(slider.value)) || 1;
 
-  function render() {
+    function render() {
     const b = bet(), c = chance();
-    // цвет круга зависит от ставки: зелёный → голубой → синий → фиолетовый → розовый (1…1000 ★)
-    root.style.setProperty("--xh", 145 + Math.min(1, Math.log10(b) / 3) * 185);
+    const max = Number(slider.max);
+    const t = Math.min(1, Math.log10(Math.max(1, b)) / Math.log10(Math.max(10, max)));
+    // цвет меняется от голубого (195°) → синий → фиолетовый → розовый → красный (358°)
+    root.style.setProperty("--xh", (195 + t * 163).toFixed(1));
+    root.style.setProperty("--xp", t.toFixed(3));
     $("upgradeSpins").textContent = stats.spins;
     $("upgradeBest").textContent = stats.best;
-    const max = Number(slider.max);
     slider.style.setProperty("--f", (max > 1 ? (b - 1) / (max - 1) * 100 : 0) + "%");
     $("upgradeArc").style.strokeDasharray = `${c} 100`;
     $("upgradeArc").style.transform = `rotate(${90 - c * 1.8}deg)`;
