@@ -6323,9 +6323,14 @@ img.xorys-game-pointer {
                 <span>ОТЗЫВЫ И ЛОГИ</span>
             </div>
         </div>
-        <button class="btn-return" style="width: auto; margin-top: 0; padding: 7px 12px;" onclick="loadReviewsData(activeReviewCategory)">
-            <i class="fa-solid fa-rotate-right"></i> ОБНОВИТЬ
-        </button>
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <button type="button" class="card-action-btn" style="padding: 7px 11px; font-size: 9.5px;" onclick="openAddReviewModal()">
+                <i class="fa-solid fa-plus" style="margin-right: 4px;"></i> ДОБАВИТЬ ОТЗЫВ
+            </button>
+            <button class="btn-return" style="width: auto; margin-top: 0; padding: 7px 10px;" onclick="loadReviewsData(activeReviewCategory)" title="Обновить отзывы">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+        </div>
     </div>
 
         <!-- БАННЕР РАЗДЕЛА «ОТЗЫВЫ» -->
@@ -6366,6 +6371,45 @@ img.xorys-game-pointer {
     </div>
 
     <button class="btn-return" onclick="closeSubGame('casino')"><i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ</button>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ ОТЗЫВ -->
+<div id="addReviewModal" class="market-modal-backdrop" onclick="closeAddReviewModal(event)">
+    <div class="market-modal-card" onclick="event.stopPropagation()">
+        <div class="modal-top-row">
+            <div class="modal-title-group">
+                <span>КАНАЛ ОТЗЫВОВ XORYS</span>
+                <h2>ОСТАВИТЬ ОТЗЫВ</h2>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="closeAddReviewModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div style="font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 6px;">Категория</div>
+        <div id="addReviewCatRow" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;">
+            <button type="button" class="review-tab-btn active" data-rcat="games" onclick="selectAddReviewCat('games', this)">ИГРЫ</button>
+            <button type="button" class="review-tab-btn" data-rcat="premium" onclick="selectAddReviewCat('premium', this)">ТГ ПРЕМ</button>
+            <button type="button" class="review-tab-btn" data-rcat="stars" onclick="selectAddReviewCat('stars', this)">ЗВЁЗДЫ</button>
+            <button type="button" class="review-tab-btn" data-rcat="numbers" onclick="selectAddReviewCat('numbers', this)">НОМЕРА</button>
+        </div>
+
+        <div style="font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 6px;">Оценка</div>
+        <div id="addReviewRatingRow" style="display: flex; gap: 6px; margin-bottom: 12px;">
+            <button type="button" class="chip" data-stars="1" onclick="selectAddReviewRating(1)">1 ★</button>
+            <button type="button" class="chip" data-stars="2" onclick="selectAddReviewRating(2)">2 ★</button>
+            <button type="button" class="chip" data-stars="3" onclick="selectAddReviewRating(3)">3 ★</button>
+            <button type="button" class="chip" data-stars="4" onclick="selectAddReviewRating(4)">4 ★</button>
+            <button type="button" class="chip active-chip" data-stars="5" onclick="selectAddReviewRating(5)">5 ★</button>
+        </div>
+
+        <div style="font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 6px;">Ваш отзыв</div>
+        <textarea id="addReviewTextarea" maxlength="500" rows="4" placeholder="Напишите впечатление о сервисе или выигрыше..." style="width: 100%; background: #050811; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; color: #ffffff; padding: 10px 12px; font-size: 12px; font-weight: 700; resize: none; outline: none; margin-bottom: 12px;"></textarea>
+
+        <button type="button" class="modal-buy-btn" id="submitReviewBtn" onclick="submitNewReview()">
+            <i class="fa-solid fa-paper-plane" style="margin-right: 6px;"></i> ОТПРАВИТЬ В КАНАЛ
+        </button>
+    </div>
 </div>
 
 <!-- МЕНЮ ПОПОЛНЕНИЯ И ВЫВОДА ЗВЁЗД -->
@@ -9824,6 +9868,102 @@ async function loadReviewsData(category = 'all') {
         console.error('Ошибка загрузки /api/reviews:', err);
         if (container) {
             container.innerHTML = `<div class="xorys-order-meta" style="text-align: center; padding: 18px;">Не удалось загрузить отзывы. Проверьте соединение с сервером.</div>`;
+        }
+    }
+}
+
+let newReviewCategory = 'games';
+let newReviewRating = 5;
+
+function openAddReviewModal() {
+    const modal = document.getElementById('addReviewModal');
+    if (!modal) return;
+    const presetCat = (activeReviewCategory && activeReviewCategory !== 'all') ? activeReviewCategory : 'games';
+    selectAddReviewCat(presetCat);
+    selectAddReviewRating(5);
+    const input = document.getElementById('addReviewTextarea');
+    if (input) input.value = '';
+    modal.classList.add('open');
+    if (typeof triggerHaptic === 'function') triggerHaptic('impact', 'medium');
+}
+
+function closeAddReviewModal(event) {
+    const modal = document.getElementById('addReviewModal');
+    if (!modal) return;
+    if (event && event.target !== modal) return;
+    modal.classList.remove('open');
+}
+
+function selectAddReviewCat(cat, btnEl) {
+    newReviewCategory = cat || 'games';
+    document.querySelectorAll('#addReviewCatRow [data-rcat]').forEach(btn => {
+        btn.classList.toggle('active', btn === btnEl || btn.dataset.rcat === newReviewCategory);
+    });
+}
+
+function selectAddReviewRating(stars) {
+    newReviewRating = Math.max(1, Math.min(5, Number(stars) || 5));
+    document.querySelectorAll('#addReviewRatingRow [data-stars]').forEach(btn => {
+        btn.classList.toggle('active-chip', Number(btn.dataset.stars) === newReviewRating);
+    });
+}
+
+async function submitNewReview() {
+    const input = document.getElementById('addReviewTextarea');
+    const btn = document.getElementById('submitReviewBtn');
+    const comment = (input ? input.value : '').trim();
+
+    if (comment.length < 3) {
+        if (typeof showToast === 'function') showToast('Напишите минимум 3 символа');
+        if (typeof triggerHaptic === 'function') triggerHaptic('notification', 'error');
+        return;
+    }
+
+    const activeTgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const uid = activeTgUser?.id || (typeof userId !== 'undefined' ? userId : 0);
+    const uname = activeTgUser?.username || '';
+    const fname = [activeTgUser?.first_name, activeTgUser?.last_name].filter(Boolean).join(' ') || '';
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = 'ОТПРАВКА...';
+    }
+
+    try {
+        const res = await fetch(`${REVIEWS_API_BASE}/api/reviews`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: uid,
+                username: uname,
+                first_name: fname,
+                category: newReviewCategory,
+                rating: newReviewRating,
+                comment: comment
+            })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+            if (typeof showToast === 'function') showToast(data.error || 'Не удалось отправить отзыв');
+            if (typeof triggerHaptic === 'function') triggerHaptic('notification', 'error');
+            return;
+        }
+
+        closeAddReviewModal();
+        if (typeof playSound === 'function') playSound('win');
+        if (typeof triggerHaptic === 'function') triggerHaptic('notification', 'success');
+        if (typeof showToast === 'function') {
+            showToast(data.sent_to_tg ? 'Отзыв добавлен в ТГ-канал!' : 'Отзыв сохранён в ленте!');
+        }
+        await loadReviewsData(activeReviewCategory);
+    } catch (err) {
+        console.error('Ошибка отправки отзыва:', err);
+        if (typeof showToast === 'function') showToast('Нет связи с сервером');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane" style="margin-right: 6px;"></i> ОТПРАВИТЬ В КАНАЛ';
         }
     }
 }
