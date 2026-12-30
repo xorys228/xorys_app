@@ -150,17 +150,6 @@
         0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
         50% { transform: translateY(-6px) rotate(1.5deg); }
     }
-     @keyframes sideBlueShift {
-        0% {
-            background-position: 50% 0%, 50% 100%;
-        }
-        50% {
-            background-position: 56% 12%, 44% 88%;
-        }
-        100% {
-            background-position: 50% 0%, 50% 100%;
-        }
-    }
 
     /* ЧЁРНЫЙ ФОН + ПЕРЕЛИВАЮЩИЙСЯ СИНИЙ ГРАДИЕНТ ПО БОКАМ */
     body {
@@ -1776,7 +1765,8 @@
 .xorys-badge--issued { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
 .xorys-badge--pending { background: rgba(234, 179, 8, 0.18); color: #facc15; }
 .xorys-badge--failed { background: rgba(239, 68, 68, 0.18); color: #f87171; }
-     <style>
+ </style>
+ <style>
   .game-icons-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -2685,52 +2675,63 @@
     color: rgba(255, 255, 255, 0.82);
 }
 @property --h{syntax:'<number>';inherits:true;initial-value:175}
-#upgradeView{--h:175;--c:hsl(var(--h) 62% 46%);--d:hsl(var(--h) 60% 22%);padding:6px 0 28px;color:#eef0f8;transition:--h .5s ease}
+@property --xh{syntax:'<number>';inherits:true;initial-value:145}
+#upgradeView{--xh:145;--c:hsl(var(--xh) 90% 58%);padding:6px 0 28px;color:#fff;transition:--xh .5s}
 #upgradeView *{box-sizing:border-box}
-#upgradeView .xu-head{display:flex;align-items:center;gap:12px}
-#upgradeView h2{margin:0;font-size:20px;font-weight:900}
-#upgradeView .xu-pill{padding:9px 14px;border-radius:14px;border:1px solid #ffffff14;background:#0b0d14;color:#fff;font-weight:800}
-#upgradeView .xu-panel{margin-top:14px;padding:14px;border-radius:26px;border:1px solid #ffffff12;background:radial-gradient(90% 70% at 50% 0%,hsl(var(--h) 60% 17%),transparent 75%),#07080d}
-#upgradeView .xu-dial{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto}
-#upgradeView .xu-dial svg{width:100%;height:100%;display:block}
-#upgradeView circle{fill:none;transform-origin:150px 150px}
-#upgradeView .xu-orbit{stroke:var(--c);stroke-width:2;stroke-dasharray:1 9;opacity:.5;animation:xuTurn 40s linear infinite}
-#upgradeView .xu-track{stroke:#141722;stroke-width:20}
-#upgradeView .xu-win{stroke:var(--c);stroke-width:20;filter:drop-shadow(0 0 9px var(--c));transition:stroke-dasharray .4s,transform .4s}
-#upgradeView .xu-inner{stroke:var(--d);stroke-width:1.5}
-#upgradeView .xu-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#upgradeView .xu-gem{width:58px;height:58px;animation:xuFloat 3s ease-in-out infinite;filter:drop-shadow(0 6px 14px var(--c))}
-#upgradeView .xu-chance{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px}
-#upgradeView small{display:block;font-size:11px;color:#858aa0;font-weight:700}
-#upgradeView .xu-needle{position:absolute;inset:0;transition:transform 2.6s cubic-bezier(.12,.75,.12,1)}
-#upgradeView .xu-needle::after{content:"";position:absolute;top:-2px;left:50%;width:14px;height:30px;margin-left:-7px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 0 6px #fff)}
-#upgradeView.is-win .xu-panel{box-shadow:inset 0 0 70px #0f8a5299;border-color:#24c57a}
-#upgradeView.is-lose .xu-panel{box-shadow:inset 0 0 70px #9b1d3f99;border-color:#c5355c}
-#upgradeView .xu-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-#upgradeView .xu-tile{padding:11px 14px;border-radius:16px;background:#0e1119;border:1px solid #ffffff0f;font-size:21px;font-weight:900}
-#upgradeView .xu-tile:last-child{border-color:var(--d);text-align:right}
-#upgradeView input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;margin:20px 0 8px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--f,0%),#161a25 var(--f,0%))}
-#upgradeView input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--c)}
-#upgradeView input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--c)}
-#upgradeView .xu-limits{display:flex;justify-content:space-between;font-size:11px;color:#6d7288}
-#upgradeView .xu-row{display:flex;gap:6px;margin-top:10px;padding:5px;border-radius:16px;background:#0b0d14}
-#upgradeView .xu-row button{flex:1;padding:11px 0;border:0;border-radius:12px;background:transparent;color:#aeb3c7;font-weight:800}
-#upgradeView .xu-row button[aria-pressed=true]{background:var(--d);color:#fff;box-shadow:inset 0 0 0 1px var(--c)}
-#upgradeView .xu-cta{position:relative;overflow:hidden;width:100%;margin-top:14px;padding:18px;border:0;border-radius:18px;color:#fff;font-size:17px;font-weight:900;background:linear-gradient(180deg,var(--c),var(--d));box-shadow:0 10px 26px -12px var(--c)}
-#upgradeView .xu-cta::after,.xu-entry .card-action-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff45 50%,transparent 60%);transform:translateX(-100%);animation:xuShine 3.5s infinite}
-#upgradeView button:disabled{opacity:.5}
+#upgradeView button{border:0;color:#fff;font-weight:900;background:#ffffff12}
+#upgradeView .xu-head{display:flex;align-items:center;justify-content:space-between}
+#upgradeView h2{margin:0;font-size:19px;font-weight:900}
+#upgradeView .xu-pill{padding:9px 14px;border-radius:12px;background:#ffffff12;font-weight:900}
+#upgradeView .xu-dial{position:relative;width:min(100%,310px);aspect-ratio:1;margin:18px auto 8px}
+#upgradeView .xu-dial svg{width:100%;height:100%;display:block;overflow:visible}
+#upgradeView .xu-glow{filter:drop-shadow(0 0 10px hsl(var(--xh) 90% 50%/.6))}
+#upgradeView .xu-track,#upgradeView .xu-win{fill:none;stroke-width:22;transform-origin:150px 150px}
+#upgradeView .xu-track{stroke:#ffffff17}
+#upgradeView .xu-win{stroke:var(--c);transition:stroke-dasharray .5s,transform .5s}
+#upgradeView .xu-core{position:absolute;inset:14%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,hsl(var(--xh) 80% 50%/.22),transparent)}
+#upgradeView .xu-chance{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums}
+#upgradeView .xu-prize{font-size:18px;font-weight:900;color:var(--c)}
+#upgradeView .xu-needle{position:absolute;inset:0;pointer-events:none;transition:transform 2.6s cubic-bezier(.12,.75,.12,1)}
+#upgradeView .xu-needle::after{content:"";position:absolute;top:4.7%;left:46%;width:8%;height:8%;border-radius:50%;background:#fff;border:5px solid #14121f;box-shadow:0 0 0 3px #fff,0 0 18px 4px var(--c)}
+#upgradeView.is-win .xu-core{--xh:145}
+#upgradeView.is-lose .xu-core{--xh:350}
+#upgradeView.is-win .xu-core,#upgradeView.is-lose .xu-core{background:hsl(var(--xh) 80% 30%);box-shadow:0 0 36px hsl(var(--xh) 90% 55%)}
+#upgradeView.is-win .xu-prize,#upgradeView.is-lose .xu-prize{color:#fff;font-size:28px}
+#upgradeView .xu-status{text-align:center;font-size:13px;min-height:18px;color:#ffffff90}
+#upgradeView .xu-mults{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#upgradeView .xu-mults button{padding:10px 0;border-radius:14px;font-size:17px;border-bottom:4px solid #ffffff1f}
+#upgradeView .xu-mults button[aria-pressed=true]{background:hsl(var(--xh) 90% 58%/.22);border-bottom-color:var(--c);transform:translateY(-4px)}
+#upgradeView small{display:block;font-size:11px;font-weight:700;color:#ffffff80}
+#upgradeView .xu-box{margin-top:12px;padding:12px;border-radius:20px;background:#ffffff0a}
+#upgradeView .xu-bet{display:flex;align-items:center;justify-content:space-between;text-align:center;font-size:30px;font-weight:900}
+#upgradeView .xu-bet button{width:46px;height:46px;border-radius:14px;font-size:24px}
+#upgradeView input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:14px 0 12px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--f,0%),#ffffff18 var(--f,0%))}
+#upgradeView input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:7px;background:var(--c);border:4px solid #fff;transform:rotate(45deg)}
+#upgradeView input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:4px;background:var(--c);border:4px solid #fff}
+#upgradeView .xu-limits,#upgradeView .xu-stats{display:flex;justify-content:space-between;font-size:11px;color:#ffffff70}
+#upgradeView .xu-pcts{display:flex;gap:6px;margin-top:8px}
+#upgradeView .xu-pcts button{flex:1;padding:8px 0;border-radius:10px;font-size:12px}
+#upgradeView .xu-cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:16px;border-radius:18px;font-size:20px;color:#0d0b16;background:var(--c);box-shadow:0 6px 0 hsl(var(--xh) 80% 30%)}
+#upgradeView .xu-cta:active{transform:translateY(4px);box-shadow:0 2px 0 hsl(var(--xh) 80% 30%)}
+#upgradeView .xu-cta .xu-arrows{stroke:#0d0b16}
+#upgradeView .xu-stats{margin-top:20px;font-size:13px}
+#upgradeView button:disabled{opacity:.55}
 #upgradeView button:focus-visible,#upgradeView input:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#upgradeView .xu-status{text-align:center;font-size:14px;min-height:20px}
-#upgradeView ul{list-style:none;margin:0;padding:0}
-#upgradeView li{display:flex;justify-content:space-between;padding:11px 14px;margin-top:6px;border-radius:14px;background:#0b0d14;font-size:13px;border-left:3px solid #24c57a}
-#upgradeView li.is-lose{border-color:#c5355c}
-#upgradeView li.is-win strong{color:#35d98c}
-#upgradeView li.is-lose strong{color:#e85a7e}
-.xu-entry .card-action-btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#8b4dff,#5522c9)}
+#upgradeView ul{list-style:none;margin:8px 0 0;padding:0}
+#upgradeView li{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin-top:6px;border-radius:12px;background:#ffffff0a}
+#upgradeView li.is-win strong{color:#3dff9a}
+#upgradeView li.is-lose strong{color:#ff4d6d}
+.xu-arrows{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.xu-arrows path{animation:xuRise 1.2s ease-in-out infinite}
+.xu-arrows path:nth-child(2){animation-delay:.15s}
+.xu-arrows path:nth-child(1){animation-delay:.3s}
+.xu-entry .card-action-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff55 50%,transparent 60%);transform:translateX(-100%);animation:xuShine 3s infinite}
+#upgradeView .xu-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff66 50%,transparent 60%);transform:translateX(-100%);animation:xuShine 3s infinite}
+.xu-entry .card-action-btn{position:relative;overflow:hidden;background:linear-gradient(90deg,#ff2d95,#ff7a00)}
 .xu-entry .game-visual-left{justify-content:center}
-.xu-entry svg{width:80px;height:80px;overflow:visible}
-.xu-entry .xu-spin{transform-origin:40px 40px;animation:xuTurn 6s linear infinite}
-.xu-entry .xu-bob{animation:xuFloat 1.8s ease-in-out infinite}
+.xu-entry .game-visual-left svg{width:80px;height:80px;overflow:visible}
+.xu-entry .xu-spin{transform-origin:40px 40px;animation:xuTurn 2.5s linear infinite}
+@keyframes xuRise{0%,100%{opacity:.35;transform:translateY(2px)}50%{opacity:1;transform:translateY(-3px)}}
 @keyframes xuTurn{to{transform:rotate(360deg)}}
 @keyframes xuFloat{50%{transform:translateY(-6px)}}
 @keyframes xuShine{60%,100%{transform:translateX(100%)}}
@@ -2854,9 +2855,9 @@
 <div class="game-card-row xu-entry" onclick="switchPage('upgradePage')">
     <div class="game-visual-left">
         <svg viewBox="0 0 80 80" aria-hidden="true">
-            <circle cx="40" cy="40" r="34" fill="none" stroke="#2a1b52" stroke-width="7"/>
-            <circle class="xu-spin" cx="40" cy="40" r="34" fill="none" stroke="#9d6bff" stroke-width="7" stroke-linecap="round" stroke-dasharray="70 144"/>
-            <g class="xu-bob"><path d="M40 18 58 40H47v18H33V40H22Z" fill="#c9a8ff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+            <circle cx="40" cy="40" r="35" fill="#3a0ca3" stroke="#5a25c9" stroke-width="7"/>
+            <circle class="xu-spin" cx="40" cy="40" r="35" fill="none" stroke="#3dffb0" stroke-width="7" stroke-linecap="round" stroke-dasharray="80 140"/>
+            <g class="xu-arrows" style="stroke:#ffe600;stroke-width:4;fill:none" transform="translate(16 16) scale(1.5)"><path d="M8 13l8-7 8 7"/><path d="M8 21l8-7 8 7"/><path d="M8 29l8-7 8 7"/></g>
         </svg>
     </div>
     <div class="game-info-right">
@@ -4283,27 +4284,26 @@ img.xorys-game-pointer {
 <div id="upgradePage" class="page">
 <section id="upgradeView" class="x-upgrade" aria-label="Апгрейдер XORYS">
   <div class="xu-head"><button type="button" class="xu-pill" onclick="switchPage('casino')" aria-label="Назад">←</button>
-    <h2 style="flex:1">Апгрейдер</h2><span class="xu-pill">★ <span id="userStarsUpgrade">0</span></span></div>
-  <div class="xu-panel">
-    <div class="xu-dial">
-      <svg viewBox="0 0 300 300" aria-hidden="true">
-        <circle class="xu-orbit" cx="150" cy="150" r="145"/><circle class="xu-track" cx="150" cy="150" r="124"/>
-        <circle id="upgradeArc" class="xu-win" cx="150" cy="150" r="124" pathLength="100"/><circle class="xu-inner" cx="150" cy="150" r="100"/>
-      </svg>
-      <div class="xu-core">
-        <svg class="xu-gem" style="width:58px;height:58px" viewBox="0 0 60 60" aria-hidden="true"><path d="M15 6h30l12 17-27 32L3 23Z" style="fill:var(--c)"/><path d="M15 6 22 23 30 6l8 17 7-17M3 23h54M22 23l8 32 8-32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/></svg>
-        <div id="upgradeChanceText" class="xu-chance"></div><small>ШАНС</small>
-      </div>
-      <div id="upgradePointer" class="xu-needle"></div>
-    </div>
-    <div class="xu-pair"><div class="xu-tile"><small>СТАВКА</small>★ <span id="upgradeBetText"></span></div><div class="xu-tile"><small>ВЫИГРЫШ</small>★ <span id="upgradeTargetText"></span></div></div>
+    <h2>Апгрейдер</h2><span class="xu-pill">★ <span id="userStarsUpgrade">0</span></span></div>
+  <div class="xu-dial">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <g class="xu-glow"><g><circle class="xu-track" cx="150" cy="150" r="124"/><circle id="upgradeArc" class="xu-win" cx="150" cy="150" r="124" pathLength="100"/></g></g>
+    </svg>
+    <div class="xu-core"><div id="upgradeChanceText" class="xu-chance"></div><div id="upgradeTargetText" class="xu-prize"></div></div>
+    <div id="upgradePointer" class="xu-needle"></div>
   </div>
-  <input id="betSliderUpgrade" type="range" min="1" max="10" step="1" value="1" aria-label="Ставка">
-  <div class="xu-limits"><span>1</span><span id="maxSliderUpgrade">10</span></div>
-  <div class="xu-row"><button type="button" data-pct="0.1">10%</button><button type="button" data-pct="0.25">25%</button><button type="button" data-pct="0.5">50%</button><button type="button" data-pct="0.75">75%</button></div>
-  <div class="xu-row" role="group" aria-label="Множитель"><button type="button" data-mult="1.3" aria-pressed="false">1.3x</button><button type="button" data-mult="2" aria-pressed="true">2x</button><button type="button" data-mult="3" aria-pressed="false">3x</button><button type="button" data-mult="5" aria-pressed="false">5x</button><button type="button" data-mult="10" aria-pressed="false">10x</button></div>
-  <button id="upgradeSpinBtn" type="button" class="xu-cta">АПГРЕЙД</button>
   <p id="upgradeStatus" class="xu-status" aria-live="polite">Выберите ставку и множитель</p>
+  <div class="xu-mults" role="group" aria-label="Множитель"><button type="button" data-mult="1.3" aria-pressed="false">×1.3<small>70,8%</small></button><button type="button" data-mult="2" aria-pressed="true">×2<small>46%</small></button><button type="button" data-mult="3" aria-pressed="false">×3<small>30,7%</small></button><button type="button" data-mult="5" aria-pressed="false">×5<small>18,4%</small></button><button type="button" data-mult="10" aria-pressed="false">×10<small>9,2%</small></button></div>
+  <div class="xu-box">
+    <div class="xu-bet"><button type="button" data-step="-1" aria-label="Уменьшить ставку">−</button>
+      <div><small>Ставка</small>★ <span id="upgradeBetText"></span></div>
+      <button type="button" data-step="1" aria-label="Увеличить ставку">+</button></div>
+    <input id="betSliderUpgrade" type="range" min="1" max="10" step="1" value="1" aria-label="Ставка">
+    <div class="xu-limits"><span>1</span><span id="maxSliderUpgrade">10</span></div>
+    <div class="xu-pcts"><button type="button" data-pct="0.1">10%</button><button type="button" data-pct="0.25">25%</button><button type="button" data-pct="0.5">50%</button><button type="button" data-pct="0.75">75%</button></div>
+  </div>
+  <button id="upgradeSpinBtn" type="button" class="xu-cta"><svg class="xu-arrows" viewBox="0 0 32 34" aria-hidden="true"><path d="M8 13l8-7 8 7"/><path d="M8 21l8-7 8 7"/><path d="M8 29l8-7 8 7"/></svg>Апгрейд</button>
+  <div class="xu-stats"><span>Прокрутов: <b id="upgradeSpins">0</b></span><span>Топ выигрыш: <b id="upgradeBest">0</b> ★</span></div>
   <ul id="upgradeHistory" aria-label="История апгрейдов"></ul>
 </section>
 </div>
@@ -6154,7 +6154,7 @@ img.xorys-game-pointer {
         }
 
         const BOT_USERNAME = 'xorysbot';
-        const API_BASE = 'https://factor-del-tackle-badly.trycloudflare.com';
+        const API_BASE = (window.location.origin && /^https?:\/\//.test(window.location.origin)) ? window.location.origin.replace(/\/+$/, '') : 'https://designed-authorized-training-saint.trycloudflare.com';
 
         /* --- АНИМАЦИЯ ПЕЧАТНОГО ТЕКСТА В БАННЕРАХ --- */
         function initBannerTypewriter(elementId, phrases) {
@@ -6772,9 +6772,9 @@ async function renderLeaderboard() {
             { name: 'Казахстан', code: '+77', code2: 'kz', stars: 199, usd: '$2,50', sample: '+7 707 491-82-30' },
             { name: 'Украина', code: '+380', code2: 'ua', stars: 235, usd: '$4,00', sample: '+380 93 741-52-89' },
             { name: 'Бангладеш', code: '+880', code2: 'bd', stars: 120, usd: '$1,99', sample: '+880 1712-948210' },
-            { name: 'Иран', code: '+97', code2: 'ir', stars: 75, usd: '$0,99', sample: '+98 912 483-9102' },
+            { name: 'Иран', code: '+98', code2: 'ir', stars: 75, usd: '$0,99', sample: '+98 912 483-9102' },
             { name: 'США', code: '+1', code2: 'us', stars: 50, usd: '$0,99', sample: '+1 (415) 890-4312' },
-            { name: 'Колумбия', code: '+56', code2: 'co', stars: 50, usd: '$0,99', sample: '+57 310 492-8173' },
+            { name: 'Колумбия', code: '+57', code2: 'co', stars: 50, usd: '$0,99', sample: '+57 310 492-8173' },
             { name: 'Бразилия', code: '+55', code2: 'br', stars: 50, usd: '$0,99', sample: '+55 11 98421-3390' },
             { name: 'Канада', code: '+1', code2: 'ca', stars: 50, usd: '$0,99', sample: '+1 (647) 529-1840' },
             { name: 'Индия', code: '+91', code2: 'in', stars: 50, usd: '$0,99', sample: '+91 98201 47293' },
@@ -7130,12 +7130,11 @@ function executeCountryPurchase() {
         ? window.Telegram.WebApp.initDataUnsafe.user 
         : null;
 
-    const userId = tgUser ? tgUser.id : 123456789;
-    const username = tgUser ? (tgUser.username || tgUser.first_name || "NoUsername") : "TestUser";
+    const userId = tgUser?.id || 0;
+    const username = tgUser ? (tgUser.username || tgUser.first_name || "NoUsername") : "User";
 
  // Отправляем запрос на наш бэкенд для записи в базу данных
     fetch(`${API_BASE}/api/buy`, {
-        
         method: 'POST',
         headers: { 
             'Content-Type': 'application/json',
@@ -7143,6 +7142,7 @@ function executeCountryPurchase() {
         body: JSON.stringify({
             user_id: userId,
             username: username,
+            item_id: `num_${item.code2}`,
             item_name: `Номер ${item.name} (${item.code})`,
             price: item.stars
         })
@@ -7484,7 +7484,7 @@ function openMarketModal(categoryName) {
 
             try {
                 // СЮДА ВСТАВЬТЕ ВАШ URL API БОТА (например, ваш сервер или вебхук)
-              const API_URL = `${API_BASE}/api/pay_stars`;
+              const API_URL = `${API_BASE}/api/create-invoice`;
 
                const response = await fetch(API_URL, {
         method: 'POST',
@@ -7503,8 +7503,9 @@ function openMarketModal(categoryName) {
                 payBtn.innerHTML = '<i class="fa-solid fa-star" style="margin-right: 6px;"></i> ОПЛАТИТЬ TELEGRAM STARS';
 
                 // Проверяем, прислал ли сервер инвойс для нативной оплаты в Telegram
-                if (data.invoice_url && tg && typeof tg.openInvoice === 'function') {
-                    tg.openInvoice(data.invoice_url, function(status) {
+                const invoiceUrl = data.invoice_link || data.invoice_url;
+                if (invoiceUrl && tg && typeof tg.openInvoice === 'function') {
+                    tg.openInvoice(invoiceUrl, function(status) {
                         if (status === 'paid') {
                             // Звёзды начисляются СТРОГО после успешной оплаты через Telegram Stars!
                             starsBalance = Number((starsBalance + amount).toFixed(1));
@@ -7605,28 +7606,6 @@ function openMarketModal(categoryName) {
             addProfileActivity('Ежедневный бонус за вход', '+1 ★', 'fa-calendar-check');
             showToast('Начислена +1 ★ за ежедневный вход!');
             triggerHaptic('notification', 'success');
-        }
-
-        function copyReferralLink() {
-            const link = document.getElementById('refLinkDisplay').innerText;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(link).catch(() => {});
-            }
-            showToast('Реферальная ссылка скопирована!');
-            triggerHaptic('impact', 'light');
-        }
-
-        function inviteFriendTelegram() {
-            const link = document.getElementById('refLinkDisplay').innerText;
-            const text = encodeURIComponent('Залетай в XORYS! Играй на Telegram Stars и забирай бонусы ⭐');
-            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${text}`;
-            triggerHaptic('impact', 'medium');
-
-            if (tg && tg.openTelegramLink) {
-                tg.openTelegramLink(shareUrl);
-            } else {
-                copyReferralLink();
-            }
         }
 
         function claimReferralBonus() {
@@ -8394,7 +8373,7 @@ function handleRocketClick() {
                 btn.disabled = false;
 
                 if (isWin) {
-                    const winSum = Math.floor(currentBetCoinflip * 2.0);
+                    const winSum = Math.floor(betForCoin * 2.0);
                     starsBalance = Number((starsBalance + winSum).toFixed(1));
                     totalStarsWon += winSum;
                     updateBalanceUI();
@@ -9163,9 +9142,9 @@ function renderStyledLiveFeed(containerId, item) {
     const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
         ? window.Telegram.WebApp.initDataUnsafe.user
         : null;
-    const userId = tgUser ? tgUser.id : 123456789;
+    const userId = tgUser ? tgUser.id : 0;
+    if (!userId) return;
 
-       
 fetch(`${API_BASE}/api/user_purchases`, {
     method: 'POST',
     headers: { 
@@ -9528,7 +9507,8 @@ function escapeHtml(str) {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 function getCurrentPlayerIdentity() {
@@ -9700,15 +9680,7 @@ async function loadLiveFeed() {
   if (window.location.origin && window.location.origin.startsWith('http')) {
     return window.location.origin.replace(/\/+$/, '');
   }
-  return 'https://lock-somerset-tired-mature.trycloudflare.com';
-}
-
-try {
-  const prevScrollLeft = box.scrollLeft;
-  box.innerHTML = items.slice(0, 4).map(renderLiveFeedRow).join('');
-  box.scrollLeft = prevScrollLeft;
-} catch (err) {
-  console.error('Live feed error:', err);
+  return 'https://designed-authorized-training-saint.trycloudflare.com';
 }
 
 async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
@@ -10254,7 +10226,7 @@ function updateProfileCashbackUI(addedAmount = 0) {
 
 function openMarketFromCashback() {
     if (typeof switchPage === 'function') {
-        switchPage('marketPage');
+        switchPage('market');
     }
 }
 
@@ -10276,8 +10248,10 @@ function showCashbackInfo() {
   const slider = $("betSliderUpgrade"), spinBtn = $("upgradeSpinBtn"), statusEl = $("upgradeStatus"), pointer = $("upgradePointer");
   const HOUSE_EDGE = 0.92; // 8% маржа платформы
   const HISTORY_KEY = "xorys_upgrade_history_v2";
+  let stats = { spins: 0, best: 0 };
+  try { stats = { ...stats, ...JSON.parse(localStorage.getItem("xorys_upgrade_stats")) }; } catch {}
   let mult = 2, spinning = false, deg = 0, history = [];
-  try { history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch {}
+  try { const saved = JSON.parse(localStorage.getItem(HISTORY_KEY)); if (Array.isArray(saved)) history = saved.filter(Boolean); } catch {}
 
   const round = (n) => Number(n.toFixed(1));
   const chance = () => Math.min(85, (100 / mult) * HOUSE_EDGE);
@@ -10285,21 +10259,28 @@ function showCashbackInfo() {
 
   function render() {
     const b = bet(), c = chance();
-    // плавный цвет: бирюза → синий → фиолет → бордо → золото (по логарифму ставки)
-    root.style.setProperty("--h", 175 + Math.min(1, Math.log(b) / Math.log(2000)) * 225);
+    // цвет круга зависит от ставки: зелёный → голубой → синий → фиолетовый → розовый (1…1000 ★)
+    root.style.setProperty("--xh", 145 + Math.min(1, Math.log10(b) / 3) * 185);
+    $("upgradeSpins").textContent = stats.spins;
+    $("upgradeBest").textContent = stats.best;
     const max = Number(slider.max);
     slider.style.setProperty("--f", (max > 1 ? (b - 1) / (max - 1) * 100 : 0) + "%");
     $("upgradeArc").style.strokeDasharray = `${c} 100`;
     $("upgradeArc").style.transform = `rotate(${90 - c * 1.8}deg)`;
     $("upgradeChanceText").textContent = c.toFixed(1).replace(".", ",") + "%";
     $("upgradeBetText").textContent = b;
-    $("upgradeTargetText").textContent = round(b * mult);
+    $("upgradeTargetText").textContent = `+${round(b * mult)} ★`;
     $("upgradeHistory").innerHTML = history.map((h) =>
-      `<li class="${h.won ? "is-win" : "is-lose"}"><span>${h.label}</span><strong>${h.delta}</strong></li>`).join("");
+      `<li class="${h.won ? "is-win" : "is-lose"}"><small>${h.label}</small><strong>${h.delta}</strong></li>`).join("");
   }
   const reset = () => { root.classList.remove("is-win", "is-lose"); render(); };
 
   slider.addEventListener("input", reset);
+  root.querySelectorAll("[data-step]").forEach((btn) => btn.addEventListener("click", () => {
+    if (spinning) return;
+    slider.value = bet() + Number(btn.dataset.step);
+    reset();
+  }));
   root.querySelectorAll("[data-pct]").forEach((btn) => btn.addEventListener("click", () => {
     if (spinning) return;
     slider.value = Math.max(1, Math.floor(starsBalance * Number(btn.dataset.pct)));
@@ -10319,6 +10300,7 @@ function showCashbackInfo() {
     reset();
     spinning = slider.disabled = spinBtn.disabled = true;
     starsBalance = round(starsBalance - b);
+    totalGamesPlayed += 1;
     updateBalanceUI();
 
     const roll = Math.random() * 100;
@@ -10330,16 +10312,29 @@ function showCashbackInfo() {
     statusEl.textContent = "Идёт апгрейд...";
 
     setTimeout(() => {
-      if (won) { starsBalance = round(starsBalance + payout); updateBalanceUI(); }
+      if (won) {
+        starsBalance = round(starsBalance + payout);
+        totalStarsWon = round(totalStarsWon + payout);
+        updateBalanceUI();
+      }
+      sendGameEventToFeed(won ? "win" : "loss", won ? payout : b, "АПГРЕЙД");
       root.classList.add(won ? "is-win" : "is-lose");
       statusEl.textContent = won ? `Успех! +${payout} ★` : `Мимо. Сгорело ${b} ★`;
       history = [{ won, label: `${b} ★ → ${m}x`, delta: won ? `+${payout} ★` : `-${b} ★` }, ...history].slice(0, 5);
       try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch {}
       spinning = slider.disabled = spinBtn.disabled = false;
+      stats = { spins: stats.spins + 1, best: won ? Math.max(stats.best, payout) : stats.best };
+      try { localStorage.setItem("xorys_upgrade_stats", JSON.stringify(stats)); } catch {}
       render();
+      $("upgradeTargetText").textContent = won ? `+${payout} ★` : `−${b} ★`;
+      const num = (n) => n.toFixed(1).replace(".", ",");
+      statusEl.textContent = `${won ? "Успех" : "Мимо"}: выпало ${num(roll)}, нужно меньше ${num(c)}`;
       try { window.Telegram.WebApp.HapticFeedback.notificationOccurred(won ? "success" : "warning"); } catch {}
     }, 2650);
   });
+  // баланс мог измениться в другой игре: слайдер обрезается, подписи надо обновить
+  new MutationObserver(() => { if (!spinning) render(); })
+    .observe($("maxSliderUpgrade"), { childList: true });
   render();
 })();
         
