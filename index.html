@@ -3065,6 +3065,188 @@
 @keyframes xuFloat{50%{transform:translateY(-6px)}}
 @keyframes xuShine{60%,100%{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){#upgradeView *,.xu-entry *,.xu-entry *::after{animation:none!important;transition:none!important}}
+
+/* --- КНОПКА ПЕРЕКЛЮЧЕНИЯ ПК / МОБ --- */
+.pc-mode-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #0d1424;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+.pc-mode-pill i { color: #38bdf8; font-size: 11px; }
+html.xorys-pc .pc-mode-pill {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.pc-sidebar-brand {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 16px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pc-sidebar-brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+}
+.pc-sidebar-brand-sub {
+    display: block;
+    font-size: 8.5px;
+    color: #38bdf8;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+}
+
+/* --- ПК-ВЕРСИЯ (DESKTOP MODE) --- */
+html.xorys-pc body {
+    padding-bottom: 28px;
+}
+html.xorys-pc .page {
+    max-width: 980px;
+    padding: 20px 24px;
+}
+html.xorys-pc #rocketGamePage,
+html.xorys-pc #roulettePage,
+html.xorys-pc #minesPage,
+html.xorys-pc #plinkoPage,
+html.xorys-pc #coinflipPage,
+html.xorys-pc #fishingPage,
+html.xorys-pc #upgradePage,
+html.xorys-pc #refRoulettePage {
+    max-width: 680px;
+}
+html.xorys-pc .section-hero-banner.section-hero-banner--image {
+    max-height: 215px;
+}
+html.xorys-pc .market-modal-backdrop,
+html.xorys-pc .stars-wallet-backdrop {
+    align-items: center !important;
+}
+html.xorys-pc .market-modal-card {
+    margin-bottom: 0 !important;
+    max-width: 500px;
+}
+html.xorys-pc .games-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+html.xorys-pc #reviewsListContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+html.xorys-pc #profile.page.active {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+html.xorys-pc #profile > .lobby-header,
+html.xorys-pc #profile > .section-hero-banner,
+html.xorys-pc #profile > .profile-hero-card,
+html.xorys-pc #profile > .profile-stats-grid {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+html.xorys-pc #profile > .profile-feature-card,
+html.xorys-pc #profile > .xorys-cashback-card {
+    margin-bottom: 0;
+    height: 100%;
+}
+
+/* На широком ПК-экране (>= 820px) превращаем нижнее меню в боковой сайдбар */
+@media (min-width: 820px) {
+    html.xorys-pc body {
+        padding-left: 216px;
+        padding-bottom: 24px;
+    }
+    html.xorys-pc .bottom-nav {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 216px;
+        height: 100vh;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 18px 12px;
+        gap: 6px;
+        border-top: none;
+        border-right: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    html.xorys-pc .pc-sidebar-brand {
+        display: flex;
+    }
+    html.xorys-pc .nav-item {
+        flex: 0 0 auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 11px;
+    }
+    html.xorys-pc .nav-item i {
+        margin-bottom: 0;
+        width: 18px;
+        text-align: center;
+        font-size: 15px;
+    }
+    html.xorys-pc .nav-item span {
+        font-size: 11px;
+        letter-spacing: 0.05em;
+    }
+    html.xorys-pc .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.85);
+    }
+    html.xorys-pc .nav-item.active {
+        background: rgba(56, 189, 248, 0.12);
+    }
+    html.xorys-pc .nav-item.active::after {
+        top: 8px;
+        bottom: 8px;
+        left: 0;
+        width: 3px;
+        height: auto;
+        border-radius: 0 3px 3px 0;
+    }
+}
+/* Если окно Telegram Desktop открылось узким (< 820px) — оставляем нижний док и аккуратную адаптивную сетку */
+@media (max-width: 819px) {
+    html.xorys-pc body {
+        padding-bottom: 86px;
+    }
+    html.xorys-pc .page {
+        max-width: 760px;
+        padding: 14px;
+    }
+}
+@media (max-width: 679px) {
+    html.xorys-pc .games-container,
+    html.xorys-pc #reviewsListContainer,
+    html.xorys-pc #profile.page.active {
+        grid-template-columns: 1fr;
+    }
+}
+html.xorys-pc ::-webkit-scrollbar { width: 6px; height: 6px; }
+html.xorys-pc ::-webkit-scrollbar-track { background: #05070d; }
+html.xorys-pc ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 999px; }
 </style>
 </head>
 <body>
@@ -3084,9 +3266,14 @@
                 <span>МИНИ-ИГРЫ</span>
             </div>
         </div>
-        <div class="rg-balance" style="cursor: pointer;" onclick="openStarsWalletModal()">
-            <i class="fa-solid fa-star"></i>
-            <span id="userStarsLobby">100</span>
+        <div style="display: flex; align-items: center; gap: 7px;">
+            <button type="button" id="pcModeHeaderBtn" class="pc-mode-pill" onclick="togglePcMode()" title="Переключить ПК / Мобильный режим">
+                <i class="fa-solid fa-desktop"></i><span>ПК</span>
+            </button>
+            <div class="rg-balance" style="cursor: pointer;" onclick="openStarsWalletModal()">
+                <i class="fa-solid fa-star"></i>
+                <span id="userStarsLobby">100</span>
+            </div>
         </div>
     </div>
 
@@ -6180,6 +6367,9 @@ img.xorys-game-pointer {
                 <button id="soundToggleBtn" class="card-action-btn" style="flex: 1;" onclick="toggleSoundSetting()">ЗВУК: ВКЛ</button>
                 <button id="hapticToggleBtn" class="card-action-btn" style="flex: 1;" onclick="toggleHapticSetting()">ВИБРАЦИЯ: ВКЛ</button>
             </div>
+            <div style="margin-top: 8px;">
+                <button id="pcModeSettingBtn" class="card-action-btn" style="width: 100%;" onclick="cyclePcModeSetting()">РЕЖИМ ЭКРАНА: АВТО</button>
+            </div>
         </div>
 
         <!-- 7. Последние операции -->
@@ -6199,8 +6389,15 @@ img.xorys-game-pointer {
         </div>
     </div>
     
-    <!-- Нижняя панель навигации -->
+    <!-- Нижняя панель навигации / ПК-сайдбар -->
     <nav class="bottom-nav">
+        <div class="pc-sidebar-brand">
+            <div class="brand-badge">X</div>
+            <div>
+                <div class="pc-sidebar-brand-title">XORYS</div>
+                <span class="pc-sidebar-brand-sub">DESKTOP EDITION</span>
+            </div>
+        </div>
         <button class="nav-item active" onclick="switchPage('casino', this)">
             <i class="fa-solid fa-gamepad"></i>
             <span>ИГРЫ</span>
@@ -10812,6 +11009,77 @@ function showCashbackInfo() {
 
 
 updateProfileCashbackUI(0);
+
+/* --- РЕЖИМ ПК-ВЕРСИИ (AUTO / PC / MOBILE) --- */
+const XORYS_VIEW_MODE_KEY = 'xorys_view_mode_v1';
+
+function getSavedViewMode() {
+    try {
+        const val = localStorage.getItem(XORYS_VIEW_MODE_KEY);
+        return (val === 'pc' || val === 'mobile' || val === 'auto') ? val : 'auto';
+    } catch {
+        return 'auto';
+    }
+}
+
+function isPcTelegramClient() {
+    const platform = String(window.Telegram?.WebApp?.platform || '').toLowerCase();
+    if (platform === 'tdesktop' || platform === 'macos') return true;
+    if (platform === 'android' || platform === 'android_x' || platform === 'ios') return false;
+    const ua = navigator.userAgent || '';
+    const isMobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    if (!isMobileUa && /Windows NT|Macintosh|Linux|CrOS/i.test(ua)) return true;
+    return window.innerWidth >= 820;
+}
+
+function applyPcMode() {
+    const mode = getSavedViewMode();
+    const isPc = mode === 'pc' || (mode === 'auto' && isPcTelegramClient());
+    document.documentElement.classList.toggle('xorys-pc', isPc);
+
+    const headerBtn = document.getElementById('pcModeHeaderBtn');
+    if (headerBtn) {
+        headerBtn.innerHTML = isPc
+            ? '<i class="fa-solid fa-mobile-screen"></i><span>МОБ</span>'
+            : '<i class="fa-solid fa-desktop"></i><span>ПК</span>';
+        headerBtn.title = isPc ? 'Переключить на мобильную версию' : 'Включить ПК-версию';
+    }
+
+    const settingBtn = document.getElementById('pcModeSettingBtn');
+    if (settingBtn) {
+        const labels = {
+            auto: 'РЕЖИМ ЭКРАНА: АВТО (ПК НА КОМПЬЮТЕРЕ)',
+            pc: 'РЕЖИМ ЭКРАНА: ПК-ВЕРСИЯ',
+            mobile: 'РЕЖИМ ЭКРАНА: МОБИЛЬНЫЙ'
+        };
+        settingBtn.textContent = labels[mode] || labels.auto;
+    }
+}
+
+function togglePcMode() {
+    const currentlyPc = document.documentElement.classList.contains('xorys-pc');
+    const nextMode = currentlyPc ? 'mobile' : 'pc';
+    try { localStorage.setItem(XORYS_VIEW_MODE_KEY, nextMode); } catch {}
+    applyPcMode();
+    if (typeof showToast === 'function') {
+        showToast(nextMode === 'pc' ? 'Включена ПК-версия' : 'Включена мобильная версия');
+    }
+    if (typeof triggerHaptic === 'function') triggerHaptic('impact', 'light');
+}
+
+function cyclePcModeSetting() {
+    const order = ['auto', 'pc', 'mobile'];
+    const cur = getSavedViewMode();
+    const nextMode = order[(order.indexOf(cur) + 1) % order.length];
+    try { localStorage.setItem(XORYS_VIEW_MODE_KEY, nextMode); } catch {}
+    applyPcMode();
+    if (typeof triggerHaptic === 'function') triggerHaptic('impact', 'light');
+}
+
+window.addEventListener('resize', () => {
+    if (getSavedViewMode() === 'auto') applyPcMode();
+});
+applyPcMode();
 
 /* --- ИНИЦИАЛИЗАЦИЯ --- */
 [
