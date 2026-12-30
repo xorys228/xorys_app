@@ -2684,282 +2684,57 @@
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.82);
 }
-     .x-upgrade {
-  --u-primary: #22d3ee;
-  --u-secondary: #38bdf8;
-  --u-glow: rgba(34, 211, 238, 0.35);
-  --u-bg-tint: rgba(34, 211, 238, 0.16);
-
-  background:
-    radial-gradient(circle at 50% 10%, var(--u-bg-tint), transparent 62%),
-    linear-gradient(165deg, rgba(15, 23, 42, 0.96), rgba(4, 8, 18, 0.99));
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-left: 3.5px solid var(--u-primary);
-  border-radius: 20px;
-  padding: 18px;
-  color: #f8fafc;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), 0 0 28px var(--u-glow);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.x-upgrade__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.x-upgrade__kicker {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--u-primary);
-  font-weight: 700;
-}
-
-.x-upgrade__title {
-  margin: 2px 0 0;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.x-upgrade__meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.x-upgrade__balance {
-  font-size: 11px;
-  font-weight: 800;
-  color: #e2e8f0;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 999px;
-  padding: 4px 10px;
-}
-
-.x-upgrade__tier {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  border: 1px solid var(--u-primary);
-  color: var(--u-primary);
-  background: rgba(15, 23, 42, 0.75);
-  box-shadow: 0 0 14px var(--u-glow);
-  transition: all 0.3s ease;
-}
-
-.x-upgrade__stage {
-  display: grid;
-  place-items: center;
-  padding: 6px 0 14px;
-}
-
-.x-upgrade__ring-wrap {
-  position: relative;
-  width: 244px;
-  height: 244px;
-}
-
-.x-upgrade__svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.x-upgrade__track {
-  fill: none;
-  stroke: rgba(148, 163, 184, 0.16);
-  stroke-width: 14;
-}
-
-.x-upgrade__arc {
-  fill: none;
-  stroke-width: 14;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 0.35s ease;
-}
-
-.x-upgrade__pointer {
-  position: absolute;
-  inset: 0;
-  transform: rotate(0deg);
-  transition: transform 2.6s cubic-bezier(0.14, 0.88, 0.24, 1);
-  pointer-events: none;
-}
-
-.x-upgrade__pointer span {
-  position: absolute;
-  top: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 16px solid #ffffff;
-  filter: drop-shadow(0 0 8px var(--u-primary));
-}
-
-.x-upgrade__center {
-  position: absolute;
-  inset: 34px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, rgba(30, 41, 59, 0.94), rgba(2, 6, 23, 0.99));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.x-upgrade__chance-label {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: #94a3b8;
-}
-
-.x-upgrade__chance {
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--u-primary);
-  text-shadow: 0 0 18px var(--u-glow);
-  line-height: 1.05;
-  margin-top: 2px;
-}
-
-.x-upgrade__target {
-  margin-top: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #e2e8f0;
-}
-
-.x-upgrade__controls {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 10px;
-}
-
-.x-upgrade__field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
-  color: #cbd5e1;
-}
-
-.x-upgrade__field input,
-.x-upgrade__field select {
-  height: 42px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(2, 6, 23, 0.88);
-  color: #fff;
-  padding: 0 12px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.x-upgrade__presets {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.x-upgrade__presets button {
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(15, 23, 42, 0.85);
-  color: #e2e8f0;
-  font-weight: 700;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.x-upgrade__cta {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  height: 48px;
-  margin-top: 14px;
-  border: none;
-  border-radius: 14px;
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: #04101d;
-  background: linear-gradient(135deg, var(--u-primary), var(--u-secondary));
-  box-shadow: 0 10px 26px var(--u-glow);
-  cursor: pointer;
-}
-
-.x-upgrade__cta:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.x-upgrade__cta::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  transform: skewX(-22deg);
-  animation: xUpgradeSweep 3.4s ease-in-out infinite;
-}
-
-@keyframes xUpgradeSweep {
-  0%, 65% { left: -120%; }
-  100% { left: 160%; }
-}
-
-.x-upgrade__status {
-  margin-top: 10px;
-  min-height: 20px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: #cbd5e1;
-}
-
-.x-upgrade__history {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.x-upgrade__history li {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  padding: 6px 10px;
-  border-radius: 9px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.x-upgrade__history li.is-win {
-  border-color: rgba(34, 211, 238, 0.45);
-  color: #67e8f9;
-}
-
-.x-upgrade__history li.is-lose {
-  color: #94a3b8;
-}
-
+@property --h{syntax:'<number>';inherits:true;initial-value:175}
+#upgradeView{--h:175;--c:hsl(var(--h) 62% 46%);--d:hsl(var(--h) 60% 22%);padding:6px 0 28px;color:#eef0f8;transition:--h .5s ease}
+#upgradeView *{box-sizing:border-box}
+#upgradeView .xu-head{display:flex;align-items:center;gap:12px}
+#upgradeView h2{margin:0;font-size:20px;font-weight:900}
+#upgradeView .xu-pill{padding:9px 14px;border-radius:14px;border:1px solid #ffffff14;background:#0b0d14;color:#fff;font-weight:800}
+#upgradeView .xu-panel{margin-top:14px;padding:14px;border-radius:26px;border:1px solid #ffffff12;background:radial-gradient(90% 70% at 50% 0%,hsl(var(--h) 60% 17%),transparent 75%),#07080d}
+#upgradeView .xu-dial{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto}
+#upgradeView .xu-dial svg{width:100%;height:100%;display:block}
+#upgradeView circle{fill:none;transform-origin:150px 150px}
+#upgradeView .xu-orbit{stroke:var(--c);stroke-width:2;stroke-dasharray:1 9;opacity:.5;animation:xuTurn 40s linear infinite}
+#upgradeView .xu-track{stroke:#141722;stroke-width:20}
+#upgradeView .xu-win{stroke:var(--c);stroke-width:20;filter:drop-shadow(0 0 9px var(--c));transition:stroke-dasharray .4s,transform .4s}
+#upgradeView .xu-inner{stroke:var(--d);stroke-width:1.5}
+#upgradeView .xu-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#upgradeView .xu-gem{width:58px;height:58px;animation:xuFloat 3s ease-in-out infinite;filter:drop-shadow(0 6px 14px var(--c))}
+#upgradeView .xu-chance{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px}
+#upgradeView small{display:block;font-size:11px;color:#858aa0;font-weight:700}
+#upgradeView .xu-needle{position:absolute;inset:0;transition:transform 2.6s cubic-bezier(.12,.75,.12,1)}
+#upgradeView .xu-needle::after{content:"";position:absolute;top:-2px;left:50%;width:14px;height:30px;margin-left:-7px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 0 6px #fff)}
+#upgradeView.is-win .xu-panel{box-shadow:inset 0 0 70px #0f8a5299;border-color:#24c57a}
+#upgradeView.is-lose .xu-panel{box-shadow:inset 0 0 70px #9b1d3f99;border-color:#c5355c}
+#upgradeView .xu-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#upgradeView .xu-tile{padding:11px 14px;border-radius:16px;background:#0e1119;border:1px solid #ffffff0f;font-size:21px;font-weight:900}
+#upgradeView .xu-tile:last-child{border-color:var(--d);text-align:right}
+#upgradeView input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;margin:20px 0 8px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--f,0%),#161a25 var(--f,0%))}
+#upgradeView input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+#upgradeView input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--c)}
+#upgradeView .xu-limits{display:flex;justify-content:space-between;font-size:11px;color:#6d7288}
+#upgradeView .xu-row{display:flex;gap:6px;margin-top:10px;padding:5px;border-radius:16px;background:#0b0d14}
+#upgradeView .xu-row button{flex:1;padding:11px 0;border:0;border-radius:12px;background:transparent;color:#aeb3c7;font-weight:800}
+#upgradeView .xu-row button[aria-pressed=true]{background:var(--d);color:#fff;box-shadow:inset 0 0 0 1px var(--c)}
+#upgradeView .xu-cta{position:relative;overflow:hidden;width:100%;margin-top:14px;padding:18px;border:0;border-radius:18px;color:#fff;font-size:17px;font-weight:900;background:linear-gradient(180deg,var(--c),var(--d));box-shadow:0 10px 26px -12px var(--c)}
+#upgradeView .xu-cta::after,.xu-entry .card-action-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff45 50%,transparent 60%);transform:translateX(-100%);animation:xuShine 3.5s infinite}
+#upgradeView button:disabled{opacity:.5}
+#upgradeView button:focus-visible,#upgradeView input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#upgradeView .xu-status{text-align:center;font-size:14px;min-height:20px}
+#upgradeView ul{list-style:none;margin:0;padding:0}
+#upgradeView li{display:flex;justify-content:space-between;padding:11px 14px;margin-top:6px;border-radius:14px;background:#0b0d14;font-size:13px;border-left:3px solid #24c57a}
+#upgradeView li.is-lose{border-color:#c5355c}
+#upgradeView li.is-win strong{color:#35d98c}
+#upgradeView li.is-lose strong{color:#e85a7e}
+.xu-entry .card-action-btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#8b4dff,#5522c9)}
+.xu-entry .game-visual-left{justify-content:center}
+.xu-entry svg{width:80px;height:80px;overflow:visible}
+.xu-entry .xu-spin{transform-origin:40px 40px;animation:xuTurn 6s linear infinite}
+.xu-entry .xu-bob{animation:xuFloat 1.8s ease-in-out infinite}
+@keyframes xuTurn{to{transform:rotate(360deg)}}
+@keyframes xuFloat{50%{transform:translateY(-6px)}}
+@keyframes xuShine{60%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#upgradeView *,.xu-entry *,.xu-entry *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -3076,6 +2851,23 @@
 </div>
             
 <!-- 1. РАКЕТА -->
+<div class="game-card-row xu-entry" onclick="switchPage('upgradePage')">
+    <div class="game-visual-left">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#2a1b52" stroke-width="7"/>
+            <circle class="xu-spin" cx="40" cy="40" r="34" fill="none" stroke="#9d6bff" stroke-width="7" stroke-linecap="round" stroke-dasharray="70 144"/>
+            <g class="xu-bob"><path d="M40 18 58 40H47v18H33V40H22Z" fill="#c9a8ff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+        </svg>
+    </div>
+    <div class="game-info-right">
+        <span class="game-category-tag"><i class="fa-solid fa-angles-up"></i> АПГРЕЙД</span>
+        <span class="game-name">АПГРЕЙДЕР x10</span>
+        <div class="game-bottom-bar">
+            <div class="game-stats-badge">шанс до 70%</div>
+            <button class="card-action-btn">ИГРАТЬ</button>
+        </div>
+    </div>
+</div>
 <!-- 1. РАКЕТА -->
 <div class="game-card-row game-card-rocket" onclick="openRocketGame()">
     <div class="game-visual-left">
@@ -4488,93 +4280,33 @@ img.xorys-game-pointer {
 }
 </style>
 
+<div id="upgradePage" class="page">
 <section id="upgradeView" class="x-upgrade" aria-label="Апгрейдер XORYS">
-  <div class="x-upgrade__header">
-    <div>
-      <div class="x-upgrade__kicker">XORYS • LAB</div>
-      <h2 class="x-upgrade__title">АПГРЕЙДЕР</h2>
-    </div>
-    <div class="x-upgrade__meta">
-      <span id="upgradeBalanceBadge" class="x-upgrade__balance">БАЛАНС: 500 ★</span>
-      <span id="upgradeTierBadge" class="x-upgrade__tier">SAFE • CYAN</span>
-    </div>
-  </div>
-
-  <div class="x-upgrade__stage">
-    <div class="x-upgrade__ring-wrap">
-      <svg class="x-upgrade__svg" viewBox="0 0 260 260" role="img" aria-label="Шанс апгрейда">
-        <defs>
-          <linearGradient id="upgradeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop id="gradStop1" offset="0%" stop-color="#22d3ee" />
-            <stop id="gradStop2" offset="100%" stop-color="#38bdf8" />
-          </linearGradient>
-          <filter id="upgradeGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="6" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        <circle class="x-upgrade__track" cx="130" cy="130" r="102" />
-        <circle
-          id="upgradeArc"
-          class="x-upgrade__arc"
-          cx="130"
-          cy="130"
-          r="102"
-          stroke="url(#upgradeGrad)"
-          filter="url(#upgradeGlow)"
-        />
+  <div class="xu-head"><button type="button" class="xu-pill" onclick="switchPage('casino')" aria-label="Назад">←</button>
+    <h2 style="flex:1">Апгрейдер</h2><span class="xu-pill">★ <span id="userStarsUpgrade">0</span></span></div>
+  <div class="xu-panel">
+    <div class="xu-dial">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <circle class="xu-orbit" cx="150" cy="150" r="145"/><circle class="xu-track" cx="150" cy="150" r="124"/>
+        <circle id="upgradeArc" class="xu-win" cx="150" cy="150" r="124" pathLength="100"/><circle class="xu-inner" cx="150" cy="150" r="100"/>
       </svg>
-
-      <div id="upgradePointer" class="x-upgrade__pointer">
-        <span></span>
+      <div class="xu-core">
+        <svg class="xu-gem" style="width:58px;height:58px" viewBox="0 0 60 60" aria-hidden="true"><path d="M15 6h30l12 17-27 32L3 23Z" style="fill:var(--c)"/><path d="M15 6 22 23 30 6l8 17 7-17M3 23h54M22 23l8 32 8-32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/></svg>
+        <div id="upgradeChanceText" class="xu-chance"></div><small>ШАНС</small>
       </div>
-
-      <div class="x-upgrade__center">
-        <div class="x-upgrade__chance-label">ШАНС</div>
-        <div id="upgradeChanceText" class="x-upgrade__chance">46.0%</div>
-        <div id="upgradeTargetText" class="x-upgrade__target">ЦЕЛЬ: 100 ★</div>
-      </div>
+      <div id="upgradePointer" class="xu-needle"></div>
     </div>
+    <div class="xu-pair"><div class="xu-tile"><small>СТАВКА</small>★ <span id="upgradeBetText"></span></div><div class="xu-tile"><small>ВЫИГРЫШ</small>★ <span id="upgradeTargetText"></span></div></div>
   </div>
-
-  <div class="x-upgrade__controls">
-    <label class="x-upgrade__field">
-      <span>Ставка (★)</span>
-      <input id="upgradeBetInput" type="number" min="5" max="100000" step="5" value="50" />
-    </label>
-
-    <label class="x-upgrade__field">
-      <span>Множитель</span>
-      <select id="upgradeMultSelect">
-        <option value="1.5">x1.5</option>
-        <option value="2" selected>x2.0</option>
-        <option value="3">x3.0</option>
-        <option value="5">x5.0</option>
-      </select>
-    </label>
-  </div>
-
-  <div class="x-upgrade__presets">
-    <button type="button" data-bet="25">25 ★</button>
-    <button type="button" data-bet="50">50 ★</button>
-    <button type="button" data-bet="100">100 ★</button>
-    <button type="button" data-pct="0.5">50%</button>
-  </div>
-
-  <button id="upgradeSpinBtn" type="button" class="x-upgrade__cta">
-    <span>ЗАПУСТИТЬ АПГРЕЙД</span>
-  </button>
-
-  <div id="upgradeStatus" class="x-upgrade__status" aria-live="polite">
-    Выберите ставку и множитель
-  </div>
-
-  <ul id="upgradeHistory" class="x-upgrade__history" aria-label="История апгрейдов"></ul>
+  <input id="betSliderUpgrade" type="range" min="1" max="10" step="1" value="1" aria-label="Ставка">
+  <div class="xu-limits"><span>1</span><span id="maxSliderUpgrade">10</span></div>
+  <div class="xu-row"><button type="button" data-pct="0.1">10%</button><button type="button" data-pct="0.25">25%</button><button type="button" data-pct="0.5">50%</button><button type="button" data-pct="0.75">75%</button></div>
+  <div class="xu-row" role="group" aria-label="Множитель"><button type="button" data-mult="1.3" aria-pressed="false">1.3x</button><button type="button" data-mult="2" aria-pressed="true">2x</button><button type="button" data-mult="3" aria-pressed="false">3x</button><button type="button" data-mult="5" aria-pressed="false">5x</button><button type="button" data-mult="10" aria-pressed="false">10x</button></div>
+  <button id="upgradeSpinBtn" type="button" class="xu-cta">АПГРЕЙД</button>
+  <p id="upgradeStatus" class="xu-status" aria-live="polite">Выберите ставку и множитель</p>
+  <ul id="upgradeHistory" aria-label="История апгрейдов"></ul>
 </section>
+</div>
 
     
 
@@ -6676,7 +6408,7 @@ img.xorys-game-pointer {
                 'userStarsLobby', 'userStarsMarket', 'userStarsProfile',
                 'profileWalletBalance', 'userStarsRoulette', 'userStarsRocket',
                 'userStarsMines', 'userStarsPlinko', 'userStarsCoinflip',
-                'userStarsLeaderboard', 'userStarsRefRoulette', 'userStarsFishing'
+                'userStarsLeaderboard', 'userStarsRefRoulette', 'userStarsFishing', 'userStarsUpgrade'
             ];
             ids.forEach(id => {
                 const el = document.getElementById(id);
@@ -6688,7 +6420,7 @@ img.xorys-game-pointer {
             document.getElementById('statReferralsCount').innerText = referralsCount;
 
             const sliderMax = Math.max(10, Math.floor(starsBalance));
-            ['Rocket', 'Roulette', 'Mines', 'Plinko', 'Coinflip', 'Fishing'].forEach(game => {
+            ['Rocket', 'Roulette', 'Mines', 'Plinko', 'Coinflip', 'Fishing', 'Upgrade'].forEach(game => {
                 const slider = document.getElementById('betSlider' + game);
                 const maxLabel = document.getElementById('maxSlider' + game);
                 if (slider && maxLabel) {
@@ -10540,197 +10272,75 @@ function showCashbackInfo() {
 (() => {
   const root = document.getElementById("upgradeView");
   if (!root) return;
-
-  const STORAGE_BALANCE_KEY = "xorys_upgrade_balance_v1";
-  const STORAGE_HISTORY_KEY = "xorys_upgrade_history_v1";
+  const $ = (id) => document.getElementById(id);
+  const slider = $("betSliderUpgrade"), spinBtn = $("upgradeSpinBtn"), statusEl = $("upgradeStatus"), pointer = $("upgradePointer");
   const HOUSE_EDGE = 0.92; // 8% маржа платформы
+  const HISTORY_KEY = "xorys_upgrade_history_v2";
+  let mult = 2, spinning = false, deg = 0, history = [];
+  try { history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch {}
 
-  const arc = document.getElementById("upgradeArc");
-  const gradStop1 = document.getElementById("gradStop1");
-  const gradStop2 = document.getElementById("gradStop2");
-  const pointer = document.getElementById("upgradePointer");
-  const balanceBadge = document.getElementById("upgradeBalanceBadge");
-  const tierBadge = document.getElementById("upgradeTierBadge");
-  const chanceText = document.getElementById("upgradeChanceText");
-  const targetText = document.getElementById("upgradeTargetText");
-  const betInput = document.getElementById("upgradeBetInput");
-  const multSelect = document.getElementById("upgradeMultSelect");
-  const spinBtn = document.getElementById("upgradeSpinBtn");
-  const statusEl = document.getElementById("upgradeStatus");
-  const historyEl = document.getElementById("upgradeHistory");
+  const round = (n) => Number(n.toFixed(1));
+  const chance = () => Math.min(85, (100 / mult) * HOUSE_EDGE);
+  const bet = () => Math.floor(Number(slider.value)) || 1;
 
-  const RADIUS = 102;
-  const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-  arc.style.strokeDasharray = `${CIRCUMFERENCE}`;
-
-  const PALETTES = [
-    { maxScore: 45,       label: "SAFE • CYAN",  p: "#22d3ee", s: "#38bdf8", glow: "rgba(34, 211, 238, 0.35)", tint: "rgba(34, 211, 238, 0.16)" },
-    { maxScore: 85,       label: "PRO • COBALT", p: "#3b82f6", s: "#818cf8", glow: "rgba(59, 130, 246, 0.42)", tint: "rgba(59, 130, 246, 0.18)" },
-    { maxScore: 140,      label: "HIGH • NEON",  p: "#a855f7", s: "#ec4899", glow: "rgba(168, 85, 247, 0.45)", tint: "rgba(168, 85, 247, 0.20)" },
-    { maxScore: Infinity, label: "VIP • GOLD",   p: "#f59e0b", s: "#fde047", glow: "rgba(245, 158, 11, 0.50)", tint: "rgba(245, 158, 11, 0.22)" }
-  ];
-
-  let balance = loadBalance();
-  let history = loadHistory();
-  let isSpinning = false;
-  let currentDeg = 0;
-
-  function loadBalance() {
-    const raw = Number(localStorage.getItem(STORAGE_BALANCE_KEY));
-    return Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 500;
+  function render() {
+    const b = bet(), c = chance();
+    // плавный цвет: бирюза → синий → фиолет → бордо → золото (по логарифму ставки)
+    root.style.setProperty("--h", 175 + Math.min(1, Math.log(b) / Math.log(2000)) * 225);
+    const max = Number(slider.max);
+    slider.style.setProperty("--f", (max > 1 ? (b - 1) / (max - 1) * 100 : 0) + "%");
+    $("upgradeArc").style.strokeDasharray = `${c} 100`;
+    $("upgradeArc").style.transform = `rotate(${90 - c * 1.8}deg)`;
+    $("upgradeChanceText").textContent = c.toFixed(1).replace(".", ",") + "%";
+    $("upgradeBetText").textContent = b;
+    $("upgradeTargetText").textContent = round(b * mult);
+    $("upgradeHistory").innerHTML = history.map((h) =>
+      `<li class="${h.won ? "is-win" : "is-lose"}"><span>${h.label}</span><strong>${h.delta}</strong></li>`).join("");
   }
+  const reset = () => { root.classList.remove("is-win", "is-lose"); render(); };
 
-  function saveBalance() {
-    localStorage.setItem(STORAGE_BALANCE_KEY, String(balance));
-  }
-
-  function loadHistory() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed.slice(0, 5) : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function saveHistory() {
-    localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history.slice(0, 5)));
-  }
-
-  function haptic(type) {
-    try {
-      const tg = window.Telegram?.WebApp;
-      if (!tg?.HapticFeedback) return;
-      if (type === "win") tg.HapticFeedback.notificationOccurred("success");
-      else if (type === "lose") tg.HapticFeedback.notificationOccurred("warning");
-      else tg.HapticFeedback.impactOccurred("light");
-    } catch {
-      // Игнорируем вне Telegram
-    }
-  }
-
-  function getState() {
-    const bet = Math.max(5, Math.floor(Number(betInput.value) || 0));
-    const mult = Number(multSelect.value) || 2;
-    const chance = Math.min(85, Math.max(5, (100 / mult) * HOUSE_EDGE));
-    const payout = Math.round(bet * mult);
-    return { bet, mult, chance, payout };
-  }
-
-  function applyPalette(bet, mult) {
-    const riskScore = (bet / 10) + (mult * 18);
-    const palette = PALETTES.find((item) => riskScore <= item.maxScore) || PALETTES[PALETTES.length - 1];
-
-    root.style.setProperty("--u-primary", palette.p);
-    root.style.setProperty("--u-secondary", palette.s);
-    root.style.setProperty("--u-glow", palette.glow);
-    root.style.setProperty("--u-bg-tint", palette.tint);
-
-    gradStop1.setAttribute("stop-color", palette.p);
-    gradStop2.setAttribute("stop-color", palette.s);
-    tierBadge.textContent = palette.label;
-  }
-
-  function renderHistory() {
-    historyEl.innerHTML = history
-      .map(
-        (item) =>
-          `<li class="${item.won ? "is-win" : "is-lose"}"><span>${item.label}</span><strong>${item.delta}</strong></li>`
-      )
-      .join("");
-  }
-
-  function renderPreview() {
-    const { bet, mult, chance, payout } = getState();
-    applyPalette(bet, mult);
-
-    balanceBadge.textContent = `БАЛАНС: ${balance} ★`;
-    arc.style.strokeDashoffset = `${CIRCUMFERENCE * (1 - chance / 100)}`;
-    chanceText.textContent = `${chance.toFixed(1)}%`;
-    targetText.textContent = `ЦЕЛЬ: ${payout} ★`;
-  }
-
-  root.querySelectorAll("[data-bet]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (isSpinning) return;
-      betInput.value = btn.dataset.bet;
-      haptic("tap");
-      renderPreview();
-    });
-  });
-
-  root.querySelectorAll("[data-pct]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (isSpinning) return;
-      const pct = Number(btn.dataset.pct) || 0.5;
-      betInput.value = String(Math.max(5, Math.floor(balance * pct)));
-      haptic("tap");
-      renderPreview();
-    });
-  });
-
-  betInput.addEventListener("input", renderPreview);
-  multSelect.addEventListener("change", renderPreview);
+  slider.addEventListener("input", reset);
+  root.querySelectorAll("[data-pct]").forEach((btn) => btn.addEventListener("click", () => {
+    if (spinning) return;
+    slider.value = Math.max(1, Math.floor(starsBalance * Number(btn.dataset.pct)));
+    reset();
+  }));
+  root.querySelectorAll("[data-mult]").forEach((btn) => btn.addEventListener("click", () => {
+    if (spinning) return;
+    mult = Number(btn.dataset.mult);
+    root.querySelectorAll("[data-mult]").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+    reset();
+  }));
 
   spinBtn.addEventListener("click", () => {
-    if (isSpinning) return;
-    const { bet, mult, chance, payout } = getState();
+    if (spinning) return;
+    const b = bet(), c = chance(), m = mult, payout = round(b * m);
+    if (starsBalance < b) { statusEl.textContent = "Недостаточно звёзд на балансе"; return; }
+    reset();
+    spinning = slider.disabled = spinBtn.disabled = true;
+    starsBalance = round(starsBalance - b);
+    updateBalanceUI();
 
-    if (balance < bet) {
-      statusEl.textContent = "Недостаточно звёзд на балансе";
-      haptic("lose");
-      return;
-    }
-
-    balance -= bet;
-    saveBalance();
-    renderPreview();
-
-    // Клиентский рандом подходит для демо/локального теста; для реальных звёзд перенеси исход на сервер
     const roll = Math.random() * 100;
-    const won = roll < chance;
-
-    const targetPct = won
-      ? Math.random() * Math.max(1, chance - 1)
-      : chance + 1 + Math.random() * Math.max(1, 99 - chance);
-
-    const targetAngle = (targetPct / 100) * 360;
-    const normalizedCurrent = ((currentDeg % 360) + 360) % 360;
-    const delta = (targetAngle - normalizedCurrent + 360) % 360;
-    currentDeg += 5 * 360 + delta;
-
-    isSpinning = true;
-    spinBtn.disabled = true;
+    const won = roll < c;
+    // выигрышный сектор: по центру снизу (180°)
+    const angle = (180 - c * 1.8 + roll * 3.6 + 360) % 360;
+    deg += 1800 + (angle - (deg % 360) + 360) % 360;
+    pointer.style.transform = `rotate(${deg}deg)`;
     statusEl.textContent = "Идёт апгрейд...";
-    haptic("tap");
 
-    pointer.style.transform = `rotate(${currentDeg}deg)`;
-
-    window.setTimeout(() => {
-      if (won) {
-        balance += payout;
-        saveBalance();
-        statusEl.textContent = `Успех! ${targetPct.toFixed(1)}% — начислено ${payout} ★`;
-        history.unshift({ won: true, label: `${bet} ★ → x${mult}`, delta: `+${payout} ★` });
-        haptic("win");
-      } else {
-        statusEl.textContent = `Мимо (${targetPct.toFixed(1)}%). Сгорело ${bet} ★`;
-        history.unshift({ won: false, label: `${bet} ★ → x${mult}`, delta: `-${bet} ★` });
-        haptic("lose");
-      }
-
-      history = history.slice(0, 5);
-      saveHistory();
-      renderHistory();
-      renderPreview();
-
-      isSpinning = false;
-      spinBtn.disabled = false;
+    setTimeout(() => {
+      if (won) { starsBalance = round(starsBalance + payout); updateBalanceUI(); }
+      root.classList.add(won ? "is-win" : "is-lose");
+      statusEl.textContent = won ? `Успех! +${payout} ★` : `Мимо. Сгорело ${b} ★`;
+      history = [{ won, label: `${b} ★ → ${m}x`, delta: won ? `+${payout} ★` : `-${b} ★` }, ...history].slice(0, 5);
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch {}
+      spinning = slider.disabled = spinBtn.disabled = false;
+      render();
+      try { window.Telegram.WebApp.HapticFeedback.notificationOccurred(won ? "success" : "warning"); } catch {}
     }, 2650);
   });
-
-  renderHistory();
-  renderPreview();
+  render();
 })();
         
 
