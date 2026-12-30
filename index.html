@@ -2676,61 +2676,357 @@
 }
 @property --h{syntax:'<number>';inherits:true;initial-value:175}
 @property --xh{syntax:'<number>';inherits:true;initial-value:145}
-#upgradeView{--xh:145;--c:hsl(var(--xh) 90% 58%);padding:6px 0 28px;color:#fff;transition:--xh .5s}
+
+#upgradeView{
+    --xh:145;
+    --c:hsl(var(--xh) 90% 58%);
+    --c-soft:hsl(var(--xh) 90% 58% / .16);
+    --c-glow:hsl(var(--xh) 90% 55% / .42);
+    padding:4px 0 28px;
+    color:#fff;
+    transition:--xh .45s ease;
+}
 #upgradeView *{box-sizing:border-box}
-#upgradeView button{border:0;color:#fff;font-weight:900;background:#ffffff12}
-#upgradeView .xu-head{display:flex;align-items:center;justify-content:space-between}
-#upgradeView h2{margin:0;font-size:19px;font-weight:900}
-#upgradeView .xu-pill{padding:9px 14px;border-radius:12px;background:#ffffff12;font-weight:900}
-#upgradeView .xu-dial{position:relative;width:min(100%,310px);aspect-ratio:1;margin:18px auto 8px}
-#upgradeView .xu-dial svg{width:100%;height:100%;display:block;overflow:visible}
-#upgradeView .xu-glow{filter:drop-shadow(0 0 10px hsl(var(--xh) 90% 50%/.6))}
-#upgradeView .xu-track,#upgradeView .xu-win{fill:none;stroke-width:22;transform-origin:150px 150px}
-#upgradeView .xu-track{stroke:#ffffff17}
-#upgradeView .xu-win{stroke:var(--c);transition:stroke-dasharray .5s,transform .5s}
-#upgradeView .xu-core{position:absolute;inset:14%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,hsl(var(--xh) 80% 50%/.22),transparent)}
-#upgradeView .xu-chance{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums}
-#upgradeView .xu-prize{font-size:18px;font-weight:900;color:var(--c)}
-#upgradeView .xu-needle{position:absolute;inset:0;pointer-events:none;transition:transform 2.6s cubic-bezier(.12,.75,.12,1)}
-#upgradeView .xu-needle::after{content:"";position:absolute;top:4.7%;left:46%;width:8%;height:8%;border-radius:50%;background:#fff;border:5px solid #14121f;box-shadow:0 0 0 3px #fff,0 0 18px 4px var(--c)}
+
+#upgradeView button{
+    border:1px solid rgba(255,255,255,.08);
+    color:#fff;
+    font-weight:800;
+    background:rgba(255,255,255,.05);
+    cursor:pointer;
+    transition:transform .16s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+#upgradeView button:active:not(:disabled){transform:scale(.96)}
+#upgradeView button:disabled{opacity:.5;cursor:not-allowed}
+#upgradeView button:focus-visible,
+#upgradeView input:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+
+/* Шапка */
+#upgradeView .xu-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:6px;
+}
+#upgradeView h2{
+    margin:0;
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+}
+#upgradeView .xu-pill{
+    padding:7px 13px;
+    border-radius:10px;
+    background:linear-gradient(145deg,#0f172a,#070b14);
+    border:1px solid rgba(56,189,248,.28);
+    font-size:12px;
+    font-weight:800;
+    box-shadow:0 4px 12px rgba(0,0,0,.55);
+}
+
+/* Циферблат */
+#upgradeView .xu-dial{
+    position:relative;
+    width:min(100%,292px);
+    aspect-ratio:1;
+    margin:14px auto 10px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 42%, rgba(16,24,42,.95) 0%, rgba(5,8,17,.98) 72%);
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.78),
+        inset 0 0 0 1px rgba(255,255,255,.07),
+        inset 0 0 28px rgba(0,0,0,.85);
+}
+#upgradeView .xu-dial::before{
+    content:"";
+    position:absolute;
+    inset:9%;
+    border-radius:50%;
+    border:1px dashed rgba(255,255,255,.12);
+    pointer-events:none;
+}
+#upgradeView .xu-dial svg{
+    position:relative;
+    z-index:1;
+    width:100%;
+    height:100%;
+    display:block;
+    overflow:visible;
+}
+#upgradeView .xu-glow{
+    filter:drop-shadow(0 0 12px var(--c-glow));
+}
+#upgradeView .xu-track,
+#upgradeView .xu-win{
+    fill:none;
+    stroke-width:18;
+    transform-origin:150px 150px;
+}
+#upgradeView .xu-track{
+    stroke:rgba(255,255,255,.07);
+}
+#upgradeView .xu-win{
+    stroke:var(--c);
+    stroke-linecap:round;
+    transition:stroke-dasharray .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1);
+}
+
+/* Центр циферблата */
+#upgradeView .xu-core{
+    position:absolute;
+    inset:18%;
+    z-index:2;
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    background:radial-gradient(circle at 50% 35%, hsl(var(--xh) 85% 50% / .16), rgba(7,11,20,.92) 74%);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:inset 0 0 24px rgba(0,0,0,.75);
+    transition:background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+#upgradeView .xu-chance{
+    font-size:36px;
+    font-weight:800;
+    line-height:1.05;
+    font-variant-numeric:tabular-nums;
+    text-shadow:0 4px 16px rgba(0,0,0,.7);
+}
+#upgradeView .xu-prize{
+    font-size:15px;
+    font-weight:800;
+    color:var(--c);
+    letter-spacing:.03em;
+}
 #upgradeView.is-win .xu-core{--xh:145}
 #upgradeView.is-lose .xu-core{--xh:350}
-#upgradeView.is-win .xu-core,#upgradeView.is-lose .xu-core{background:hsl(var(--xh) 80% 30%);box-shadow:0 0 36px hsl(var(--xh) 90% 55%)}
-#upgradeView.is-win .xu-prize,#upgradeView.is-lose .xu-prize{color:#fff;font-size:28px}
-#upgradeView .xu-status{text-align:center;font-size:13px;min-height:18px;color:#ffffff90}
-#upgradeView .xu-mults{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-#upgradeView .xu-mults button{padding:10px 0;border-radius:14px;font-size:17px;border-bottom:4px solid #ffffff1f}
-#upgradeView .xu-mults button[aria-pressed=true]{background:hsl(var(--xh) 90% 58%/.22);border-bottom-color:var(--c);transform:translateY(-4px)}
-#upgradeView small{display:block;font-size:11px;font-weight:700;color:#ffffff80}
-#upgradeView .xu-box{margin-top:12px;padding:12px;border-radius:20px;background:#ffffff0a}
-#upgradeView .xu-bet{display:flex;align-items:center;justify-content:space-between;text-align:center;font-size:30px;font-weight:900}
-#upgradeView .xu-bet button{width:46px;height:46px;border-radius:14px;font-size:24px}
-#upgradeView input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:14px 0 12px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--f,0%),#ffffff18 var(--f,0%))}
-#upgradeView input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:7px;background:var(--c);border:4px solid #fff;transform:rotate(45deg)}
-#upgradeView input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:4px;background:var(--c);border:4px solid #fff}
-#upgradeView .xu-limits,#upgradeView .xu-stats{display:flex;justify-content:space-between;font-size:11px;color:#ffffff70}
-#upgradeView .xu-pcts{display:flex;gap:6px;margin-top:8px}
-#upgradeView .xu-pcts button{flex:1;padding:8px 0;border-radius:10px;font-size:12px}
-#upgradeView .xu-cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:16px;border-radius:18px;font-size:20px;color:#0d0b16;background:var(--c);box-shadow:0 6px 0 hsl(var(--xh) 80% 30%)}
-#upgradeView .xu-cta:active{transform:translateY(4px);box-shadow:0 2px 0 hsl(var(--xh) 80% 30%)}
-#upgradeView .xu-cta .xu-arrows{stroke:#0d0b16}
-#upgradeView .xu-stats{margin-top:20px;font-size:13px}
-#upgradeView button:disabled{opacity:.55}
-#upgradeView button:focus-visible,#upgradeView input:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#upgradeView ul{list-style:none;margin:8px 0 0;padding:0}
-#upgradeView li{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin-top:6px;border-radius:12px;background:#ffffff0a}
+#upgradeView.is-win .xu-core,
+#upgradeView.is-lose .xu-core{
+    background:radial-gradient(circle at 50% 45%, hsl(var(--xh) 85% 45% / .38), rgba(7,11,20,.94) 76%);
+    border-color:hsl(var(--xh) 90% 60% / .65);
+    box-shadow:0 0 32px hsl(var(--xh) 90% 50% / .45), inset 0 0 24px hsl(var(--xh) 90% 45% / .25);
+}
+#upgradeView.is-win .xu-prize,
+#upgradeView.is-lose .xu-prize{
+    color:#fff;
+    font-size:22px;
+}
+
+/* Стрелка-указатель */
+#upgradeView .xu-needle{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    pointer-events:none;
+    transition:transform 2.6s cubic-bezier(.12,.75,.12,1);
+}
+#upgradeView .xu-needle::after{
+    content:"";
+    position:absolute;
+    top:4.2%;
+    left:50%;
+    width:20px;
+    height:20px;
+    transform:translateX(-50%);
+    border-radius:50%;
+    background:#fff;
+    border:4px solid #090e1a;
+    box-shadow:0 0 0 2px rgba(255,255,255,.9), 0 0 18px 3px var(--c);
+}
+
+#upgradeView .xu-status{
+    text-align:center;
+    font-size:12px;
+    font-weight:700;
+    min-height:18px;
+    margin:4px 0 10px;
+    color:rgba(255,255,255,.68);
+}
+
+/* Кнопки множителей */
+#upgradeView .xu-mults{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:7px;
+}
+#upgradeView .xu-mults button{
+    padding:9px 2px;
+    border-radius:12px;
+    font-size:15px;
+    background:linear-gradient(160deg,rgba(16,24,42,.95),rgba(7,11,20,.98));
+    border:1px solid rgba(255,255,255,.08);
+}
+#upgradeView .xu-mults button[aria-pressed="true"]{
+    background:linear-gradient(160deg,var(--c-soft),rgba(11,17,32,.98));
+    border-color:var(--c);
+    box-shadow:0 6px 16px -4px var(--c-glow);
+    transform:translateY(-2px);
+}
+#upgradeView small{
+    display:block;
+    margin-top:2px;
+    font-size:10px;
+    font-weight:700;
+    color:rgba(255,255,255,.55);
+}
+
+/* Блок ставки */
+#upgradeView .xu-box{
+    margin-top:11px;
+    padding:14px;
+    border-radius:16px;
+    background:linear-gradient(145deg,rgba(15,23,42,.94),rgba(6,9,17,.98));
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 10px 24px rgba(0,0,0,.55);
+}
+#upgradeView .xu-bet{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    text-align:center;
+    font-size:26px;
+    font-weight:800;
+}
+#upgradeView .xu-bet button{
+    width:42px;
+    height:42px;
+    border-radius:11px;
+    font-size:21px;
+    background:rgba(255,255,255,.06);
+}
+#upgradeView input[type="range"]{
+    -webkit-appearance:none;
+    appearance:none;
+    width:100%;
+    height:6px;
+    margin:14px 0 10px;
+    border-radius:9px;
+    background:linear-gradient(90deg,var(--c) var(--f,0%),rgba(255,255,255,.1) var(--f,0%));
+}
+#upgradeView input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:20px;
+    height:20px;
+    border-radius:7px;
+    background:var(--c);
+    border:3px solid #fff;
+    box-shadow:0 0 10px var(--c-glow);
+    transform:rotate(45deg);
+    cursor:pointer;
+}
+#upgradeView input[type="range"]::-moz-range-thumb{
+    width:16px;
+    height:16px;
+    border-radius:4px;
+    background:var(--c);
+    border:3px solid #fff;
+    cursor:pointer;
+}
+#upgradeView .xu-limits,
+#upgradeView .xu-stats{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:rgba(255,255,255,.52);
+}
+#upgradeView .xu-pcts{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:7px;
+    margin-top:10px;
+}
+#upgradeView .xu-pcts button{
+    padding:8px 0;
+    border-radius:9px;
+    font-size:11.5px;
+    background:rgba(255,255,255,.04);
+}
+#upgradeView .xu-pcts button:hover:not(:disabled){
+    border-color:rgba(255,255,255,.22);
+    background:rgba(255,255,255,.09);
+}
+
+/* Главная кнопка */
+#upgradeView .xu-cta{
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    margin-top:12px;
+    padding:15px;
+    border:0;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:#060911;
+    background:linear-gradient(135deg,var(--c),hsl(calc(var(--xh) + 16) 95% 68%));
+    box-shadow:0 8px 24px -4px var(--c-glow), inset 0 1px 0 rgba(255,255,255,.45);
+}
+#upgradeView .xu-cta:active:not(:disabled){
+    transform:translateY(2px) scale(.99);
+    box-shadow:0 4px 14px -2px var(--c-glow);
+}
+#upgradeView .xu-cta .xu-arrows{stroke:#060911}
+
+/* Статистика и история */
+#upgradeView .xu-stats{
+    margin-top:16px;
+    padding:0 2px;
+    font-size:12px;
+}
+#upgradeView .xu-stats b{color:#fff}
+#upgradeView ul{
+    list-style:none;
+    margin:8px 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+#upgradeView li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 14px;
+    border-radius:12px;
+    background:linear-gradient(135deg,rgba(15,23,42,.85),rgba(7,11,20,.95));
+    border:1px solid rgba(255,255,255,.07);
+    border-left:3px solid rgba(255,255,255,.18);
+}
+#upgradeView li small{margin:0;font-size:12px;color:rgba(255,255,255,.78)}
+#upgradeView li strong{font-size:13px}
+#upgradeView li.is-win{border-left-color:#3dff9a}
 #upgradeView li.is-win strong{color:#3dff9a}
+#upgradeView li.is-lose{border-left-color:#ff4d6d}
 #upgradeView li.is-lose strong{color:#ff4d6d}
-.xu-arrows{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+/* Лобби-карточка и общие анимации апгрейдера */
+.xu-arrows{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
 .xu-arrows path{animation:xuRise 1.2s ease-in-out infinite}
 .xu-arrows path:nth-child(2){animation-delay:.15s}
 .xu-arrows path:nth-child(1){animation-delay:.3s}
-.xu-entry .card-action-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff55 50%,transparent 60%);transform:translateX(-100%);animation:xuShine 3s infinite}
-#upgradeView .xu-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff66 50%,transparent 60%);transform:translateX(-100%);animation:xuShine 3s infinite}
+.xu-entry .card-action-btn::after,
+#upgradeView .xu-cta::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);
+    transform:translateX(-100%);
+    animation:xuShine 3s infinite;
+}
 .xu-entry .card-action-btn{position:relative;overflow:hidden;background:linear-gradient(90deg,#ff2d95,#ff7a00)}
 .xu-entry .game-visual-left{justify-content:center}
 .xu-entry .game-visual-left svg{width:80px;height:80px;overflow:visible}
 .xu-entry .xu-spin{transform-origin:40px 40px;animation:xuTurn 2.5s linear infinite}
+
 @keyframes xuRise{0%,100%{opacity:.35;transform:translateY(2px)}50%{opacity:1;transform:translateY(-3px)}}
 @keyframes xuTurn{to{transform:rotate(360deg)}}
 @keyframes xuFloat{50%{transform:translateY(-6px)}}
