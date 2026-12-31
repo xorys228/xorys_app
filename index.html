@@ -857,8 +857,8 @@
         border: 4px solid #fef08a;
         box-shadow: inset 0 0 12px rgba(0,0,0,0.45), 0 0 18px rgba(250, 204, 21, 0.35);
     }
-    .coin-heads { background: radial-gradient(circle at 30% 30%, #fde047, #d97706); color: #451a03; transform: rotateY(0deg); }
-    .coin-tails { background: radial-gradient(circle at 30% 30%, #e2e8f0, #64748b); color: #0f172a; border-color: #f8fafc; transform: rotateY(180deg); }
+    .coin-heads { background: radial-gradient(circle at 30% 30%, #fde047, #d97706); color: #451a03; transform: rotateX(0deg); }
+    .coin-tails { background: radial-gradient(circle at 30% 30%, #e2e8f0, #64748b); color: #0f172a; border-color: #f8fafc; transform: rotateX(180deg); }
     .coin-side i { font-size: 32px; margin-bottom: 2px; }
     .coin-side span { font-size: 9px; letter-spacing: 0.06em; }
 
@@ -8843,7 +8843,7 @@ function handleRocketClick() {
             const spins = 12 * 360;
             const targetDegree = outcomeSide === 'heads' ? 0 : 180;
             currentCoinRotation += spins + targetDegree - (currentCoinRotation % 360);
-            coin.style.transform = `rotateY(${currentCoinRotation}deg)`;
+            coin.style.transform = `rotateX(${-currentCoinRotation}deg)`;
 
             setTimeout(() => {
                 isFlippingCoin = false;
@@ -11184,26 +11184,28 @@ applyPcMode();
 })();
 </script>
 <style>
-@property --a{syntax:'<color>';inherits:true;initial-value:#ff9a1f}
-@property --b{syntax:'<color>';inherits:true;initial-value:#ff3d81}
-#coinflipPage{--a:#ff9a1f;--b:#ff3d81;transition:--a .7s,--b .7s}
-#coinflipPage[data-side=tails]{--a:#1fd1ff;--b:#7a3dff}
+@property --a{syntax:'<color>';inherits:true;initial-value:#ffd54a}
+@property --b{syntax:'<color>';inherits:true;initial-value:#c8890c}
+#coinflipPage{--a:#ffd54a;--b:#c8890c;transition:--a .7s,--b .7s}
+#coinflipPage[data-side=tails]{--a:#ffffff;--b:#9aa6b8}
 #coinflipPage::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 70% at 80% 15%,color-mix(in srgb,var(--a) 40%,transparent),transparent 70%),radial-gradient(100% 60% at 0% 90%,color-mix(in srgb,var(--b) 36%,transparent),transparent 70%),#080812}
-#coinflipPage .coinflip-display{height:360px;background:transparent;border:0;box-shadow:none;overflow:visible;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 0 42px;perspective:900px}
+#coinflipPage .coinflip-display{height:360px;background:transparent;border:0;box-shadow:none;overflow:visible;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 42px;perspective:900px}
 #coinflipPage .coin-3d-wrapper{width:180px;height:180px;z-index:2}
-#coinflipPage .coin-side{border:8px solid #ffffff66;color:#fff;text-shadow:0 2px 8px #0006}
-#coinflipPage .coin-side::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px dashed #ffffff80}
-#coinflipPage .coin-heads{background:radial-gradient(circle at 30% 25%,#ffe07a,#ff9a1f 45%,#ff3d81);box-shadow:inset 0 0 24px #0005,0 0 40px #ff8a2a99}
-#coinflipPage .coin-tails{background:radial-gradient(circle at 30% 25%,#8ff0ff,#1f9dff 45%,#6a2bff);box-shadow:inset 0 0 24px #0005,0 0 40px #4a7dff99}
+#coinflipPage .coin-side{border:8px solid}
+#coinflipPage .coin-side::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px dashed currentColor;opacity:.5}
+#coinflipPage .coin-heads{color:#5a3a00;text-shadow:0 1px 0 #fff3b0;border-color:#ffe488;background:radial-gradient(circle at 32% 24%,#fffbe0,#ffd54a 30%,#e0a414 62%,#9c6500);box-shadow:inset 0 0 18px #7a4d0099,0 0 44px #ffc52e99}
+#coinflipPage .coin-tails{color:#2f3947;text-shadow:0 1px 0 #fff;border-color:#f4f7fb;background:radial-gradient(circle at 32% 24%,#ffffff,#e6ebf2 30%,#b4bfce 62%,#6f7b8d);box-shadow:inset 0 0 18px #3d475699,0 0 44px #e8f0ff88}
 #coinflipPage .coin-side i{font-size:62px}
 #coinflipPage .coin-side span{font-size:15px;font-weight:900}
 #coinShadow{position:absolute;bottom:18px;left:50%;width:150px;height:18px;margin-left:-75px;border-radius:50%;background:#000a;filter:blur(8px)}
 #coinflipPage .color-btn{border:0;border-radius:14px;padding:14px 0;color:#fff;background:#ffffff12;animation:none}
-#coinflipPage .color-btn.active{animation:none;box-shadow:0 8px 24px -10px var(--a);background:linear-gradient(120deg,var(--a),var(--b))}
+#coinflipPage .color-btn.active{animation:none;color:#171205;box-shadow:0 8px 24px -10px var(--a);background:linear-gradient(120deg,var(--a),var(--b))}
 #coinflipPage .history-pill,#coinflipPage .betting-box,#coinflipPage .btn-chg,#coinflipPage .chip,#coinflipPage .rg-balance,#coinflipPage .bet-adjuster,#coinflipPage .game-personal-stats,#coinflipPage .game-personal-stats *{border:0!important;box-shadow:none}
 #coinflipPage .betting-box{background:transparent;padding:8px 0}
 #coinflipPage .btn-chg,#coinflipPage .chip{background:#ffffff12;color:#fff;border-radius:12px}
-#coinflipPage #coinflipBtn{border:0;border-radius:14px;color:#fff;background:linear-gradient(120deg,var(--a),var(--b))}
+#coinflipPage #coinflipBtn{border:0;border-radius:14px;color:#171205;background:linear-gradient(120deg,var(--a),var(--b));box-shadow:0 8px 24px -10px var(--a)!important}
+#coinflipPage .bet-slider::-webkit-slider-thumb{background:var(--a)!important;border-color:#fff!important;box-shadow:0 0 12px var(--a)!important}
+#coinflipPage .bet-slider::-moz-range-thumb{background:var(--a)!important;border-color:#fff!important;box-shadow:0 0 12px var(--a)!important}
 </style>
 <script>
 (() => {
@@ -11221,17 +11223,18 @@ applyPcMode();
     const deg = parseFloat((coin.style.transform.match(/-?[\d.]+(?=deg)/) || [0])[0]);
     const timing = { duration: 3000 };
     coin.animate([
-      { translate: "0 0", scale: 1, rotate: "0deg", easing: "cubic-bezier(.2,.7,.4,1)" },
-      { translate: "0 -160px", scale: 1.25, rotate: "-14deg", offset: .42, easing: "cubic-bezier(.6,0,.8,.4)" },
-      { translate: "0 0", scale: 1, rotate: "6deg", offset: .82, easing: "ease-out" },
-      { translate: "0 -24px", scale: 1.03, rotate: "-3deg", offset: .91, easing: "ease-in" },
-      { translate: "0 0", scale: 1, rotate: "0deg" }
+      { translate: "0 0", scale: 1, easing: "cubic-bezier(.2,.7,.4,1)" },
+      { translate: "0 -160px", scale: 1.25, offset: .42, easing: "cubic-bezier(.6,0,.8,.4)" },
+      { translate: "0 0", scale: 1, offset: .82, easing: "ease-out" },
+      { translate: "0 -24px", scale: 1.03, offset: .91, easing: "ease-in" },
+      { translate: "0 0", scale: 1 }
     ], timing);
     shadow.animate([{ scale: 1, opacity: 1 }, { scale: .35, opacity: .3, offset: .42 }, { scale: 1, opacity: 1, offset: .82 }, { scale: 1, opacity: 1 }], timing);
     setTimeout(() => { page.dataset.side = Math.round(deg / 180) % 2 ? "tails" : "heads"; }, 3000);
   }).observe(coin, { attributes: true, attributeFilter: ["style"] });
   new MutationObserver(() => history.querySelectorAll(".history-pill").forEach((p) => {
-    p.style.background = p.textContent === "ОРЕЛ" ? "linear-gradient(120deg,#ff9a1f,#ff3d81)" : "linear-gradient(120deg,#1fd1ff,#7a3dff)";
+    p.style.background = p.textContent === "ОРЕЛ" ? "linear-gradient(120deg,#ffd54a,#c8890c)" : "linear-gradient(120deg,#ffffff,#9aa6b8)";
+    p.style.color = "#171205";
   })).observe(history, { childList: true });
 })();
 </script>
