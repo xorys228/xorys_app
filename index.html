@@ -5075,188 +5075,180 @@ img.xorys-game-pointer {
             </div>
 
             <!-- Детализированная арктическая сцена -->
-            <svg class="ice-scene-svg" viewBox="0 0 380 295" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                    <linearGradient id="fjordBackGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#1e3a8a"/>
-                        <stop offset="60%" stop-color="#3b82f6"/>
-                        <stop offset="100%" stop-color="#bae6fd"/>
-                    </linearGradient>
-                    <linearGradient id="fjordMidGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#7dd3fc"/>
-                        <stop offset="100%" stop-color="#e0f2fe"/>
-                    </linearGradient>
-                    <linearGradient id="glacierSurfaceGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#f8fafc"/>
-                        <stop offset="45%" stop-color="#bae6fd"/>
-                        <stop offset="100%" stop-color="#38bdf8"/>
-                    </linearGradient>
-                    <radialGradient id="abyssWaterGrad" cx="50%" cy="50%" r="52%">
-                        <stop offset="0%" stop-color="#020617"/>
-                        <stop offset="58%" stop-color="#082f49"/>
-                        <stop offset="88%" stop-color="#0284c7"/>
-                        <stop offset="100%" stop-color="#38bdf8"/>
-                    </radialGradient>
-                    <linearGradient id="trophyBodyGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop id="trophyGradStart" offset="0%" stop-color="#38bdf8"/>
-                        <stop id="trophyGradEnd" offset="100%" stop-color="#0369a1"/>
-                    </linearGradient>
-                    <filter id="neonIceGlow" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="3.5" result="blur"/>
-                        <feMerge>
-                            <feMergeNode in="blur"/>
-                            <feMergeNode in="SourceGraphic"/>
-                        </feMerge>
-                    </filter>
-                </defs>
+            <svg class="ice-scene-svg" viewBox="0 0 380 295" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="xfSky" x2="0" y2="1">
+      <stop stop-color="#080e29"/><stop offset=".6" stop-color="#124069"/><stop offset="1" stop-color="#579bb0"/>
+    </linearGradient>
+    <linearGradient id="xfAurora" x2="0" y2="1">
+      <stop stop-color="#72ffe1" stop-opacity="0"/><stop offset=".45" stop-color="#64f7d9" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#9284ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="xfMountain" x2=".2" y2="1">
+      <stop stop-color="#a4d9eb"/><stop offset=".42" stop-color="#497ba3"/><stop offset="1" stop-color="#183859"/>
+    </linearGradient>
+    <linearGradient id="xfIce" x2=".15" y2="1">
+      <stop stop-color="#b9e6ec"/><stop offset=".28" stop-color="#86c8db"/><stop offset=".7" stop-color="#3d8ba9"/><stop offset="1" stop-color="#17496d"/>
+    </linearGradient>
+    <radialGradient id="xfWater" cx="52%" cy="45%" r="65%">
+      <stop stop-color="#092438"/><stop offset=".6" stop-color="#075478"/><stop offset=".87" stop-color="#16a3bb"/><stop offset="1" stop-color="#92e5ed"/>
+    </radialGradient>
+    <linearGradient id="xfCoat" x2="1" y2="1">
+      <stop stop-color="#ffbd59"/><stop offset=".36" stop-color="#ed7132"/><stop offset=".75" stop-color="#a73b25"/><stop offset="1" stop-color="#652b27"/>
+    </linearGradient>
+    <linearGradient id="xfPants" x2="1" y2="1">
+      <stop stop-color="#294d68"/><stop offset="1" stop-color="#10283c"/>
+    </linearGradient>
+    <linearGradient id="xfHood" x2="1" y2="1">
+      <stop stop-color="#ffd174"/><stop offset=".48" stop-color="#ef8638"/><stop offset="1" stop-color="#a43c27"/>
+    </linearGradient>
+    <linearGradient id="xfRod" x2="1" y2="0">
+      <stop stop-color="#fae4a1"/><stop offset=".5" stop-color="#f7a83c"/><stop offset="1" stop-color="#ad622e"/>
+    </linearGradient>
+    <linearGradient id="trophyBodyGrad" x2="1" y2="1">
+      <stop id="trophyGradStart" offset="0%" stop-color="#38bdf8"/>
+      <stop id="trophyGradEnd" offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <filter id="xfGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="neonIceGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Небо и полярное сияние -->
+  <path d="M0 0H380V190H0Z" fill="url(#xfSky)"/>
+  <path d="M-12 58 Q36 13 92 50 T192 41 T294 25 T400 40 L400 88 Q340 62 294 69 T192 85 T92 83 T-12 89Z" fill="url(#xfAurora)" filter="url(#xfGlow)"/>
+  <path d="M0 59 Q42 29 92 58 T192 51 T294 38 T380 51" fill="none" stroke="#7df8de" stroke-opacity=".44" stroke-width="2"/>
+  <g fill="#c8f5ff">
+    <circle cx="21" cy="31" r="1.2"/><circle cx="49" cy="17" r="1"/><circle cx="83" cy="39" r="1.5"/>
+    <circle cx="120" cy="22" r="1"/><circle cx="158" cy="41" r="1.2"/><circle cx="193" cy="13" r="1.4"/>
+    <circle cx="226" cy="34" r=".9"/><circle cx="266" cy="19" r="1.2"/><circle cx="361" cy="30" r="1.3"/>
+  </g>
+  <circle cx="320" cy="53" r="17" fill="#abf2ff" opacity=".18" filter="url(#xfGlow)"/>
+  <circle cx="320" cy="53" r="10" fill="#d7f5fb"/>
+  <circle cx="316" cy="50" r="2.4" fill="#a6d2df"/><circle cx="323" cy="56" r="1.8" fill="#a6d2df"/>
+  <!-- Скалистые хребты -->
+  <path d="M0 158 L39 104 67 129 111 82 156 133 206 91 253 137 298 91 338 131 365 104 380 122 V193 H0Z" fill="url(#xfMountain)"/>
+  <g fill="#ccebf4">
+    <path d="M0 158 L39 104 55 120 42 115 34 125 25 124Z"/>
+    <path d="M67 129 L111 82 137 111 117 103 110 108 102 101 88 116Z"/>
+    <path d="M156 133 L206 91 230 117 212 110 204 114 197 105 179 121Z"/>
+    <path d="M253 137 L298 91 321 115 302 107 296 115 289 108 273 124Z"/>
+    <path d="M338 131 L365 104 380 122 365 116 356 123Z"/>
+  </g>
+  <g fill="#284f74" opacity=".75">
+    <path d="M111 89 L121 116 155 148 131 138 111 112 98 135Z"/>
+    <path d="M206 98 L214 123 252 153 226 141 203 119 190 140Z"/>
+    <path d="M298 97 L307 124 339 145 315 140 294 118 282 138Z"/>
+  </g>
+  <path d="M0 153 Q48 137 93 153 T190 150 T284 153 T380 143 V198 H0Z" fill="#366b87"/>
+  <g fill="#19445b">
+    <path d="M9 154l6-22 6 22zm12 1 5-17 6 17zm309-2 6-23 7 23zm12-2 5-17 6 17zm11-3 6-22 7 22z"/>
+  </g>
+  <!-- Ледяное поле -->
+  <path d="M0 164 Q71 153 135 164 T264 163 T380 155 V295 H0Z" fill="url(#xfIce)"/>
+  <path d="M0 171 Q77 158 148 172 T285 166 T380 163" fill="none" stroke="#e0f8ff" stroke-width="2" opacity=".8"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 204l27-7 18 3 18-6M13 252l26-8 23 4 21-9M302 192l24-8 22 3 32-7M317 267l19-10 18 4 26-8" stroke="#317a9b" stroke-width="1.4" opacity=".7"/>
+    <path d="M0 201l27-7 18 3 18-6M13 249l26-8 23 4 21-9M302 189l24-8 22 3 32-7" stroke="#e2faff" stroke-width="1.3" opacity=".75"/>
+  </g>
+  <g fill="#d6f4fa" opacity=".65">
+    <ellipse cx="18" cy="182" rx="11" ry="2"/><ellipse cx="152" cy="187" rx="15" ry="2"/>
+    <ellipse cx="347" cy="209" rx="14" ry="2.5"/><ellipse cx="112" cy="272" rx="19" ry="3"/>
+  </g>
+  <!-- Лунка с ледяной крошкой и отражениями -->
+  <g id="iceHoleGroup">
+    <path d="M207 232l8-9 18-6 24-3 28 4 22 9 5 9-14 9-32 5-32-3-23-7Z" fill="#b0e8ef" stroke="#4b9bb4" stroke-width="1.5"/>
+    <path d="M214 231l10-8 22-4 25 1 23 7 10 8-16 8-29 3-28-4-16-6Z" fill="#267d99"/>
+    <ellipse cx="259" cy="233" rx="42" ry="12.5" fill="url(#xfWater)" stroke="#d0faff" stroke-width="1.8"/>
+    <path d="M226 233q13-5 24-4m15 10q14 1 26-5" fill="none" stroke="#79e4ed" stroke-width="1.4" opacity=".8"/>
+    <ellipse class="water-ripple" cx="259" cy="233" rx="26" ry="8" fill="none" stroke="#b1f5ff" stroke-width="1.2"/>
+    <g fill="#d8f7ff" stroke="#73b5cb" stroke-width=".8">
+      <path d="M211 224l6-5 6 3-4 5z"/><path d="M227 218l6-4 5 4-7 3z"/>
+      <path d="M282 218l6-4 7 5-7 3z"/><path d="M302 229l7-4 5 5-8 3z"/>
+      <path d="M216 242l8-2 5 5-9 2z"/><path d="M291 243l7-3 5 4-9 3z"/>
+    </g>
+    <path d="M208 234l-17 6-10 12-17 4m143-20 17 5 12 12 21 5m-109-13-6 12-13 9" fill="none" stroke="#397f9c" stroke-width="1.2"/>
+    <g id="waterSplash" opacity="0" style="transition:opacity .2s">
+      <path d="M235 231l-8-13m19 12-2-18m27 18 6-17m8 19 13-12" stroke="#c3f7ff" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="228" cy="215" r="2.5" fill="#c3f7ff"/><circle cx="279" cy="209" r="2.3" fill="#c3f7ff"/>
+    </g>
+  </g>
+  <!-- Рыбак в утеплённой куртке -->
+  <ellipse cx="92" cy="249" rx="57" ry="8" fill="#174963" opacity=".42"/>
+  <g stroke-linejoin="round">
+    <path d="M52 224l-6 24m43-24 7 23" stroke="#25465a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M45 218q26-7 53 1l-3 10-48 1Z" fill="#37677c" stroke="#163b52" stroke-width="2"/>
+    <path d="M43 222l-7 12m57-11 12 10" stroke="#77a6b6" stroke-width="3" stroke-linecap="round"/>
+    <g id="fishermanChar" class="fisherman-bob">
+      <path d="M76 194 Q98 187 116 202 L133 224 117 235 95 217 75 216Z" fill="url(#xfPants)" stroke="#10293d" stroke-width="2.5"/>
+      <path d="M72 197 Q92 196 103 209 L113 232 96 238 78 218 65 212Z" fill="url(#xfPants)" stroke="#10293d" stroke-width="2.5"/>
+      <path d="M98 230l17-4 6 10 13 5q5 5 0 8h-35l-5-6Z" fill="#152b3b" stroke="#0a1d2c" stroke-width="2"/>
+      <path d="M118 228l16-7 8 11 12 4q5 4 1 8h-32l-6-6Z" fill="#193447" stroke="#0a1d2c" stroke-width="2"/>
+      <path d="M100 244h33m-8-5h29" stroke="#7197a7" stroke-width="2" stroke-linecap="round"/>
+      <path d="M62 151q-15 5-19 25l-2 29 22 7 14-17 3-37Z" fill="#1b5263" stroke="#143348" stroke-width="2.5"/>
+      <path d="M46 174l17 4-2 22-18-4z" fill="#2d7180" stroke="#123e50" stroke-width="1.5"/>
+      <path d="M49 166l13 3m-17 26 17 5" stroke="#83b9bd" stroke-width="2"/>
+      <path d="M68 148q16-7 31 2l15 27-7 25q-20 13-48 4l-8-12 8-32Z" fill="url(#xfCoat)" stroke="#773620" stroke-width="2.5"/>
+      <path d="M64 170q19 8 41 3m-46 11q20 9 48 4m-44 12q22 6 40-2" fill="none" stroke="#8e4128" stroke-width="2" opacity=".8"/>
+      <path d="M78 151l-8 51m22-48 7 43" stroke="#ffd184" stroke-width="3" opacity=".85"/>
+      <path d="M74 150l-5 31-8 18" fill="none" stroke="#243d4b" stroke-width="4"/>
+      <path d="M67 150q-11-8-11-22 1-23 22-31 25-6 38 13 8 14 0 30l-13 15-22 3Z" fill="url(#xfHood)" stroke="#79371f" stroke-width="2.5"/>
+      <path d="M81 100q19-4 32 13m-47-3q-7 12-5 25" fill="none" stroke="#ffe09a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M95 113q16 0 20 15l-2 12-12 10-13-4-5-15Z" fill="#75462d" stroke="#713b25" stroke-width="2"/>
+      <path d="M99 118q11 0 14 11l4 4-5 3q-1 9-10 10l-9-7-2-13Z" fill="#d9986c"/>
+      <path d="M91 121q13-11 24 3l-1-8q-8-12-23-5l-8 10 4 17 5 3Z" fill="#ffe1a0" stroke="#a36436" stroke-width="1.5"/>
+      <path d="M100 137q6 3 12-1l-2 7-8 5-7-7Z" fill="#75452f"/>
+      <circle cx="108" cy="128" r="1.8" fill="#192b36"/>
+      <path d="M93 152q10-4 17 5l14 12 15-2 4 10-24 9-22-13Z" fill="url(#xfCoat)" stroke="#843722" stroke-width="2.5"/>
+      <path d="M108 160l-7 12m17-3-6 12" stroke="#ffbc70" stroke-width="2" opacity=".9"/>
+      <path d="M135 167q9-4 14 2l4 6-7 7-12-5Z" fill="#284b60" stroke="#173449" stroke-width="2"/>
+      <path d="M140 170l7 3" stroke="#8ac4d1" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Удочка, леска и поплавок -->
+  <path d="M130 177l23-8" stroke="#392b28" stroke-width="7" stroke-linecap="round"/>
+  <path d="M133 175l18-6" stroke="#d39450" stroke-width="4" stroke-linecap="round"/>
+  <path id="fishingRodCurve" d="M150 169 Q195 146 252 155" fill="none" stroke="#593c2b" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M150 167 Q195 145 252 154" fill="none" stroke="url(#xfRod)" stroke-width="2.7" stroke-linecap="round"/>
+  <circle cx="156" cy="177" r="6" fill="#354f61" stroke="#edc274" stroke-width="2"/>
+  <circle cx="156" cy="177" r="2" fill="#f4da98"/>
+  <g fill="none" stroke="#f6d999" stroke-width="1.3"><circle cx="183" cy="156" r="2.3"/><circle cx="217" cy="151" r="2"/><circle cx="249" cy="154" r="2"/></g>
+  <line id="fishingRodLine" x1="252" y1="155" x2="259" y2="229" stroke="#def9ff" stroke-width="1.1" opacity=".9"/>
+  <g id="fishingBobber" class="bobber-float">
+    <path d="M259 218v6" stroke="#e4faff" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="259" cy="229" rx="4.8" ry="6.5" fill="#ffdfbc" stroke="#995438" stroke-width="1"/>
+    <path d="M254.2 228q0-6 4.8-6t4.8 6Z" fill="#ff623d"/>
+    <path d="M256 225l2-2" stroke="#fff1cd" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(27 3)"><g id="caughtTrophyGroup">
+  <g id="peacefulFishSvg">
+    <polygon id="trophyTail" points="224,183 211,211 232,203 253,211 240,183" fill="#0369a1" stroke="#bcefff" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon id="trophyFinL" points="213,145 195,162 210,174 220,159" fill="#38bdf8" stroke="#bcefff" stroke-width="1.3"/>
+    <polygon id="trophyFinR" points="251,145 269,162 254,174 244,159" fill="#38bdf8" stroke="#bcefff" stroke-width="1.3"/>
+    <path id="trophyBody" d="M232 117 Q252 124 255 150 Q257 176 240 194 L232 199 Q212 188 208 161 Q205 131 232 117Z" fill="url(#trophyBodyGrad)" stroke="#d5f6ff" stroke-width="2"/>
+    <path d="M230 121 Q213 133 213 155 Q216 145 224 142Z" fill="#ffffff" opacity=".28"/>
+    <path d="M218 141q14 6 28 0m-30 8q17 8 33 0m-32 30q15 7 29 0m-25 8q11 5 21 0" fill="none" stroke="#e4faff" stroke-width="1.2" opacity=".55"/>
+    <circle cx="239" cy="131" r="4" fill="#dff7ff"/><circle cx="240" cy="131" r="2.2" fill="#112e43"/>
+    <path d="M224 133q5 4 10 2" fill="none" stroke="#184866" stroke-width="1.4"/>
+  </g>
+  <g id="predatorSharkSvg" style="display:none">
+    <path d="M225 183l-15 29 22-9 20 8-13-28Z" fill="#42677e" stroke="#c1e5f4" stroke-width="1.6"/>
+    <path d="M215 147l-22 20 21-3m35-17 21 20-20-3" fill="#557d95" stroke="#b2d6e4" stroke-width="1.5"/>
+    <path d="M232 114 Q255 129 254 154 Q254 181 239 195 L232 201 Q211 181 209 156 Q207 132 232 114Z" fill="#527e99" stroke="#d5f3ff" stroke-width="2"/>
+    <path d="M233 118q16 19 14 42t-15 36q-11-17-11-38t12-40Z" fill="#a1c7d6" opacity=".85"/>
+    <path d="M220 142q12-5 24 0l-4 9-16 1Z" fill="#293d52"/>
+    <path d="M221 142l4 6 4-7 4 7 4-7 4 6 3-5" fill="#f5fbff"/>
+    <circle cx="220" cy="135" r="3" fill="#ff6a54"/><circle cx="244" cy="135" r="3" fill="#ff6a54"/>
+    <path d="M213 155l5 3m-4 2 5 3m32-8-5 3m4 2-5 3" stroke="#32536a" stroke-width="1.4"/>
+  </g>
+  <rect id="trophyBadgeRect" x="188" y="158" width="88" height="22" rx="7" fill="rgba(2, 6, 23, 0.94)" stroke="#facc15" stroke-width="1.6"/>
+  <text id="trophyBadgeText" x="232" y="173" fill="#facc15" font-size="11" font-weight="900" text-anchor="middle">ОКУНЬ x1.25</text>
+</g>
 
-                <!-- Звёзды и луна в арктическом небе -->
-                <circle cx="322" cy="46" r="15" fill="#fef08a" opacity="0.16"/>
-                <circle cx="322" cy="46" r="9.5" fill="#fef9c3" opacity="0.9"/>
-                <g fill="#ffffff" opacity="0.85">
-                    <circle cx="34" cy="30" r="1.3"/>
-                    <circle cx="88" cy="20" r="1.6"/>
-                    <circle cx="144" cy="36" r="1.1"/>
-                    <circle cx="206" cy="24" r="1.5"/>
-                    <circle cx="264" cy="34" r="1.2"/>
-                    <circle cx="356" cy="26" r="1.4"/>
-                </g>
+</g>
+</svg>
 
-                <!-- Заснеженные горные хребты (дальний и средний план) -->
-                <polygon points="0,164 46,96 98,148 156,84 218,146 276,92 338,142 380,108 380,295 0,295" fill="url(#fjordBackGrad)" opacity="0.72"/>
-                <polygon points="46,96 64,122 48,116 32,124" fill="#ffffff" opacity="0.65"/>
-                <polygon points="156,84 178,115 156,108 136,118" fill="#ffffff" opacity="0.75"/>
-                <polygon points="276,92 296,120 275,113 256,122" fill="#ffffff" opacity="0.65"/>
-
-                <path d="M0,164 Q95,134 195,156 T380,148 L380,295 L0,295 Z" fill="url(#fjordMidGrad)"/>
-
-                <!-- Заснеженные ели на горизонте -->
-                <g fill="#0c2d57" opacity="0.85">
-                    <polygon points="18,154 26,124 34,154"/>
-                    <polygon points="32,156 38,132 44,156"/>
-                    <polygon points="334,150 343,116 352,150"/>
-                    <polygon points="352,152 360,124 368,152"/>
-                </g>
-
-                <!-- Уютный арктический домик рыбака с дымком -->
-                <g transform="translate(14, 112)">
-                    <rect x="40" y="5" width="7" height="16" fill="#334155"/>
-                    <circle class="chimney-smoke" cx="43.5" cy="1" r="3.5" fill="#ffffff"/>
-                    <rect x="10" y="25" width="46" height="31" rx="2.5" fill="#7c2d12" stroke="#431407" stroke-width="1.5"/>
-                    <line x1="10" y1="35" x2="56" y2="35" stroke="#431407" stroke-width="1"/>
-                    <line x1="10" y1="45" x2="56" y2="45" stroke="#431407" stroke-width="1"/>
-                    <polygon points="3,27 33,6 63,27" fill="#0f172a"/>
-                    <path d="M2,27 L33,5 L64,27" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="17" y="33" width="12" height="12" rx="2" fill="#fde047" stroke="#431407" stroke-width="1.3"/>
-                    <line x1="23" y1="33" x2="23" y2="45" stroke="#431407" stroke-width="1"/>
-                    <line x1="17" y1="39" x2="29" y2="39" stroke="#431407" stroke-width="1"/>
-                    <rect x="36" y="36" width="11" height="20" rx="1.5" fill="#451a03"/>
-                    <circle cx="44" cy="46" r="1.2" fill="#facc15"/>
-                </g>
-
-                <!-- Основной ледник (передний план) -->
-                <path d="M0,174 Q190,158 380,176 L380,295 L0,295 Z" fill="url(#glacierSurfaceGrad)"/>
-                <path d="M0,174 Q190,158 380,176" fill="none" stroke="#ffffff" stroke-width="3"/>
-
-                <!-- Трещины и ледяные торосы на поверхности -->
-                <g stroke="#ffffff" stroke-width="1.4" opacity="0.65" fill="none" stroke-linecap="round">
-                    <path d="M36,225 L68,236 L92,232 L114,246"/>
-                    <path d="M68,236 L58,252"/>
-                    <path d="M292,202 L322,214 L356,210"/>
-                    <path d="M322,214 L334,230"/>
-                </g>
-                <!-- Ледяные кристаллы справа -->
-                <g transform="translate(314, 152)">
-                    <polygon points="12,34 22,8 32,34" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
-                    <polygon points="24,34 36,14 46,34" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
-                    <polygon points="4,34 12,18 20,34" fill="#ffffff" stroke="#7dd3fc" stroke-width="1"/>
-                </g>
-
-                <!-- ПРОРУБЬ С НЕОНОВЫМ СВЕЧЕНИЕМ БЕЗДНЫ -->
-                <g id="iceHoleGroup">
-                    <!-- Сугроб вокруг лунки -->
-                    <ellipse cx="232" cy="228" rx="64" ry="24" fill="#ffffff" opacity="0.95"/>
-                    <!-- Ледяной срез толщи льда -->
-                    <ellipse cx="232" cy="228" rx="54" ry="19.5" fill="#0284c7"/>
-                    <!-- Глубокая вода -->
-                    <ellipse cx="232" cy="230" rx="48" ry="16" fill="url(#abyssWaterGrad)"/>
-                    <!-- Неоновый контур лунки -->
-                    <ellipse cx="232" cy="230" rx="48" ry="16" fill="none" stroke="#38bdf8" stroke-width="1.8" filter="url(#neonIceGlow)"/>
-                    <!-- Водная рябь -->
-                    <ellipse class="water-ripple" cx="232" cy="230" rx="34" ry="11" fill="none" stroke="#bae6fd" stroke-width="1.3"/>
-
-                    <!-- Брызги воды и осколки льда при подъёме рыбы -->
-                    <g id="waterSplash" opacity="0" style="transition: opacity 0.2s;">
-                        <path d="M192,226 Q180,202 172,214 M272,226 Q284,202 292,214 M212,220 Q205,194 198,205 M252,220 Q259,194 266,205" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" fill="none"/>
-                        <polygon points="184,204 190,198 193,206" fill="#ffffff"/>
-                        <polygon points="274,202 281,197 279,207" fill="#bae6fd"/>
-                    </g>
-                </g>
-
-                <!-- РЫБАК С УДОЧКОЙ, КАТУШКОЙ И ПОПЛАВКОМ -->
-                <g id="fishermanChar" class="fisherman-bob">
-                    <!-- Рыболовный ящик -->
-                    <rect x="98" y="196" width="28" height="24" rx="3.5" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.6"/>
-                    <rect x="96" y="194" width="32" height="5" rx="2" fill="#38bdf8"/>
-                    <!-- Ноги в зимних сапогах -->
-                    <path d="M122,204 L138,206 L138,222 L129,222" fill="none" stroke="#0f172a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Тёплая арктическая парка -->
-                    <path d="M102,165 C102,155 124,155 126,167 L131,198 L101,198 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.6"/>
-                    <line x1="115" y1="162" x2="115" y2="198" stroke="#991b1b" stroke-width="1.5"/>
-                    <!-- Голова, очки и шапка-ушанка -->
-                    <circle cx="116" cy="149" r="9.5" fill="#fed7aa"/>
-                    <path d="M106,147 C106,136 126,136 126,147 Z" fill="#0f172a"/>
-                    <rect x="105" y="145" width="23" height="5" rx="2.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
-                    <!-- Рука и карбоновая удочка -->
-                    <line x1="120" y1="173" x2="138" y2="178" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
-                    <circle cx="142" cy="180" r="3.5" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
-                    <path id="fishingRodCurve" d="M136,179 Q178,156 226,162" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
-                    <!-- Натянутая леска в лунку -->
-                    <line id="fishingRodLine" x1="226" y1="162" x2="228" y2="228" stroke="#ffffff" stroke-width="1.3" opacity="0.9"/>
-                    <!-- Поплавок -->
-                    <g id="fishingBobber" class="bobber-float">
-                        <ellipse cx="228" cy="228" rx="3.8" ry="5.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.2"/>
-                        <path d="M224.5,228 L231.5,228" stroke="#ffffff" stroke-width="1.5"/>
-                    </g>
-                </g>
-
-                <!-- ВЫТАЩЕННЫЙ ТРОФЕЙ (РЫБА ИЛИ АКУЛА-ХИЩНИК) -->
-                <g id="caughtTrophyGroup">
-                    <!-- Крючок и трос сверху -->
-                    <line x1="232" y1="74" x2="232" y2="112" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="3 2"/>
-                    <path d="M232,112 L232,122 C232,128 225,128 225,122" fill="none" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
-
-                    <!-- Визуал мирной/бонусной рыбы -->
-                    <g id="peacefulFishSvg">
-                        <polygon id="trophyTail" points="232,188 212,210 252,210" fill="#0369a1" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
-                        <polygon id="trophyFinL" points="210,152 194,165 211,170" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/>
-                        <polygon id="trophyFinR" points="254,152 270,165 253,170" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/>
-                        <path id="trophyBody" d="M232,120 C258,134 260,170 232,192 C204,170 206,134 232,120 Z" fill="url(#trophyBodyGrad)" stroke="#ffffff" stroke-width="2.2"/>
-                        <!-- Чешуя и блики -->
-                        <path d="M223,138 Q232,145 241,138 M220,154 Q232,163 244,154 M223,170 Q232,178 241,170" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
-                        <circle cx="223" cy="134" r="4.2" fill="#ffffff"/>
-                        <circle cx="223" cy="134" r="2.1" fill="#020617"/>
-                    </g>
-
-                    <!-- Визуал АКУЛЫ-ХИЩНИКА (при проигрыше) -->
-                    <g id="predatorSharkSvg" style="display: none;">
-                        <polygon points="232,190 210,214 232,204 254,214" fill="#334155" stroke="#ef4444" stroke-width="1.6"/>
-                        <polygon points="208,154 186,172 210,174" fill="#475569" stroke="#ef4444" stroke-width="1.4"/>
-                        <polygon points="256,154 278,172 254,174" fill="#475569" stroke="#ef4444" stroke-width="1.4"/>
-                        <path d="M232,116 C262,132 264,172 232,194 C200,172 202,132 232,116 Z" fill="#1e293b" stroke="#ef4444" stroke-width="2.2"/>
-                        <!-- Зубастая пасть -->
-                        <path d="M218,144 Q232,158 246,144 Q232,150 218,144 Z" fill="#dc2626"/>
-                        <polygon points="222,146 225,151 228,146 232,152 236,146 239,151 242,146" fill="#ffffff"/>
-                        <!-- Злые красные глаза -->
-                        <circle cx="220" cy="133" r="3.5" fill="#ef4444"/>
-                        <circle cx="244" cy="133" r="3.5" fill="#ef4444"/>
-                    </g>
-
-                    <!-- Неоновый бейдж с названием и множителем -->
-                    <rect x="188" y="158" width="88" height="22" rx="7" fill="rgba(2, 6, 23, 0.94)" stroke="#facc15" stroke-width="1.6" id="trophyBadgeRect"/>
-                    <text id="trophyBadgeText" x="232" y="173" fill="#facc15" font-size="11" font-weight="900" text-anchor="middle">ОКУНЬ x1.25</text>
-                </g>
-            </svg>
 
             <!-- Всплывающий результат заброса -->
             <div class="fishing-win-popup" id="fishingWinPopup">
@@ -11238,6 +11230,132 @@ applyPcMode();
   })).observe(history, { childList: true });
 })();
 </script>
-</body>
+<style id="ice-fishing-theme">
+/* Ice Fishing — арктическое оформление */
+#fishingPage {
+  --ice: #7de5ff;
+  --frost: #a8f4e6;
+  --edge: rgba(113, 210, 255, .25);
+  position: relative;
+  isolation: isolate;
+  color: #f3fbff;
+}
+#fishingPage::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 25% 12%, rgba(16, 185, 170, .16), transparent 40%),
+    radial-gradient(ellipse at 75% 25%, rgba(56, 120, 255, .19), transparent 43%),
+    linear-gradient(165deg, #091c30, #07101f 55%, #070b15);
+}
+#fishingPage .rg-header {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 12px;
+}
+#fishingPage .rg-logo {
+  color: #e7faff;
+  letter-spacing: .06em;
+  text-shadow: 0 0 18px rgba(71, 205, 255, .35);
+}
+#fishingPage .rg-logo span { color: var(--ice); }
+#fishingPage .rg-balance {
+  border: 1px solid var(--edge);
+  background: #10273c;
+  border-radius: 12px;
+}
+#fishingPage .fishing-display {
+  height: clamp(270px, 76vw, 385px);
+  border: 1px solid #4b9cc0;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 35% 20%, #147b83, #144778 42%, #07182d 78%);
+  box-shadow: 0 12px 35px #020a17a8, 0 0 22px #169fc525,
+    inset 0 0 18px #7de5ff35;
+}
+#fishingPage .fishing-display::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #b5eeff44;
+  border-radius: 18px;
+  z-index: 11;
+  pointer-events: none;
+}
+#fishingPage .fishing-display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(180deg, #07172a33, transparent 32%, transparent 78%, #07172a44);
+}
+#fishingPage .fishing-live-banner,
+#fishingPage .fishing-pot-hud {
+  border: 1px solid #8bdcff66;
+  background: #092039df;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px #03132280;
+}
+#fishingPage .fishing-live-badge {
+  background: #73e6cf;
+  color: #082c32;
+  border-radius: 6px;
+}
+#fishingPage .fishing-pot-val { color: #a8f4e6; }
+#fishingPage .fishing-pot-lbl { color: #a1cde2; }
+#fishingPage .fishing-ladder {
+  gap: 5px;
+  margin: 12px 0;
+}
+#fishingPage .ladder-step {
+  background: linear-gradient(150deg, #153047, #0d1b2e);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 7px 1px;
+}
+#fishingPage .ladder-step.current {
+  border-color: var(--ice);
+  box-shadow: 0 0 12px #38bdf855;
+}
+#fishingPage .ladder-step.current .ladder-step-mult { color: var(--ice); }
+#fishingPage .betting-box,
+#fishingPage .game-personal-stats {
+  background: linear-gradient(145deg, #12283d, #0d1729);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  box-shadow: 0 7px 22px #030b1680;
+}
+#fishingPage .bet-number { color: #dcf8ff; }
+#fishingPage .chip,
+#fishingPage .btn-chg,
+#fishingPage .btn-return {
+  background: #162b40;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  color: #ddf6ff;
+}
+#fishingPage #fishingHoldBtn {
+  background: linear-gradient(110deg, #44c9ef, #8ee9de);
+  color: #092333;
+  border-radius: 13px;
+  border: 0;
+}
+#fishingPage .rg-history .history-pill {
+  background: #10283b;
+  border-radius: 999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #fishingPage .aurora-glow,
+  #fishingPage .snow-overlay,
+  #fishingPage .fisherman-bob,
+  #fishingPage .bobber-float,
+  #fishingPage .water-ripple,
+  #fishingPage .chimney-smoke { animation: none !important; }
+}
+
+</style><style id="ice-scene-v2-style">#fishingPage .fisherman-bob{transform-origin:88px 212px}#fishingPage .water-ripple{transform-origin:259px 233px}</style></body>
 </html>
 
