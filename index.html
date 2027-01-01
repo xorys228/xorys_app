@@ -5953,29 +5953,12 @@ img.xorys-game-pointer {
             </div>
         </div>
 
-        <!-- 2.5 КАРТОЧКА КЕШБЭКА МАРКЕТА -->
-        <div class="xorys-cashback-card" id="profileCashbackCard">
-            <div class="xorys-cb-top">
-                <div>
-                    <div class="xorys-cb-label">Кешбэк с друзей • 2.4%</div>
-                    <div class="xorys-cb-value"><span id="profileCashbackTotal">0</span> ★</div>
-                    <div class="xorys-cb-sub">Идёт на ваш баланс с покупок приглашённых</div>
-                </div>
-                <div class="xorys-cb-badge">50 ★ → 1.2 ★</div>
-            </div>
-
-            <div class="xorys-cb-actions">
-                <button type="button" class="xorys-cb-btn-primary" onclick="inviteFriendTelegram()">
-                    Пригласить
-                </button>
-                <button type="button" class="xorys-cb-btn-secondary" onclick="copyReferralLink()">
-                    Копировать ссылку
-                </button>
-            </div>
+        <div class="pf-tabs">
+            <button type="button" class="on" data-pf="wallet"><i class="fa-solid fa-wallet"></i>КОШЕЛЁК</button>
+            <button type="button" data-pf="bonus"><i class="fa-solid fa-gift"></i>БОНУСЫ</button>
+            <button type="button" data-pf="history"><i class="fa-solid fa-clock-rotate-left"></i>ИСТОРИЯ</button>
         </div>
-
-      <!-- 3. БЛОК ВЫВОДА ЗВЁЗД -->
-        <div class="profile-feature-card">
+        <div class="pf-pane on" data-pf="wallet"><div class="profile-feature-card">
             <div class="feature-card-header">
                 <div class="feature-title-wrap">
                     <div class="feature-icon-box">
@@ -5997,25 +5980,7 @@ img.xorys-game-pointer {
                 <i class="fa-solid fa-paper-plane" style="margin-right: 6px;"></i> ВЫВЕСТИ ЗВЁЗДЫ
             </button>
         </div>
-
-        <!-- Мои заказы и статусы номеров -->
-<div class="profile-feature-card">
-    <div class="feature-card-header">
-        <div class="feature-title-wrap">
-            <div class="feature-icon-box">
-                <i class="fa-solid fa-sim-card"></i>
-            </div>
-            <div class="feature-title-text">
-                <h3>МОИ ЗАКАЗЫ (НОМЕРА)</h3>
-                <p>Статусы выдачи и SMS-коды</p>
-            </div>
-        </div>
-    </div>
-    <div id="my-orders-list"></div>
-</div>
-
-<!-- Лимиты и история выводов -->
-<div class="profile-feature-card">
+        <div class="profile-feature-card">
     <div class="feature-card-header">
         <div class="feature-title-wrap">
             <div class="feature-icon-box">
@@ -6028,10 +5993,8 @@ img.xorys-game-pointer {
         </div>
     </div>
     <div id="profile-withdrawals-box"></div>
-</div>
-
-        <!-- 4. Ежедневный бонус -->
-        <div class="profile-feature-card">
+</div></div>
+        <div class="pf-pane" data-pf="bonus"><div class="profile-feature-card">
             <div class="feature-card-header">
                 <div class="feature-title-wrap">
                     <div class="feature-icon-box">
@@ -6048,8 +6011,6 @@ img.xorys-game-pointer {
                 ЗАБРАТЬ +1 ЗВЕЗДУ ЗА ВХОД
             </button>
         </div>
-
-        <!-- 5. Пригласить друзей -->
         <div class="profile-feature-card">
             <div class="feature-card-header">
                 <div class="feature-title-wrap">
@@ -6073,32 +6034,26 @@ img.xorys-game-pointer {
                 <button class="btn-invite-friend" onclick="inviteFriendTelegram()">
                     <i class="fa-solid fa-paper-plane"></i> ПРИГЛАСИТЬ ДРУГА
                 </button>
-                <button class="btn-sim-ref" onclick="claimReferralBonus()" title="Начислить награду за приглашённого друга">
-                    +1.5 ★
-                </button>
+            </div>
+        <div class="pf-cashback" id="profileCashbackCard">
+                <div><span>Кешбэк с друзей 2.4%</span><small>50 ★ их покупки = 1.2 ★ вам</small></div>
+                <b><span id="profileCashbackTotal" style="display:inline;font-size:inherit;color:inherit">0</span> ★</b>
+            </div>
+        </div></div>
+        <div class="pf-pane" data-pf="history"><div class="profile-feature-card">
+    <div class="feature-card-header">
+        <div class="feature-title-wrap">
+            <div class="feature-icon-box">
+                <i class="fa-solid fa-sim-card"></i>
+            </div>
+            <div class="feature-title-text">
+                <h3>МОИ ЗАКАЗЫ (НОМЕРА)</h3>
+                <p>Статусы выдачи и SMS-коды</p>
             </div>
         </div>
-
-        <!-- 6. НАСТРОЙКИ ЗВУКА И ВИБРАЦИИ -->
-        <div class="profile-feature-card">
-            <div class="feature-card-header">
-                <div class="feature-title-wrap">
-                    <div class="feature-icon-box">
-                        <i class="fa-solid fa-sliders"></i>
-                    </div>
-                    <div class="feature-title-text">
-                        <h3>НАСТРОЙКИ</h3>
-                        <p>Звук и вибрация в приложении</p>
-                    </div>
-                </div>
-            </div>
-            <div style="display: flex; gap: 10px; margin-top: 10px;">
-                <button id="soundToggleBtn" class="card-action-btn" style="flex: 1;" onclick="toggleSoundSetting()">ЗВУК: ВКЛ</button>
-                <button id="hapticToggleBtn" class="card-action-btn" style="flex: 1;" onclick="toggleHapticSetting()">ВИБРАЦИЯ: ВКЛ</button>
-            </div>
-        </div>
-
-        <!-- 7. Последние операции -->
+    </div>
+    <div id="my-orders-list"></div>
+</div>
         <div class="profile-feature-card" style="margin-bottom: 6px;">
             <div class="feature-card-header" style="margin-bottom: 6px;">
                 <div class="feature-title-wrap">
@@ -6112,7 +6067,14 @@ img.xorys-game-pointer {
                 </div>
             </div>
             <div class="activity-list" id="profileActivityList"></div>
+        </div></div>
+        <div class="pf-settings">
+            <button id="soundToggleBtn" type="button" class="on" onclick="toggleSoundSetting()">ЗВУК: ВКЛ</button>
+            <button id="hapticToggleBtn" type="button" class="on" onclick="toggleHapticSetting()">ВИБРАЦИЯ: ВКЛ</button>
         </div>
+        <script>document.querySelectorAll('#profile .pf-tabs button').forEach(b=>b.onclick=()=>{
+            document.querySelectorAll('#profile [data-pf]').forEach(e=>e.classList.toggle('on',e.dataset.pf===b.dataset.pf));
+            if(window.triggerHaptic)triggerHaptic('impact','light');});</script>
     </div>
     
     <!-- Нижняя панель навигации -->
@@ -6502,14 +6464,12 @@ img.xorys-game-pointer {
 
             if (soundBtn) {
                 soundBtn.innerText = soundEnabled ? 'ЗВУК: ВКЛ' : 'ЗВУК: ВЫКЛ';
-                soundBtn.style.background = soundEnabled ? '#ffffff' : 'rgba(255, 255, 255, 0.05)';
-                soundBtn.style.color = soundEnabled ? '#020203' : 'rgba(255, 255, 255, 0.5)';
+                soundBtn.classList.toggle('on', !!soundEnabled);
             }
 
             if (hapticBtn) {
                 hapticBtn.innerText = hapticEnabled ? 'ВИБРАЦИЯ: ВКЛ' : 'ВИБРАЦИЯ: ВЫКЛ';
-                hapticBtn.style.background = hapticEnabled ? '#ffffff' : 'rgba(255, 255, 255, 0.05)';
-                hapticBtn.style.color = hapticEnabled ? '#020203' : 'rgba(255, 255, 255, 0.5)';
+                hapticBtn.classList.toggle('on', !!hapticEnabled);
             }
         }
 
@@ -11601,6 +11561,43 @@ applyPcMode();
 @keyframes mkDot{0%,70%,100%{opacity:.35}35%{opacity:1}}
 @keyframes mkSpark{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.9;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#marketMainView .game-visual-left *{animation:none!important}}
+</style>
+<style id="pf2-style">
+#profile .profile-hero-card{border:1px solid #ffffff12!important;border-radius:22px;background:linear-gradient(160deg,#16213a,#0b0f1b)!important;box-shadow:inset 0 1px 0 #ffffff10;padding:14px}
+#profile .profile-wallet-panel{border:0;border-radius:16px;background:#ffffff0a}
+#profile .wallet-balance-value{font-size:26px}
+#profile .wallet-balance-value i{color:#f5bd2e}
+#profile .btn-deposit-tg{border-radius:13px;background:#2c4a7c;border:1px solid #4a74b866;box-shadow:none}
+#profile .profile-stats-grid{gap:0;border-radius:18px;background:#ffffff08;border:1px solid #ffffff0f;padding:4px 0}
+#profile .stat-mini-card{background:none!important;border:0!important;box-shadow:none!important}
+#profile .stat-mini-card+.stat-mini-card{border-left:1px solid #ffffff14!important;border-radius:0}
+.pf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:12px;border-radius:16px;background:#ffffff0a}
+.pf-tabs button{border:0;border-radius:12px;padding:11px 4px;background:none;color:#ffffff80;font-size:10.5px;font-weight:800;cursor:pointer}
+.pf-tabs button i{margin-right:6px}
+.pf-tabs button.on{background:linear-gradient(120deg,#2c4a7c,#453670);color:#fff}
+.pf-pane{display:none}
+.pf-pane.on{display:block;animation:pfIn .22s ease}
+@keyframes pfIn{from{opacity:0;transform:translateY(5px)}}
+#profile .profile-feature-card{border:1px solid #ffffff10!important;border-radius:20px;background:linear-gradient(160deg,#131b30,#0b0f1b)!important;box-shadow:inset 0 1px 0 #ffffff0d;margin-bottom:10px!important}
+#profile .feature-icon-box{background:#ffffff0d;border:0;color:#a9c4ee;border-radius:12px}
+#profile .reward-pill-badge{background:#ffffff0d;border:0;color:#cbd9f2}
+#profile :is(.modal-buy-btn,.btn-claim-daily:not(.claimed),.btn-invite-friend){border:1px solid #4a74b866!important;border-radius:13px;background:#2c4a7c!important;box-shadow:none!important;color:#fff!important}
+#profile .ref-actions-row .btn-invite-friend{flex:1}
+.pf-cashback{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:11px 12px;border-radius:14px;background:#ffffff08}
+.pf-cashback span{display:block;font-size:11px;font-weight:800;color:#fff}
+.pf-cashback small{display:block;margin-top:3px;font-size:9.5px;font-weight:700;color:#ffffff73}
+.pf-cashback b{flex-shrink:0;font-size:17px;font-weight:800;color:#ffd76a}
+.pf-settings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.pf-settings button{border:1px solid #ffffff12;border-radius:13px;padding:11px;background:#ffffff06;color:#ffffff66;font-size:10px;font-weight:800;cursor:pointer}
+.pf-settings button.on{background:#2c4a7c4d;border-color:#4a74b866;color:#fff}
+html.xorys-pc #profile > :is(.pf-tabs,.pf-pane,.pf-settings){grid-column:1/-1;margin-bottom:0}
+html.xorys-pc .pf-pane.on{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+html.xorys-pc .pf-pane .profile-feature-card{margin:0!important}
+#profile .profile-avatar{width:46px;height:46px;border-radius:14px;font-size:18px}
+#profile .profile-wallet-panel{margin-top:10px;padding:10px 12px}
+#profile .profile-hero-card,#profile .profile-stats-grid{margin-bottom:10px}
+#profile .stat-mini-card{padding:7px 4px}
+.pf-tabs button{padding:10px 4px}
 </style>
 <style>
 /* подиум с собаками */
