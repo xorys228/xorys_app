@@ -5966,14 +5966,14 @@ img.xorys-game-pointer {
                     </div>
                     <div class="feature-title-text">
                         <h3>ВЫВОД ЗВЁЗД</h3>
-                        <p>Доступно от 100 звёзд</p>
+                        <p>Доступно от 50 звёзд, без лимитов</p>
                     </div>
                 </div>
                 <div class="reward-pill-badge">Мин. 100 ★</div>
             </div>
             
             <div style="margin: 12px 0 10px 0;">
-                <input type="number" id="profileWithdrawInput" class="stars-manual-input" style="width: 100%; font-size: 15px; padding: 10px;" min="100" placeholder="Введите от 100 звёзд" value="100">
+                <input type="number" id="profileWithdrawInput" class="stars-manual-input" style="width: 100%; font-size: 15px; padding: 10px;" min="50" placeholder="Введите от 50 звёзд" value="50">
             </div>
 
             <button class="modal-buy-btn" onclick="requestWithdrawFromProfile()">
@@ -6228,6 +6228,7 @@ img.xorys-game-pointer {
         <button type="button" class="review-tab-btn" data-cat="stars" onclick="selectReviewCategory('stars', this)">
             ЗВЁЗДЫ (<span id="revCountStars">0</span>)
         </button>
+        <button type="button" class="review-tab-btn" data-cat="withdraw" onclick="selectReviewCategory('withdraw', this)">ВЫВОД</button>
         <button type="button" class="review-tab-btn" data-cat="numbers" onclick="selectReviewCategory('numbers', this)">
             НОМЕРА (<span id="revCountNumbers">0</span>)
         </button>
@@ -11956,6 +11957,76 @@ html.xorys-pc .pf-pane .profile-feature-card{margin:0!important}
     });
   }
   requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(() => {
+  const initData = () => window.Telegram?.WebApp?.initData || "";
+  const post = async (path, body) => (await fetch(`${API_BASE}${path}`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...body, init_data: initData() }) })).json();
+  if (typeof REVIEW_CATEGORY_LABELS === "object") REVIEW_CATEGORY_LABELS.withdraw = "ВЫВОД";
+
+  // история выводов хранится на сервере
+  let items = [];
+  const names = { pending: "В обработке", done: "Выполнен", rejected: "Отклонён, звёзды возвращены" };
+  window.renderWithdrawalsSection = (id = "profile-withdrawals-box") => {
+    const box = document.getElementById(id);
+    if (!box) return;
+    box.innerHTML = items.length ? items.map((w) =>
+      `<div class="xorys-order-meta" style="display:flex;justify-content:space-between;padding:8px 0">
+        <span>${Number(w.amount)} ★ · ${new Date(w.created_at * 1000).toLocaleDateString("ru-RU")}</span><b>${names[w.status] || ""}</b></div>`).join("")
+      : '<div class="xorys-order-meta">Выводов пока нет</div>';
+  };
+  const load = async () => {
+    try { const data = await post("/api/withdraw_history", {}); if (data.ok) { items = data.items; window.renderWithdrawalsSection(); } } catch {}
+  };
+  load();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+
+  let sending = false;
+  window.requestWithdrawFromProfile = async () => {
+    const amount = Math.floor(Number(document.getElementById("profileWithdrawInput").value));
+    if (sending) return;
+    if (!(amount >= 50)) return showToast("Минимум для вывода: 50 звёзд!");
+    if (amount > starsBalance) return showToast("Недостаточно звёзд на балансе!");
+    sending = true;
+    try {
+      const data = await post("/api/withdraw", { amount });
+      if (!data.ok) return showToast(data.error || "Ошибка при отправке заявки");
+      starsBalance = Number((starsBalance - amount).toFixed(1));
+      updateBalanceUI();
+      document.getElementById("profileWithdrawModal")?.classList.remove("open");
+      showToast(`Заявка на вывод ${amount} ★ отправлена!`);
+      await load();
+    } catch { showToast("Сервер недоступен. Попробуйте позже."); }
+    finally { sending = false; }
+  };
+
+  // лайв-линия в апгрейдере
+  const history = document.getElementById("upgradeHistory");
+  const head = document.querySelector("#upgradeView .xu-head");
+  if (!history || !head) return;
+  const line = document.createElement("div");
+  line.className = "rg-history";
+  line.style.cssText = "display:flex;gap:6px;overflow-x:auto;margin-top:10px";
+  head.after(line);
+  const paint = () => {
+    const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const nick = "@" + (user?.username || user?.first_name || "игрок");
+    line.replaceChildren(...[...history.children].map((li) => {
+      const pill = document.createElement("div");
+      pill.className = "history-pill";
+      pill.style.cssText = "flex:none;white-space:nowrap";
+      const delta = document.createElement("b");
+      delta.textContent = " " + (li.querySelector("strong")?.textContent || "");
+      delta.style.color = li.classList.contains("is-win") ? "#3dff9a" : "#ff4d6d";
+      pill.append(nick, delta);
+      return pill;
+    }));
+  };
+  new MutationObserver(paint).observe(history, { childList: true, subtree: true });
+  paint();
 })();
 </script>
 </body>
