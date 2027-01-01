@@ -12062,6 +12062,172 @@ html #profile .pf-tabs>.on,html #profile :is(.btn-deposit-tg,.btn-claim-daily,.b
 html #profile .pf-settings button{color:#fff;padding-top:13px;padding-bottom:13px;background:linear-gradient(135deg,#123a63,#2a1f6b)!important;box-shadow:inset 0 1px 0 #ffffff22,0 4px 0 #0a1030}
 html #profile .pf-tabs>*:active,html #profile .pf-settings button:active,html #profile button:active{transform:translateY(3px);filter:brightness(1.15)}
 html #profile .activity-list>*{border:0!important;background:linear-gradient(90deg,#14305a,#1b1c4a)!important}
+/* разноцветный фон и удобные кнопки */
+html #profile{isolation:isolate}
+html #profile::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 42% at 0 8%,#7c3aed80,transparent 70%),radial-gradient(70% 40% at 100% 22%,#ec489966,transparent 70%),radial-gradient(80% 45% at 0 70%,#06b6d455,transparent 70%),radial-gradient(70% 45% at 100% 90%,#f59e0b3d,transparent 70%),#0a0a18}
+html #profile .profile-wallet-panel{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:12px}
+html #profile .profile-wallet-panel>*{align-self:stretch;justify-content:center}
+html #profile .btn-deposit-tg{width:100%;min-height:52px;font-size:14px}
+html #profile .pf-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:20}
+html #profile .pf-tabs>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;font-size:12px}
+html #profile .pf-tabs i{font-size:20px}
+html #profile .profile-feature-card button,html #profile .profile-feature-card input{min-height:52px;font-size:15px}
+html #profile .pf-settings button{min-height:52px;font-size:13px}
+/* мягкий переливающийся фон и компактные кнопки */
+html #profile::before{inset:-25%;background:radial-gradient(40% 32% at 25% 22%,#8b7cf64d,transparent 70%),radial-gradient(38% 30% at 78% 32%,#e88fc233,transparent 70%),radial-gradient(45% 34% at 28% 72%,#5cc8d633,transparent 70%),radial-gradient(40% 32% at 75% 80%,#8aa8ff33,transparent 70%),#0c0e1a;animation:xpFlow 14s ease-in-out infinite alternate}
+@keyframes xpFlow{0%{transform:translate(-6%,-4%) rotate(0);filter:hue-rotate(0)}50%{transform:translate(5%,3%) rotate(8deg);filter:hue-rotate(25deg)}100%{transform:translate(-2%,7%) rotate(-7deg);filter:hue-rotate(-25deg)}}
+@media(prefers-reduced-motion:reduce){html #profile::before{animation:none}}
+html #profile .profile-wallet-panel{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;padding:12px 14px;border-radius:18px;background:#ffffff0d!important;box-shadow:none!important}
+html #profile .profile-wallet-panel>*{align-self:center}
+html #profile .btn-deposit-tg{width:auto;min-height:36px;font-size:11px;padding:0 14px}
+html #profile .pf-tabs{position:static;display:flex;gap:4px;padding:4px;border-radius:999px;background:#ffffff0d!important}
+html #profile .pf-tabs>*,html #profile .pf-tabs>.on{flex:1;flex-direction:row;min-height:36px;padding:0 8px;gap:6px;font-size:11px;border-radius:999px!important;background:none!important;box-shadow:none!important;color:#9aa6c4}
+html #profile .pf-tabs>.on{background:#ffffff1f!important;color:#fff!important}
+html #profile .pf-tabs i{font-size:12px}
+html #profile :is(.btn-deposit-tg,.btn-claim-daily,.btn-copy-ref,.btn-invite-friend,.modal-buy-btn){background:linear-gradient(120deg,#7aa2f7,#a78bfa)!important;box-shadow:none!important;border-radius:12px!important}
+html #profile .profile-feature-card button,html #profile .profile-feature-card input{min-height:40px;font-size:13px}
+html #profile .pf-settings{display:flex;justify-content:center;gap:8px}
+html #profile .pf-settings button{flex:0 0 auto;width:auto;min-height:32px;padding:0 14px;font-size:10px;border-radius:999px!important;background:#ffffff0d!important;box-shadow:none!important;color:#b9c4e0}
+/* карточка баланса */
+html #profile .profile-wallet-panel{position:relative;overflow:hidden;padding:16px 16px 16px 76px;border-radius:24px;background:linear-gradient(120deg,#2a2350,#1d2a52 55%,#173a4d)!important;box-shadow:0 14px 30px #0006!important}
+html #profile .profile-wallet-panel::before{content:"★";position:absolute;left:14px;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:27px;color:#7a4b00;background:radial-gradient(circle at 32% 25%,#fff6c9,#ffd45a 40%,#e29a12);box-shadow:0 0 0 5px #ffd45a26,0 0 22px #ffb83066}
+html #profile .profile-wallet-panel::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff1f,transparent);animation:xpShine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes xpShine{0%,55%{left:-60%}100%{left:130%}}
+html #profile .profile-wallet-panel>*{position:relative;z-index:1}
+html #profile .wallet-balance-label{font-size:10px;letter-spacing:.08em;color:#aab6e0}
+html #profile .profile-wallet-panel .fa-star{display:none}
+html #profile .profile-wallet-panel .btn-deposit-tg{min-height:38px;border-radius:999px!important;background:#fff!important;color:#1d2352!important}
+@media(prefers-reduced-motion:reduce){html #profile .profile-wallet-panel::after{animation:none}}
+/* звезда Telegram и круглая кнопка */
+html #profile .profile-wallet-panel::before{content:"";background:url(data:image/png;base64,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) center/contain no-repeat;width:52px;height:52px;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 12px #ffb80088)}
+html #profile .profile-wallet-panel .btn-deposit-tg{position:relative;width:46px!important;height:46px;min-height:46px;flex:none;margin:0 6px 14px 0;padding:0!important;font-size:0!important;overflow:visible;border-radius:50%!important;background:linear-gradient(140deg,#ffe15a,#ff9f0a)!important;box-shadow:0 0 0 5px #ffc32b26,0 6px 18px #ff9f0a66!important}
+html #profile .profile-wallet-panel .btn-deposit-tg::before{content:"+";font-size:30px;line-height:1;font-weight:700;color:#4a2b00;transition:rotate .25s}
+html #profile .profile-wallet-panel .btn-deposit-tg:active::before{rotate:90deg}
+html #profile .profile-wallet-panel .btn-deposit-tg::after{content:"Пополнить";position:absolute;top:calc(100% + 7px);left:50%;translate:-50% 0;font-size:9px;color:#ffd978;white-space:nowrap}
 </style>
+<style id="xs-style">
+html #profile .xs-btns{display:flex;gap:8px;flex:none}
+html #profile .profile-wallet-panel .xs-btns button{width:auto!important;height:38px;min-height:38px;margin:0!important;padding:0 14px!important;font-size:11px!important;font-weight:800;border:0!important;border-radius:12px!important;box-shadow:none!important;background:#ffffff1a!important;color:#fff!important;cursor:pointer}
+html #profile .profile-wallet-panel .xs-btns .btn-deposit-tg{background:#ffc928!important;color:#3a2400!important}
+html #profile .profile-wallet-panel .xs-btns button::before,html #profile .profile-wallet-panel .xs-btns button::after{content:none!important}
+.xs-tap{cursor:pointer}
+#xsSheet{position:fixed;inset:0;z-index:9999;background:#000a;display:none;align-items:flex-end;justify-content:center}
+#xsSheet>div{width:100%;max-width:520px;max-height:70%;overflow:auto;background:#121626;color:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.xs-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:10px}
+.xs-head button{border:0;background:#ffffff14;color:#fff;border-radius:50%;width:32px;height:32px;font-size:18px}
+.xs-row{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;margin-bottom:6px;border-radius:12px;background:#ffffff0a;font-size:13px}
+.xs-row small{display:block;opacity:.55;font-size:10px}
+.xs-row .w{color:#4ade80}.xs-row .l{color:#fb7185}
+</style>
+<script>
+(function(){
+  const KEY='xorysMyGames';
+  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+  const save=l=>{try{localStorage.setItem(KEY,JSON.stringify(l.slice(0,200)))}catch(e){}};
+  if(!read()&&typeof loadAllGameHistories==='function'){   // переносим то, что уже сохранено
+    save(Object.entries(loadAllGameHistories()||{}).flatMap(([game,l])=>(l||[]).map(x=>({game,outcome:x.outcome,amount:x.amount,ts:x.ts}))).sort((a,b)=>b.ts-a.ts));
+  }
+  const orig=window.recordPersonalGameOutcome;
+  if(orig)window.recordPersonalGameOutcome=function(outcome,amount,game){
+    if(game)save([{game,outcome,amount:Math.abs(Number(amount)||0),ts:Date.now()},...(read()||[])]);
+    return orig.apply(this,arguments);
+  };
+
+  const sheet=document.createElement('div');sheet.id='xsSheet';document.body.appendChild(sheet);
+  function open(onlyWins){
+    const list=(read()||[]).filter(x=>!onlyWins||x.outcome==='win');
+    sheet.innerHTML='<div><div class="xs-head"><span></span><button type="button">×</button></div></div>';
+    const box=sheet.firstChild;
+    box.querySelector('span').textContent=(onlyWins?'Мои выигрыши':'Мои игры')+' · '+list.length;
+    for(const x of list){
+      const win=x.outcome==='win',row=document.createElement('div');row.className='xs-row';
+      row.innerHTML='<span><b></b><small></small></span><b class="'+(win?'w':'l')+'"></b>';
+      row.querySelector('b').textContent=x.game;
+      row.querySelector('small').textContent=new Date(x.ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      row.lastChild.textContent=(win?'Выигрыш +':'Проигрыш −')+x.amount+' ★';
+      box.appendChild(row);
+    }
+    if(!list.length)box.insertAdjacentHTML('beforeend','<div class="xs-row">Пока пусто</div>');
+    sheet.style.display='flex';
+  }
+  sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('button'))sheet.style.display='none';});
+  for(const [id,wins] of [['statGamesPlayed',false],['statTotalWon',true]]){
+    const c=document.getElementById(id)?.parentElement;
+    if(c){c.classList.add('xs-tap');c.addEventListener('click',()=>open(wins));}
+  }
+
+  const dep=document.querySelector('#profile .profile-wallet-panel .btn-deposit-tg');
+  if(dep){
+    const wrap=document.createElement('div');wrap.className='xs-btns';dep.before(wrap);
+    dep.textContent='Пополнить';
+    const out=document.createElement('button');out.type='button';out.textContent='Вывести';
+    out.onclick=()=>{
+      const tab=document.querySelector('#profile .pf-tabs [data-pf="wallet"]');tab?.click();
+      document.querySelector('#profile .pf-pane[data-pf="wallet"]')?.scrollIntoView({behavior:'smooth',block:'center'});
+    };
+    wrap.append(dep,out);
+  }
+})();
+</script>
+<style id="xo-style">
+html #profile::before{inset:0;animation:none;filter:none;transform:none;background:radial-gradient(90% 45% at 50% 0,#1d4ed84d,transparent 70%),#080b13}
+html #profile .profile-wallet-panel{background:#0f1523!important;border:1px solid #3b82f633!important;box-shadow:none!important}
+html #profile .profile-wallet-panel::after{display:none}
+html #profile .profile-stats-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:none!important;padding:0}
+html #profile .profile-stats-grid>*,html #profile .xo-nav button{background:#0f1523!important;border:1px solid #3b82f62e!important;border-radius:16px!important}
+html #profile .profile-stats-grid>*{padding:14px 4px;text-align:center}
+html #profile .xo-hide,html #profile .pf-tabs,html #profile:not([data-xo]) .pf-pane{display:none!important}
+html #profile .xo-nav{display:grid;gap:8px;margin:10px 0}
+html #profile .xo-nav button{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;color:#fff;font:700 13px inherit;cursor:pointer}
+html #profile .xo-nav button::after{content:"›";font-size:22px;color:#60a5fa}
+.xo-tg{width:18px;height:18px;vertical-align:-2px;margin-left:7px;fill:#38bdf8}
+#xoSheet{position:fixed;inset:0;z-index:9999;background:#000a;display:none;align-items:flex-end;justify-content:center}
+#xoSheet>div{width:100%;max-width:520px;max-height:70%;overflow:auto;background:#0f1523;color:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+</style>
+<script>
+(function(){
+  const p=document.getElementById('profile');if(!p)return;
+  const name=p.querySelector('.profile-display-name');
+  if(name){const svg=document.createElement('span');
+    svg.innerHTML='<svg class="xo-tg" viewBox="0 0 24 24" aria-label="Telegram"><path d="M22 3 2 11l6 2 2 7 3-4 5 4zM9 13l9-6-7 8z"/></svg>';name.after(svg);
+    const row=document.createElement('div');name.before(row);row.append(name,svg);row.style.cssText='display:flex;align-items:center;justify-content:center;max-width:100%';}
+
+  const grid=p.querySelector('.profile-stats-grid');
+  document.getElementById('statTotalWon')?.parentElement.classList.add('xo-hide');
+  const date=document.createElement('div');date.className='stat-mini-card';
+  date.innerHTML='<div class="stat-mini-val">—</div><div class="stat-mini-lbl">РЕГИСТРАЦИЯ</div>';grid?.append(date);
+
+  const sheet=document.createElement('div');sheet.id='xoSheet';
+  sheet.innerHTML='<div><div class="xs-head"><span></span><button type="button" data-x>×</button></div><div></div><div></div></div>';
+  document.body.append(sheet);
+  const [head,friendsBox,setBox]=sheet.firstChild.children;
+  const settings=p.querySelector('.pf-settings');if(settings)setBox.append(settings);
+  let friends=[];
+  const pane=id=>{p.dataset.xo=id;p.querySelector('.pf-tabs [data-pf="'+id+'"]')?.click();
+    setTimeout(()=>p.querySelector('.pf-pane[data-pf="'+id+'"]')?.scrollIntoView({behavior:'smooth',block:'nearest'}),50);};
+  const show=(title,isFriends)=>{head.firstChild.textContent=title;friendsBox.hidden=!isFriends;setBox.hidden=isFriends;sheet.style.display='flex';};
+  sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-x]'))sheet.style.display='none';});
+  function showFriends(){
+    friendsBox.textContent='';
+    for(const f of friends){const r=document.createElement('div');r.className='xs-row';r.textContent=f&&f!=='отсутствует'?'@'+f:'Друг без ника';friendsBox.append(r);}
+    if(!friends.length)friendsBox.innerHTML='<div class="xs-row">Список пока пуст</div>';
+    const inv=document.createElement('button');inv.type='button';inv.className='xs-row';inv.textContent='Пригласить и получить бонусы';
+    inv.style.cssText='width:100%;justify-content:center;border:0;background:#2563eb;color:#fff';
+    inv.onclick=()=>{sheet.style.display='none';pane('bonus');};friendsBox.append(inv);
+    show('Мои друзья',true);
+  }
+  const nav=document.createElement('div');nav.className='xo-nav';
+  for(const [label,fn] of [['История активности',()=>pane('history')],['Мои друзья',showFriends],['Настройки профиля',()=>show('Настройки',false)]]){
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;nav.append(b);
+  }
+  grid?.after(nav);
+  p.querySelectorAll('.profile-wallet-panel .xs-btns button:not(.btn-deposit-tg)').forEach(b=>b.addEventListener('click',()=>pane('wallet')));
+
+  const base=typeof getApiBaseUrl==='function'?getApiBaseUrl():'';
+  fetch(base+'/api/my_profile',{headers:{'ngrok-skip-browser-warning':'true','X-Telegram-Init-Data':window.Telegram?.WebApp?.initData||''}})
+    .then(r=>r.json()).then(d=>{if(!d.ok)return;friends=d.friends||[];
+      if(d.registered_at)date.firstChild.textContent=new Date(d.registered_at*1000).toLocaleDateString('ru-RU');}).catch(()=>{});
+})();
+</script>
 </body>
 </html>
