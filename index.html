@@ -6408,15 +6408,6 @@ img.xorys-game-pointer {
         </div>
 
 
-    <div class="section-hero-banner" style="padding: 13px 16px;">
-        <div class="banner-top-meta">
-            <span class="banner-kicker"><span class="banner-live-dot"></span> ЛЕНТА В РЕАЛЬНОМ ВРЕМЕНИ</span>
-            <span class="banner-code-tag">REVIEWS</span>
-        </div>
-        <div class="banner-main-title" style="margin-bottom: 2px;">ОТЗЫВЫ ПОКУПАТЕЛЕЙ</div>
-        <div style="font-size: 11px; color: rgba(255,255,255,0.65);">Автоматический сбор из веток группы XORYS</div>
-    </div>
-
     <div class="reviews-tabs-row" id="reviewsTabsRow">
         <button type="button" class="review-tab-btn active" data-cat="all" onclick="selectReviewCategory('all', this)">
             ВСЕ (<span id="revCountAll">0</span>)
@@ -6596,7 +6587,7 @@ img.xorys-game-pointer {
         }
 
         const BOT_USERNAME = 'xorysbot';
-        const API_BASE = (window.location.origin && /^https?:\/\//.test(window.location.origin)) ? window.location.origin.replace(/\/+$/, '') : 'https://womens-tumor-premiere-gauge.trycloudflare.com';
+        const API_BASE = 'https://womens-tumor-premiere-gauge.trycloudflare.com';
 
         /* --- АНИМАЦИЯ ПЕЧАТНОГО ТЕКСТА В БАННЕРАХ --- */
         function initBannerTypewriter(elementId, phrases) {
@@ -7001,6 +6992,23 @@ function switchPage(pageId, buttonElement) {
         }
 
        /* --- ТАБЛИЦА ЛИДЕРОВ --- */
+function xorysAward(rank) {
+    if (rank === 1) return `<svg class="xa xa-cup" viewBox="0 0 64 64">
+        <defs><linearGradient id="xaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#ffc93c"/><stop offset="1" stop-color="#b87400"/></linearGradient></defs>
+        <path d="M17 12H7c0 12 6 18 14 19M47 12h10c0 12-6 18-14 19" fill="none" stroke="url(#xaGold)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M16 6h32v17c0 10-7 17-16 17S16 33 16 23Z" fill="url(#xaGold)"/>
+        <path d="M28 39h8l2 11H26Z" fill="url(#xaGold)"/><rect x="18" y="49" width="28" height="10" rx="3" fill="url(#xaGold)"/>
+        <path d="m32 13 3 6 6.5 1-4.7 4.5 1.1 6.5-5.9-3.1-5.9 3.1 1.1-6.5-4.7-4.5 6.5-1Z" fill="#fff" opacity=".92"/>
+        <path d="M21 9v14c0 4 1 7 4 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>`;
+    const id = rank === 2 ? 'xaSilver' : 'xaBronze';
+    const c = rank === 2 ? ['#ffffff', '#c3cede', '#6f7d93'] : ['#ffd9b3', '#e08a45', '#8a4514'];
+    return `<svg class="xa xa-medal" viewBox="0 0 64 64">
+        <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs>
+        <path d="M12 2h14l11 24H23Z" fill="#3b82f6"/><path d="M52 2H38L27 26h14Z" fill="#ef4467"/>
+        <circle cx="32" cy="42" r="20" fill="url(#${id})"/><circle cx="32" cy="42" r="14.5" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>
+        <text x="32" y="49" text-anchor="middle" font-size="20" font-weight="900" fill="${c[2]}" stroke="#fff" stroke-width="3" paint-order="stroke">${rank}</text></svg>`;
+}
+
 async function renderLeaderboard() {
     const container = document.getElementById('leaderboardList');
     if (!container) return;
@@ -7068,6 +7076,7 @@ async function renderLeaderboard() {
             const rankPill = document.createElement('div');
             rankPill.className = 'leader-rank-pill';
             rankPill.textContent = `#${rank}`;
+            if (rank <= 3) { rankPill.innerHTML = xorysAward(rank); rankPill.setAttribute('aria-label', `Место ${rank}`); }
 
             const avatarWrap = document.createElement('div');
             avatarWrap.className = 'leader-avatar-wrap';
@@ -10249,7 +10258,7 @@ async function loadLiveFeed() {
   if (window.location.origin && window.location.origin.startsWith('http')) {
     return window.location.origin.replace(/\/+$/, '');
   }
-  return 'https://designed-authorized-training-saint.trycloudflare.com';
+  return 'https://womens-tumor-premiere-gauge.trycloudflare.com';
 }
 
 async function sendGameEventToFeed(outcome, amount, game = 'РАКЕТА') {
@@ -11672,6 +11681,28 @@ applyPcMode();
 #reviewsPage .review-user-badge{display:flex;align-items:center;gap:9px;font-style:normal;font-family:inherit;color:#fff}
 .rv-ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;background:linear-gradient(135deg,#38bdf8,#4f46e5)}
 #reviewsPage .review-item-comment{margin:10px 0;padding:10px 13px;border-radius:4px 16px 16px 16px;background:#ffffff0d;overflow-wrap:anywhere}
+</style>
+<style>
+/* кубок и медали */
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-rank-pill{width:46px;height:46px;min-width:0;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+.xa{width:100%;height:100%;overflow:visible}
+.xa-cup{width:58px;height:58px;flex:none;filter:drop-shadow(0 0 10px #ffc93ccc);animation:xaFloat 2.2s ease-in-out infinite}
+.xa-medal{transform-origin:50% 0;filter:drop-shadow(0 4px 8px #0008);animation:xaSwing 3s ease-in-out infinite}
+#leaderboardList .leader-card.rank-1{min-height:196px}
+@keyframes xaFloat{50%{transform:translateY(-4px) scale(1.07)}}
+@keyframes xaSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+
+/* кнопки в стиле игр */
+#reviewsPage .lobby-header .card-action-btn,#addReviewModal #submitReviewBtn{position:relative;overflow:hidden;border:0;border-radius:14px;color:#fff;background:linear-gradient(120deg,#22d3ee,#3b82f6,#7c3aed);box-shadow:0 10px 24px -10px #3b82f6;animation:none;transition:transform .15s}
+#reviewsPage .lobby-header .card-action-btn::after,#addReviewModal #submitReviewBtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff59 50%,transparent 60%);transform:translateX(-100%);animation:xaShine 2.8s infinite;pointer-events:none}
+@keyframes xaShine{60%,100%{transform:translateX(100%)}}
+#reviewsPage .lobby-header .btn-return{border:0;border-radius:14px;background:#ffffff12;color:#fff;transition:transform .15s}
+#reviewsPage .review-tab-btn,#addReviewModal .review-tab-btn,#addReviewModal .chip{border:0;border-radius:12px;padding:11px 14px;background:#ffffff12;color:#fff;animation:none;box-shadow:none;transition:transform .15s,box-shadow .25s}
+#addReviewModal .review-tab-btn{padding:11px 4px}
+#reviewsPage .review-tab-btn.active,#addReviewModal .review-tab-btn.active,#addReviewModal .chip.active-chip{color:#fff;background:linear-gradient(120deg,#22d3ee,#3b82f6,#7c3aed);box-shadow:0 8px 22px -10px #3b82f6}
+#leaderboard button[onclick="openAdminPanel()"]{padding:10px 14px!important;border-radius:12px!important;background:#ffffff12!important;color:#ffffff99!important}
+:is(#reviewsPage,#addReviewModal,#leaderboard) button:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.xa,#reviewsPage .card-action-btn::after,#submitReviewBtn::after{animation:none!important}}
 </style>
 </body>
 </html>
