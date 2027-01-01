@@ -11720,7 +11720,9 @@ applyPcMode();
 
 /* без рамки, мягкий градиент на всю страницу */
 #leaderboard .profile-feature-card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;backdrop-filter:none}
-#leaderboard::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(45% 32% at 50% 36%,#c9a24a12,transparent 70%),radial-gradient(120% 60% at 50% 0%,#17233d,transparent 75%),linear-gradient(180deg,#0c111d,#080b13 55%,#05070b)}
+#leaderboard::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#05060f1f,#05060f59 55%,#05060fb3),linear-gradient(135deg,#d90429,#ff2d75,#7b2ff7,#1d4ed8,#7b2ff7,#ff2d75,#d90429);background-size:100% 100%,320% 320%;animation:lbFlow 12s ease-in-out infinite alternate}
+@keyframes lbFlow{from{background-position:0 0,0% 0%}to{background-position:0 0,100% 100%}}
+@media (prefers-reduced-motion:reduce){#leaderboard::before{animation:none}}
 
 /* звёзды без рамочек */
 #leaderboardList .leader-card .leader-stars-pill{display:flex;align-items:center;gap:4px;border:0!important;background:none!important;box-shadow:none!important;padding:0;font-variant-numeric:tabular-nums}
@@ -11732,8 +11734,8 @@ applyPcMode();
 #leaderboardList .leader-card.rank-3 .leader-stars-pill b{background-image:linear-gradient(180deg,#ffe3c7,#f09a55)}
 
 /* строки игроков */
-#leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3){border-radius:16px!important;padding:11px 16px;background:#ffffff05!important;box-shadow:inset 0 0 0 1px #ffffff0a!important}
-#leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3) .leader-rank-pill{background:none;border:0;box-shadow:none;color:#6f7b93;font-size:13px;font-weight:900}
+#leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3){border-radius:16px!important;padding:11px 16px;background:#0000002e!important;box-shadow:inset 0 0 0 1px #ffffff1f!important}
+#leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3) .leader-rank-pill{background:none;border:0;box-shadow:none;color:#ffffffb3;font-size:13px;font-weight:900}
 #leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3) .leader-avatar-wrap{width:40px;height:40px;padding:1px;border-radius:50%;background:#ffffff26}
 #leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3) :is(.leader-avatar-img,.leader-avatar-fallback){width:100%;height:100%;border:0;border-radius:50%;box-sizing:border-box}
 #leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3) .leader-avatar-fallback{background:#121826}
