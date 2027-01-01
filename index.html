@@ -6373,9 +6373,7 @@ img.xorys-game-pointer {
             <div style="font-size: 11.5px; color: rgba(255,255,255,0.65);">Лучшие игроки XORYS по количеству выигранных звёзд</div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <button onclick="openAdminPanel()" style="background: none; border: none; color: rgba(255,255,255,0.3); font-size: 10px; cursor: pointer; font-weight: 800;">⚙️ АДМИН-ПАНЕЛЬ (@xorysbot)</button>
-        </div>
+        
 
         <div class="profile-feature-card" style="padding: 12px;">
             <div id="leaderboardList" style="display: flex; flex-direction: column; gap: 8px;"></div>
@@ -6587,7 +6585,7 @@ img.xorys-game-pointer {
         }
 
         const BOT_USERNAME = 'xorysbot';
-        const API_BASE = 'https://set-optics-window-corps.trycloudflare.com';
+        const API_BASE = 'https://womens-tumor-premiere-gauge.trycloudflare.com';
 
         /* --- АНИМАЦИЯ ПЕЧАТНОГО ТЕКСТА В БАННЕРАХ --- */
         function initBannerTypewriter(elementId, phrases) {
@@ -7051,7 +7049,7 @@ async function renderLeaderboard() {
 
         leaders.forEach((item, index) => {
             const rank = Number(item.rank || (index + 1));
-            const displayName = item.name || `Игрок #${item.user_id || rank}`;
+            const displayName = String(item.name || `Игрок #${item.user_id || rank}`).replace(/Гравець/g, 'Игрок');
             const cleanInitial = (displayName.replace(/^@/, '').trim()[0] || 'U').toUpperCase();
             const stars = Number(item.stars || 0);
             const isMe = currentUserId && Number(item.user_id) === currentUserId;
@@ -7129,7 +7127,7 @@ async function renderLeaderboard() {
 
             const starsPill = document.createElement('div');
             starsPill.className = 'leader-stars-pill';
-            starsPill.innerHTML = `<b>${stars}</b><i>★</i>`;
+            starsPill.innerHTML = `<b>${stars}</b><svg class="lb-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9Z" fill="#ffc21c" stroke="#ffc21c" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 1.5l-3.1 6.6-7.2.9L7 14l-1.4 7.1L12 17.6Z" fill="#ffe57d"/></svg>`;
 
             card.appendChild(left);
             card.appendChild(starsPill);
@@ -9934,7 +9932,7 @@ function renderReviewsList(items = []) {
     container.innerHTML = items.map(item => {
         const catKey = String(item.category || '').toLowerCase();
         const catLabel = escapeHtml(REVIEW_CATEGORY_LABELS[catKey] || catKey.toUpperCase());
-        const userName = escapeHtml(String(item.user_name || 'Пользователь'));
+        const userName = escapeHtml(String(item.user_name || 'Пользователь').replace(/Гравець/g, 'Игрок'));
         const commentText = escapeHtml(String(item.comment || item.amount_text || ''));
         const dateStr = escapeHtml(formatReviewDate(item.created_at));
         const itemId = escapeHtml(item.id || '');
@@ -9942,7 +9940,7 @@ function renderReviewsList(items = []) {
         return `
             <div class="review-item-card">
                 <div class="review-item-top">
-                    <span class="review-user-badge"><b class="rv-ava">${escapeHtml(Array.from(String(item.user_name || 'П').replace(/^@/,''))[0] || 'П')}</b>${userName}</span>
+                    <span class="review-user-badge"><b class="rv-ava">${escapeHtml(Array.from(String(item.user_name || 'П').replace(/Гравець/g, 'Игрок').replace(/^@/,''))[0] || 'П')}</b>${userName}</span>
                     <span class="review-cat-pill">${catLabel}</span>
                 </div>
                 <div class="review-item-comment">${commentText}</div>
@@ -11712,7 +11710,7 @@ applyPcMode();
 #leaderboardList .leader-card.rank-1::after{display:none}
 .dog-stage{position:relative;width:100%;max-width:230px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
 .dog-canvas{position:relative;z-index:2;width:104%;aspect-ratio:1;flex:none;margin-bottom:-17%;filter:drop-shadow(0 10px 8px #0009);pointer-events:none}
-#leaderboardList .leader-card.rank-1 .dog-canvas{width:116%}
+#leaderboardList .leader-card.rank-1 .dog-canvas{width:130%}
 .dog-plate{display:block;width:108%;flex:none;overflow:visible}
 #leaderboardList .leader-card.has-dog .leader-avatar-wrap{display:none}
 #leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-info{margin-top:4px}
@@ -11720,21 +11718,19 @@ applyPcMode();
 
 /* без рамки, мягкий градиент на всю страницу */
 #leaderboard .profile-feature-card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;backdrop-filter:none}
-#leaderboard::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,#d9042940,#0b0e1a00 32%,#7c3aed33 52%,#0b0e1a00 70%,#2563eb40),#0a0c16;background-size:260% 260%;animation:lbFlow 14s ease-in-out infinite alternate}
-@keyframes lbFlow{from{background-position:0% 0%}to{background-position:100% 100%}}
-#leaderboard button[onclick="openAdminPanel()"],#leaderboard .rg-balance{border:0!important;color:#fff!important;border-radius:12px!important;background:linear-gradient(120deg,#c81d4e,#7c3aed,#2563eb,#c81d4e)!important;background-size:300% 100%!important;box-shadow:0 8px 20px -10px #7c3aed;animation:lbBtn 7s linear infinite}
-@keyframes lbBtn{to{background-position:-300% 0}}
+#leaderboard::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#5b2fd6 0%,#33207f 38%,#141338 70%,#0a0c18 100%)}
+#leaderboard .rg-balance{border:0!important;color:#fff!important;border-radius:12px!important;background:linear-gradient(120deg,#8b5cf6,#3b82f6)!important;box-shadow:0 8px 20px -10px #8b5cf6}
 @media (prefers-reduced-motion:reduce){#leaderboard::before,#leaderboard button,#leaderboard .rg-balance{animation:none!important}}
 
-/* звёзды без рамочек */
-#leaderboardList .leader-card .leader-stars-pill{display:flex;align-items:center;gap:4px;border:0!important;background:none!important;box-shadow:none!important;padding:0;font-variant-numeric:tabular-nums}
-.leader-stars-pill b{font-weight:900;background:linear-gradient(180deg,#fff,#a9d8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.leader-stars-pill i{font-style:normal;color:#ffd24a;text-shadow:0 0 10px #ffb300cc}
-#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-stars-pill{font-size:17px}
-#leaderboardList .leader-card.rank-1 .leader-stars-pill{font-size:21px}
-#leaderboardList .leader-card.rank-1 .leader-stars-pill b{background-image:linear-gradient(180deg,#fff6c2,#ffc93c 55%,#e08a00)}
-#leaderboardList .leader-card.rank-3 .leader-stars-pill b{background-image:linear-gradient(180deg,#ffe3c7,#f09a55)}
-
+/* числа со звёздами */
+#leaderboardList .leader-card .leader-stars-pill{display:flex;align-items:center;justify-content:center;gap:6px;border:0!important;background:none!important;box-shadow:none!important;padding:0;font-variant-numeric:tabular-nums}
+.leader-stars-pill b{font-weight:900;font-style:italic;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 0 #00000059}
+.leader-stars-pill .lb-star{width:1.25em;height:1.25em;flex:none;filter:drop-shadow(0 0 7px #ffb300b3)}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-stars-pill{position:relative;font-size:18px;padding-bottom:7px}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-stars-pill::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--st,#cfe2ff),transparent);box-shadow:0 0 10px var(--st,#cfe2ff)}
+#leaderboardList .leader-card.rank-1 .leader-stars-pill{--st:#ffd24a;font-size:23px}
+#leaderboardList .leader-card.rank-3 .leader-stars-pill{--st:#ff9d55}
+#leaderboardList .leader-card.rank-1 .leader-stars-pill b{color:#ffe27a}
 /* строки игроков */
 #leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3){border-radius:16px!important;padding:11px 16px;background:#ffffff08!important;box-shadow:inset 0 0 0 1px #ffffff12!important}
 #leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3) .leader-rank-pill{background:none;border:0;box-shadow:none;color:#ffffffb3;font-size:13px;font-weight:900}
@@ -11751,7 +11747,7 @@ applyPcMode();
 (() => {
   // face — слой, за которым следует аватарка; hide — нос, рот и морда; at — центр лица; crop — кадрирование
   const CFG = {
-    1: { face: 9,  after: 9,  hide: [7, 8],         at: [254, 244], r: 58, crop: [96, 92, 326], rim: '#ffd54a' },
+    1: { face: 9,  after: 9,  hide: [7, 8],         at: [254, 244], r: 58, crop: [72, 52, 366], rim: '#ffd54a', crown: true },
     2: { face: 23, after: 23, hide: [],             at: [262, 272], r: 55, crop: [66, 66, 360], rim: '#dbe4f0' },
     3: { face: 28, after: 25, hide: [25, 26, 28],   at: [250, 258], r: 60, crop: [62, 80, 346], rim: '#f09a55' }
   };
@@ -11945,6 +11941,31 @@ applyPcMode();
     g.restore();
   }
 
+  // золотая корона на капюшоне, двигается вместе с головой
+  function crown(g, st, t) {
+    const f = faceState(st, t), p = f.m.transformPoint({ x: f.c.x + st.off.x, y: f.c.y + st.off.y }), r = st.radius;
+    g.save();
+    g.translate(p.x, p.y); g.rotate(f.angle - st.angle);
+    g.translate(r * .05, -r * 1.86); g.rotate(-.1); g.scale(r / 58, r / 58);
+    const gold = g.createLinearGradient(-48, -40, 48, 16);
+    gold.addColorStop(0, '#fff6c2'); gold.addColorStop(.4, '#ffd23f'); gold.addColorStop(.75, '#e59a0b'); gold.addColorStop(1, '#ffd96a');
+    g.shadowColor = '#ffc93c'; g.shadowBlur = 16; g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(-44, 12); g.lineTo(-52, -30); g.lineTo(-25, -10); g.lineTo(0, -46); g.lineTo(25, -10); g.lineTo(52, -30); g.lineTo(44, 12);
+    g.quadraticCurveTo(0, 24, -44, 12); g.closePath();
+    g.fillStyle = gold; g.fill(); g.shadowBlur = 0;
+    g.lineWidth = 4; g.strokeStyle = '#5a3600'; g.stroke();
+    g.beginPath(); g.moveTo(-43, 0); g.quadraticCurveTo(0, 11, 43, 0); g.lineWidth = 3; g.strokeStyle = '#9a6300'; g.stroke();
+    [[-52, -32, 6], [0, -49, 7], [52, -32, 6]].forEach(([x, y, s]) => {
+      g.beginPath(); g.arc(x, y, s, 0, Math.PI * 2); g.fillStyle = gold; g.fill(); g.lineWidth = 3; g.strokeStyle = '#5a3600'; g.stroke();
+    });
+    [[-24, 8, 5, '#3ec5ff'], [0, 10, 7, '#ff2d55'], [24, 8, 5, '#3ec5ff']].forEach(([x, y, s, c]) => {
+      g.beginPath(); g.arc(x, y, s, 0, Math.PI * 2); g.fillStyle = c; g.fill(); g.lineWidth = 2; g.strokeStyle = '#5a3600'; g.stroke();
+      g.beginPath(); g.arc(x - s * .3, y - s * .3, s * .3, 0, Math.PI * 2); g.fillStyle = '#ffffffcc'; g.fill();
+    });
+    g.restore();
+  }
+
   function draw(st, t) {
     const g = st.cv.getContext('2d'), [x, y, size] = st.cfg.crop;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, st.cv.width, st.cv.height);
@@ -11962,6 +11983,7 @@ applyPcMode();
       }
       if (l.ind === st.cfg.after) avatar(g, st, t);
     }
+    if (st.cfg.crown) crown(g, st, t);
   }
 
   // объёмный пьедестал из металла: тень на полу, боковая грань, кромки, блики и тень под собакой
