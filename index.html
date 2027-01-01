@@ -6164,7 +6164,7 @@ img.xorys-game-pointer {
                 <div class="brand-badge"><i class="fa-solid fa-trophy" style="font-size: 14px; color: #020203;"></i></div>
                 <div class="brand-text">
                     XORYS
-                    <span>РЕЙТИНГ ТОП-10</span>
+                    <span>ГЛОБАЛЬНЫЙ РЕЙТИНГ</span>
                 </div>
             </div>
             <div class="rg-balance">
@@ -6176,10 +6176,10 @@ img.xorys-game-pointer {
         <div class="section-hero-banner" style="padding: 13px 16px;">
             <div class="banner-top-meta">
                 <span class="banner-kicker"><span class="banner-live-dot"></span> ТОП ИГРОКОВ</span>
-                <span class="banner-code-tag">TOP-10</span>
+                <span class="banner-code-tag" id="topTimer">2 НЕДЕЛИ</span>
             </div>
-            <div class="banner-main-title" style="margin-bottom: 2px;">ТАБЛИЦА ЛИДЕРОВ</div>
-            <div style="font-size: 11.5px; color: rgba(255,255,255,0.65);">Лучшие игроки XORYS по количеству выигранных звёзд</div>
+            <div class="banner-main-title" style="margin-bottom: 2px;">ГЛОБАЛЬНЫЙ РЕЙТИНГ</div>
+            <div style="font-size: 11.5px; color: rgba(255,255,255,0.65);">Выигранные Telegram Stars. Рейтинг обновляется каждые 2 недели<br><b id="topMe"></b></div>
         </div>
 
         
@@ -6833,10 +6833,15 @@ async function renderLeaderboard() {
 
     try {
         const resp = await fetch(`${baseUrl}/api/top`, {
-            headers: { 'ngrok-skip-browser-warning': 'true' }
+            headers: { 'ngrok-skip-browser-warning': 'true', 'X-Telegram-Init-Data': window.Telegram?.WebApp?.initData || '' }
         });
         const data = await resp.json();
         const leaders = Array.isArray(data.items) ? data.items : [];
+        if (data.ok) {
+            const left = Math.max(0, data.ends_at - Date.now() / 1000);
+            document.getElementById('topTimer').textContent = `СБРОС ЧЕРЕЗ ${Math.floor(left / 86400)}Д ${Math.floor(left % 86400 / 3600)}Ч`;
+            document.getElementById('topMe').textContent = data.me ? `Ваше место: #${data.me.rank} · ${data.me.stars.toLocaleString('ru-RU')} ★` : 'Вы пока не в рейтинге';
+        }
 
         if (!resp.ok || !data.ok || leaders.length === 0) {
             container.innerHTML = `
@@ -12029,6 +12034,34 @@ html.xorys-pc .pf-pane .profile-feature-card{margin:0!important}
   paint();
 })();
 </script>
+<style id="xp-style">
+html #profile .profile-hero-card{background:radial-gradient(120% 60% at 50% 0,rgba(56,189,248,.28),transparent 70%),linear-gradient(180deg,#141a2e,#0a0e18);border:1px solid rgba(56,189,248,.25);border-radius:26px}
+html #profile .profile-top-row{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding-top:10px}
+html #profile .profile-avatar{width:104px;height:104px;border-radius:50%;font-size:40px;display:grid;place-items:center;overflow:hidden;padding:0;border:3px solid #38bdf8;box-shadow:0 0 0 6px rgba(56,189,248,.14),0 0 34px rgba(56,189,248,.5)}
+html #profile .profile-user-meta{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+html #profile .profile-display-name{font-size:22px;max-width:100%;overflow-wrap:anywhere}
+html #profile .profile-handle-row{display:flex;flex-direction:column;align-items:center;gap:6px}
+/* профиль без рамок, в стиле апгрейдера и ракеты */
+html #profile .section-hero-banner{display:none}
+html #profile :is(.profile-hero-card,.profile-stats-grid,.stat-mini-card,.pf-tabs,.profile-feature-card,.pf-cashback,.profile-wallet-panel,.profile-id-badge,.reward-pill-badge,.feature-icon-box,.ref-link-box){border:0!important;outline:0}
+html #profile .profile-hero-card{background:radial-gradient(90% 60% at 50% 8%,hsl(195 92% 55%/.34),transparent 72%),radial-gradient(70% 50% at 100% 100%,hsl(215 92% 60%/.24),transparent 70%),linear-gradient(180deg,#0f1c33,#080d18)!important;box-shadow:0 18px 44px hsl(205 92% 45%/.18)!important}
+html #profile :is(.profile-stats-grid,.profile-feature-card,.pf-cashback,.pf-tabs){background:radial-gradient(100% 90% at 80% 0,hsl(205 92% 60%/.16),transparent 70%),linear-gradient(180deg,#0e1728,#090e19)!important;box-shadow:none!important}
+html #profile .stat-mini-card{background:transparent!important}
+html #profile .profile-wallet-panel{background:linear-gradient(110deg,hsl(195 92% 55%/.16),hsl(215 92% 60%/.08))!important}
+html #profile .pf-tabs .on,html #profile .btn-deposit-tg{background:linear-gradient(135deg,hsl(195 92% 52%),hsl(215 92% 56%))!important;color:#fff!important;border:0!important;box-shadow:0 6px 20px hsl(205 92% 55%/.4)}
+html #profile .btn-deposit-tg i{display:none}
+/* аватар без карточки, баланс отдельно, новые кнопки */
+html #profile .profile-hero-card{background:none!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+html #profile .profile-hero-card::before,html #profile .profile-hero-card::after{display:none!important}
+html #profile .profile-wallet-panel{margin-top:18px;padding:16px 18px;border-radius:22px;background:radial-gradient(80% 140% at 0 0,hsl(188 95% 55%/.42),transparent 65%),linear-gradient(120deg,#103058,#1b2470 60%,#2b1d66)!important;box-shadow:0 12px 30px hsl(220 90% 45%/.35)!important}
+html #profile .wallet-balance-label{color:#b9e8ff}
+html #profile .pf-tabs{gap:8px;background:none!important;padding:0}
+html #profile .pf-tabs>*,html #profile .pf-settings button,html #profile :is(.btn-deposit-tg,.btn-claim-daily,.btn-copy-ref,.btn-invite-friend,.modal-buy-btn){border:0!important;border-radius:16px!important;transition:transform .15s,filter .15s}
+html #profile .pf-tabs>*{padding-top:13px;padding-bottom:13px;color:#cfe6ff;background:linear-gradient(180deg,#1a2947,#0e1628);box-shadow:inset 0 1px 0 #ffffff14,0 4px 0 #060a13}
+html #profile .pf-tabs>.on,html #profile :is(.btn-deposit-tg,.btn-claim-daily,.btn-copy-ref,.btn-invite-friend,.modal-buy-btn){color:#fff!important;background:linear-gradient(135deg,#17d3f5,#2a7bff 55%,#7c4dff)!important;box-shadow:inset 0 1px 0 #ffffff55,0 4px 0 #1c3a9e,0 8px 22px #2a7bff66!important}
+html #profile .pf-settings button{color:#fff;padding-top:13px;padding-bottom:13px;background:linear-gradient(135deg,#123a63,#2a1f6b)!important;box-shadow:inset 0 1px 0 #ffffff22,0 4px 0 #0a1030}
+html #profile .pf-tabs>*:active,html #profile .pf-settings button:active,html #profile button:active{transform:translateY(3px);filter:brightness(1.15)}
+html #profile .activity-list>*{border:0!important;background:linear-gradient(90deg,#14305a,#1b1c4a)!important}
+</style>
 </body>
 </html>
-
