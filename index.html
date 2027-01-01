@@ -8496,7 +8496,7 @@ function handleRocketClick() {
 
         function clickMineTile(index) {
             if (!isPlayingMines) return;
-            const tiles = document.querySelectorAll('.mine-tile');
+            const tiles = document.querySelectorAll('#minesGrid .mine-tile');
             const tile = tiles[index];
             if (!tile || tile.classList.contains('revealed-star') || tile.classList.contains('revealed-bomb')) return;
 
@@ -9932,7 +9932,7 @@ function renderReviewsList(items = []) {
         return `
             <div class="review-item-card">
                 <div class="review-item-top">
-                    <span class="review-user-badge">${userName}</span>
+                    <span class="review-user-badge"><b class="rv-ava">${escapeHtml(Array.from(String(item.user_name || 'П').replace(/^@/,''))[0] || 'П')}</b>${userName}</span>
                     <span class="review-cat-pill">${catLabel}</span>
                 </div>
                 <div class="review-item-comment">${commentText}</div>
@@ -11651,6 +11651,28 @@ applyPcMode();
   });
 })();
 </script>
+<style>
+#leaderboardPage .profile-feature-card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#leaderboardList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+#leaderboardList>*{grid-column:1/-1}
+#leaderboardList .leader-card:not(.rank-1,.rank-2,.rank-3){border-radius:16px!important;border:0!important;background:#ffffff0a!important}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3){--m:#cbd5e1;grid-row:1;grid-column:1;display:flex!important;flex-direction:column;justify-content:space-between;gap:8px;min-height:150px;padding:12px 6px!important;border-radius:18px!important;border:1px solid var(--m)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--m) 30%,transparent),#0b1020 75%)!important;box-shadow:0 10px 26px -12px var(--m)!important;text-align:center;overflow:hidden}
+#leaderboardList .leader-card.rank-1{--m:#fbbf24;grid-column:2;min-height:178px}
+#leaderboardList .leader-card.rank-3{--m:#fb923c;grid-column:3;min-height:138px}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) :is(.leader-left,.leader-info){flex-direction:column!important;align-items:center!important;gap:6px;width:100%;min-width:0}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-name-row{flex-direction:column;align-items:center;max-width:100%}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-sub{display:none}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-avatar-wrap{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 3px var(--m)}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) :is(.leader-avatar-img,.leader-avatar-fallback){width:100%;height:100%}
+#leaderboardList .leader-card:is(.rank-1,.rank-2,.rank-3) .leader-stars-pill{align-self:center;font-size:12px}
+#reviewsPage .review-tab-btn{border-radius:99px;border:0;background:#ffffff0f}
+#reviewsPage .review-tab-btn.active{background:linear-gradient(120deg,#38bdf8,#2563eb)}
+#reviewsPage .review-item-card{border:0!important;border-radius:20px;padding:14px;background:linear-gradient(160deg,#16213d,#0b1020)!important;box-shadow:inset 0 1px 0 #ffffff14}
+#reviewsPage .review-user-badge{display:flex;align-items:center;gap:9px;font-style:normal;font-family:inherit;color:#fff}
+.rv-ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;background:linear-gradient(135deg,#38bdf8,#4f46e5)}
+#reviewsPage .review-item-comment{margin:10px 0;padding:10px 13px;border-radius:4px 16px 16px 16px;background:#ffffff0d;overflow-wrap:anywhere}
+</style>
 </body>
 </html>
 
