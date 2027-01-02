@@ -12786,15 +12786,13 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
 <style>html body #casino .games-container .game-card-row #lobbyRefBadge{font-size:8px!important;line-height:1.2!important;padding:1px 5px!important;min-height:0!important;height:auto!important;gap:3px;border-radius:5px;opacity:.8}html body #casino #lobbyRefBadge i{font-size:7px!important}</style>
 <script>
 (() => {
-  let points = null;
-  const tags = ['plinkoPage', 'coinflipPage', 'roulettePage', 'minesPage'].map(id => {
-    const t = document.createElement('div');
-    t.style.cssText = 'text-align:center;font-weight:800;margin:6px 0;color:#7dd3fc';
-    t.textContent = 'Бесплатные очки: …';
-    document.getElementById(id)?.prepend(t);
-    return t;
-  });
-  const show = v => { points = v; tags.forEach(t => t.textContent = 'Бесплатные очки: ' + v); };
+    const stars = v => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return;
+    starsBalance = Math.round(n * 10) / 10;
+    if (typeof updateBalanceUI === 'function') updateBalanceUI();
+  };
+  const pickStars = d => (typeof d?.stars_balance === 'number' ? d.stars_balance : d?.balance);
   const play = async (body, url = '/api/play') => {
     try {
       const r = await fetch(API_BASE + url, {
@@ -12804,12 +12802,16 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
         body: JSON.stringify(body)
       });
       const d = await r.json();
-      if (d.ok) return d;
+      if (d.ok) {
+        const b = pickStars(d);
+        if (typeof b === 'number') stars(b);
+        return d;
+      }
       showToast(d.error || 'Ошибка');
     } catch (e) { showToast('Нет связи с сервером'); }
     return null;
   };
-  play({}).then(d => d && show(d.points));
+  play({}).then(d => { const b = pickStars(d); if (typeof b === 'number') stars(b); });
 
   let waiting = false;
   window.dropPlinkoBall = async () => {
@@ -12819,15 +12821,14 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     const d = await play({ game: 'plinko', bet });
     waiting = false;
     if (!d) return;
-    show(d.points + ' (шар летит)');
-    show(Math.round((d.points - d.win) * 10) / 10);
-    activePlinkoBalls.push({ bet, slotIndex: d.slot, win: d.win, after: d.points,
+    const after = pickStars(d) ?? starsBalance;
+    activePlinkoBalls.push({ bet, slotIndex: d.slot, win: d.win, after,
       path: buildPlinkoPathToSlot(d.slot, PLINKO_W, PLINKO_H), start: performance.now() });
   };
   window.finishPlinkoBall = ball => {
     plinkoFlash[ball.slotIndex] = performance.now();
-    show(ball.after);
-    showToast(`x${plinkoMultipliers[ball.slotIndex]}: +${ball.win} очков`);
+    stars(ball.after);
+    showToast(`x${plinkoMultipliers[ball.slotIndex]}: +${ball.win} ⭐`);
   };
 
   window.flipCoin3D = async () => {
@@ -12839,8 +12840,8 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     document.getElementById('coin3d').style.transform = `rotateX(${-currentCoinRotation}deg)`;
     setTimeout(() => {
       isFlippingCoin = false;
-      show(d.points);
-      showToast(`${d.side === 'heads' ? 'ОРЕЛ' : 'РЕШКА'}: ${d.win ? '+' + d.win + ' очков' : 'мимо'}`);
+      const b = pickStars(d); if (typeof b === 'number') stars(b);
+      showToast(`${d.side === 'heads' ? 'ОРЕЛ' : 'РЕШКА'}: ${d.win ? '+' + d.win + ' ⭐' : 'мимо'}`);
     }, 3000);
   };
   window.spinRouletteWheel = async () => {
@@ -12854,8 +12855,8 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     document.getElementById('rouletteCircle').style.transform = `rotate(${currentWheelAngle}deg)`;
     setTimeout(() => {
       isSpinning = false;
-      show(d.points);
-      showToast(d.win ? `Выигрыш +${d.win} очков` : 'Мимо');
+      const b = pickStars(d); if (typeof b === 'number') stars(b);
+      showToast(d.win ? `Выигрыш +${d.win} ⭐` : 'Мимо');
     }, 4500);
   };
 
@@ -12869,7 +12870,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
   };
   const mark = (i, bomb) => {
     cells[i].classList.add(bomb ? 'revealed-bomb' : 'revealed-star');
-    cells[i].innerHTML = `<i class="fa-solid fa-${bomb ? 'bomb' : 'star'}"></i>`;
+    cells[i].innerHTML = `<i class="fa-solid-${bomb ? 'bomb' : 'star'}"></i>`;
   };
   window.handleMinesBtnClick = async () => {
     if (busy) return;
@@ -12879,8 +12880,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     const d = await play(round ? { action: 'cash' } : { action: 'start', bet, count: minesCount }, '/api/mines');
     busy = false;
     if (!d) return;
-    show(d.points);
-    if (round) { button(false); showToast(`Забрали +${d.win} очков`); return; }
+    if (round) { button(false); showToast(`Забрали +${d.win} ⭐`); return; }
     initMinesGrid();
     cells = [...document.getElementById('minesGrid').children];
     cells.forEach((c, i) => c.onclick = () => window.clickMineTile(i));
@@ -12907,20 +12907,11 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
       setTimeout(syncBalanceFromServer, 3500);
     }
   };
-  [document.getElementById('rocketGamePage'), document.getElementById('upgradePage'),
-   document.getElementById('fishingHoldBtn')?.closest('.page'), document.getElementById('refSpinMainBtn')?.closest('.page')]
-    .forEach(page => {
-      if (!page) return;
-      const t = document.createElement('div');
-      t.style.cssText = 'text-align:center;font-weight:800;margin:6px 0;color:#7dd3fc';
-      t.textContent = 'Бесплатные очки: ' + (points ?? '…');
-      page.prepend(t); tags.push(t);
-    });
 
-  // ставки в играх — до 100 очков, а не по балансу звёзд
   const limits = () => {
-    document.querySelectorAll('[id^="betSlider"]').forEach(s => s.max = 100);
-    document.querySelectorAll('[id^="maxSlider"]').forEach(s => s.textContent = 100);
+    const maxBet = Math.max(100, Math.floor(Number(starsBalance) || 100));
+    document.querySelectorAll('[id^="betSlider"]').forEach(s => s.max = maxBet);
+    document.querySelectorAll('[id^="maxSlider"]').forEach(s => s.textContent = maxBet);
   };
   const baseUI = window.updateBalanceUI;
   window.updateBalanceUI = (...args) => { baseUI(...args); limits(); };
@@ -12941,15 +12932,13 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
       const d = await round_({ game: 'rocket', action: 'cash', at: currentMultiplier });
       cashing = false;
       if (d && flying) {
-        show(d.points);
         finishRocket(!d.crashed, d.crashed ? d.crash : d.mult);
-        showToast(d.crashed ? 'Ракета улетела' : `+${d.win} очков`);
+        showToast(d.crashed ? 'Ракета улетела' : `+${d.win} ⭐`);
       }
     } else {
-      const bet = Math.min(100, Math.floor(Number(currentBetRocket)) || 1);
+      const bet = Math.max(1, Math.floor(Number(currentBetRocket)) || 1);
       const d = await round_({ game: 'rocket', action: 'start', bet });
       if (d) {
-        show(d.points);
         flying = isPlayingRocket = true; activeRocketBet = bet; activeRocketIsFree = false;
         currentMultiplier = 1; startAt = performance.now();
         const rocket = document.getElementById('rocketObj'), text = document.getElementById('multiplierText');
@@ -12968,12 +12957,12 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
           rocket.style.bottom = Math.min(130, 32 + sec * 11) + 'px';
           rocket.style.left = Math.min(235, 26 + sec * 22) + 'px';
           if (++polls % 5 === 0) {
-            // тихая проверка: без всплывающих ошибок
             const s = await fetch(API_BASE + '/api/round', { method: 'POST',
               headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true',
                          'X-Telegram-Init-Data': window.Telegram?.WebApp?.initData || '' },
               body: JSON.stringify({ game: 'rocket', action: 'tick' }) }).then(r => r.json()).catch(() => null);
-            if (s?.crashed && flying) { show(s.points); finishRocket(false, s.crash); }
+            const b = pickStars(s); if (typeof b === 'number') stars(b);
+            if (s?.crashed && flying) finishRocket(false, s.crash);
           }
         }, 100);
       }
@@ -12987,18 +12976,17 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
   window.startHoldingRod = async () => {
     if (starting || isHoldingRod || isFishingCooldown) return;
     starting = wantHold = true;
-    const bet = Math.min(100, Math.floor(Number(currentBetFishing)) || 1);
+    const bet = Math.max(1, Math.floor(Number(currentBetFishing)) || 1);
     const d = await round_({ game: 'fishing', action: 'start', bet });
     starting = false;
     if (!d) return;
-    show(d.points);
-    if (!wantHold) { const c = await round_({ game: 'fishing', action: 'cash', at: 1 }); if (c) show(c.points); return; }
+    if (!wantHold) { await round_({ game: 'fishing', action: 'cash', at: 1 }); return; }
     const keep = starsBalance;
     starsBalance = Math.max(keep, bet); baseStart(); starsBalance = keep; updateBalanceUI();
     secretSnapMult = Infinity;
     fishTimer = setInterval(async () => {
       const s = await round_({ game: 'fishing', action: 'tick' });
-      if (s?.crashed && isHoldingRod) { clearInterval(fishTimer); show(s.points); quiet(triggerFishingSnapLoss); }
+      if (s?.crashed && isHoldingRod) { clearInterval(fishTimer); quiet(triggerFishingSnapLoss); }
     }, 500);
   };
   window.releaseFishingRod = async () => {
@@ -13011,9 +12999,8 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     const d = await round_({ game: 'fishing', action: 'cash', at });
     starting = false;
     if (!d) { quiet(triggerFishingSnapLoss); return; }
-    show(d.points);
     if (d.crashed) quiet(triggerFishingSnapLoss);
-    else { currentLiveMult = d.mult; quiet(baseRelease); showToast(d.win ? `+${d.win} очков` : 'Мимо'); }
+    else { currentLiveMult = d.mult; quiet(baseRelease); showToast(d.win ? `+${d.win} ⭐` : 'Мимо'); }
   };
 
   // Апгрейдер
@@ -13022,7 +13009,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     const btn = old.cloneNode(true); old.replaceWith(btn);
     const slider = document.getElementById('betSliderUpgrade');
     document.querySelectorAll('#upgradeView [data-pct]').forEach(b => b.addEventListener('click', () => {
-      slider.value = Math.max(1, Math.floor(Math.min(100, points || 0) * Number(b.dataset.pct)));
+      slider.value = Math.max(1, Math.floor((Number(starsBalance) || 0) * Number(b.dataset.pct)));
       slider.dispatchEvent(new Event('input'));
     }));
     let turn = 0;
@@ -13035,8 +13022,9 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
       turn += 1800 + (angle - (turn % 360) + 360) % 360;
       document.getElementById('upgradePointer').style.transform = `rotate(${turn}deg)`;
       setTimeout(() => {
-        btn.disabled = false; show(d.points);
-        document.getElementById('upgradeStatus').textContent = d.win ? `Успех! +${d.win} очков` : 'Мимо';
+        btn.disabled = false;
+        const b = pickStars(d); if (typeof b === 'number') stars(b);
+        document.getElementById('upgradeStatus').textContent = d.win ? `Успех! +${d.win} ⭐` : 'Мимо';
       }, 2650);
     });
   }
@@ -13045,7 +13033,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
   window.claimDailyLoginBonus = async () => {
     const d = await round_({ game: 'daily' });
     if (!d) return;
-    show(d.points); showToast('+10 очков за вход');
+    showToast('+10 ⭐ за вход');
     const b = document.getElementById('claimDailyBtn'); b?.classList.add('claimed');
   };
   window.trySpinRefRoulette = async () => {
@@ -13056,58 +13044,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     const target = (360 - { 10: 22.5, 1: 67.5, 5: 112.5, 2: 157.5 }[d.win]) % 360;
     refWheelAngle += 2160 + target - (refWheelAngle % 360);
     document.getElementById('refRouletteCircle').style.transform = `rotate(${refWheelAngle}deg)`;
-    setTimeout(() => { isRefSpinning = false; show(d.points); showToast(`Приз: +${d.win} очков`); }, 4500);
+    setTimeout(() => { isRefSpinning = false; showToast(`Приз: +${d.win} ⭐`); }, 4500);
   };
 })();
-</script>
-<style>
-html body #casino#casino .games-container{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-auto-rows:116px;grid-auto-flow:row dense;gap:10px}
-html body #casino#casino .games-container>*{grid-column:1/-1}
-html body #casino#casino .games-container>.game-card-row{grid-column:2!important;grid-row:auto!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;position:relative;overflow:hidden;border-radius:18px}
-html body #casino#casino .games-container>.game-card-row[onclick*="upgradePage"]{grid-column:1!important;grid-row:span 3!important}
-html body #casino#casino .games-container>.game-card-row.game-card-rocket{grid-column:1!important;grid-row:span 3!important}
-html body #casino#casino .games-container>.game-card-row:not(.game-card-rocket):not([onclick*="upgradePage"]) :is(.game-category-tag,.game-bottom-bar){display:none!important}
-html body #casino#casino .games-container>.game-card-row:not(.game-card-rocket):not([onclick*="upgradePage"]) .game-info-right{position:absolute!important;left:6px!important;right:6px!important;bottom:6px!important;text-align:center;z-index:3}
-html body #casino#casino .games-container>.game-card-row:not(.game-card-rocket):not([onclick*="upgradePage"]) .game-name{font-size:11px!important;text-shadow:0 2px 6px #000}
-</style>
-<style>
-html body #casino#casino .games-container{width:100%!important;max-width:520px!important;margin-left:auto!important;margin-right:auto!important;align-self:stretch!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
-html body #casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) .game-info-right{position:absolute!important;left:14px!important;right:14px!important;bottom:14px!important;width:auto!important;z-index:3}
-html body #casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) .game-name{font-size:clamp(14px,4.6vw,20px)!important;white-space:nowrap}
-html body #casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) :is(.card-action-btn,.game-bottom-bar){display:none!important}
-</style>
-<style>
-html body #casino#casino .games-container{max-width:560px!important;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) minmax(0,1fr)!important;grid-auto-rows:clamp(86px,23vw,130px)!important;grid-auto-flow:row dense!important;gap:10px!important}
-html body #casino#casino .games-container>.game-card-row{grid-column:auto/span 1!important;grid-row:auto!important}
-html body #casino#casino .games-container>.game-card-row.game-card-rocket{grid-column:1!important;grid-row:span 1!important;order:-2}
-html body #casino#casino .games-container>.game-card-row[onclick*="upgradePage"]{grid-column:1!important;grid-row:span 1!important;order:-1}
-html body #casino#casino .games-container>.game-card-row[onclick*="Fishing"]{grid-column:1!important;order:1}
-html body #casino#casino .games-container>.game-card-row[onclick*="RefRoulette"]{grid-column:2/span 2!important;order:2}
-html body #casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) .game-visual-left{position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:55%!important;height:100%!important;display:flex!important;align-items:center;justify-content:center}
-html body #casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) .game-visual-left>svg{max-height:100%!important;max-width:100%!important}
-html body #casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) .game-info-right{left:auto!important;right:12px!important;bottom:10px!important;text-align:right}
-html body #casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) .game-category-tag{display:none!important}
-html body #casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) .game-name{font-size:clamp(12px,3.6vw,19px)!important}
-html body #casino#casino .games-container>.game-card-row:not(.game-card-rocket):not([onclick*="upgradePage"]) .game-name{font-size:clamp(8px,2.4vw,11px)!important}
-</style>
-<style>
-html body #casino#casino#casino .games-container{width:100%!important;max-width:none!important;padding-left:0!important;padding-right:0!important;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr))!important;grid-auto-rows:clamp(130px,19vw,170px)!important}
-html body #casino#casino#casino .games-container>.game-card-row{grid-column:auto/span 1!important;order:0}
-html body #casino#casino#casino .games-container>.game-card-row.game-card-rocket{grid-column:1!important;order:-2}
-html body #casino#casino#casino .games-container>.game-card-row[onclick*="upgradePage"]{grid-column:1!important;order:-1}
-html body #casino#casino#casino .games-container>.game-card-row:is(.game-card-rocket,[onclick*="upgradePage"]) .game-visual-left{left:8px!important;top:calc(50% - 73px)!important;bottom:auto!important;translate:none!important;width:150px!important;height:146px!important;scale:.85;transform-origin:left center}
-@media (max-width:599px){
- html body #casino#casino#casino .games-container{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:clamp(100px,29vw,130px)!important}
- html body #casino#casino#casino .games-container>.game-card-row.game-card-rocket,html body #casino#casino#casino .games-container>.game-card-row[onclick*="upgradePage"]{grid-column:1/-1!important}
-}
-</style>
-<style>
-html body #casino#casino#casino#casino .games-container>.game-card-row.game-card-row::after{content:none!important}
-html body #casino#casino#casino#casino .games-container>.game-card-row.game-card-row .game-visual-left{position:absolute!important;left:50%!important;right:auto!important;top:calc(50% - 14px)!important;bottom:auto!important;width:150px!important;height:146px!important;margin:0!important;translate:-50% -50%!important;scale:.78!important;transform-origin:center!important;display:flex!important;align-items:center;justify-content:center}
-html body #casino#casino#casino#casino .games-container>.game-card-row.game-card-row .game-visual-left>*{margin-left:auto!important;margin-right:auto!important}
-html body #casino#casino#casino#casino .games-container>.game-card-row.game-card-row .game-info-right{position:absolute!important;left:4px!important;right:4px!important;bottom:10px!important;width:auto!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column;align-items:center;text-align:center!important;z-index:3}
-html body #casino#casino#casino#casino .games-container>.game-card-row.game-card-row .game-name{display:block;width:100%;margin:0!important;text-align:center!important;white-space:nowrap;line-height:1.2}
-@media (max-width:599px){html body #casino#casino#casino#casino .games-container>.game-card-row.game-card-row .game-visual-left{scale:.6!important}}
-</style>
-</body>
-</html>
+
