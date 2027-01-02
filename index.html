@@ -9453,6 +9453,7 @@ fetch(`${API_BASE}/api/user_purchases`, {
 let _lastBalanceChangeAt = 0;
 let _lastServerSyncAt = 0;
 let _saveBalanceTimer = null;
+let _balancePending = 0; // сколько ставок/выплат сейчас обрабатывает сервер
 
 function getTelegramBalanceContext() {
     const tgWebApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
@@ -9495,7 +9496,7 @@ async function syncBalanceFromServer() {
         const data = await res.json();
         if (data && data.ok && typeof data.stars_balance === 'number') {
             // Если пользователь изменил баланс пока шёл запрос — не затираем свежий стейт старым ответом
-            if (_lastBalanceChangeAt > syncStartedAt) {
+            if (_lastBalanceChangeAt > syncStartedAt || _balancePending) {
                 scheduleSaveBalance();
                 return;
             }
@@ -9525,6 +9526,7 @@ async function saveBalanceToServer() {
     if (!initData) return;
 
     const cleanBalance = normalizeStarsBalance(starsBalance);
+    const sentAt = Date.now();
 
     try {
         const res = await fetch(`${API_BASE}/api/save_balance`, {
@@ -9548,7 +9550,7 @@ async function saveBalanceToServer() {
         const data = await res.json().catch(() => null);
         if (data && typeof data.stars_balance === 'number') {
             const serverBalance = normalizeStarsBalance(data.stars_balance);
-            if (_lastBalanceChangeAt <= Date.now() - 300) {
+            if (_lastBalanceChangeAt < sentAt && !_balancePending) {
                 starsBalance = serverBalance;
                 try {
                     localStorage.setItem('xorys_saved_stars_' + currentId, starsBalance.toString());
@@ -12871,6 +12873,10 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
   };
   const pickStars = d => (typeof d?.stars_balance === 'number' ? d.stars_balance : d?.balance);
   const play = async (body, url = '/api/play') => {
+    // tick и пустой запрос только читают баланс, остальные его меняют
+    const readOnly = body.action === 'tick' || (url === '/api/play' && !body.game);
+    const sentAt = Date.now();
+    if (!readOnly) _balancePending++;
     try {
       const r = await fetch(API_BASE + url, {
         method: 'POST',
@@ -12881,14 +12887,16 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
       const d = await r.json();
       if (d.ok) {
         const b = pickStars(d);
-        if (typeof b === 'number') stars(b);
+        const stale = readOnly && (_lastBalanceChangeAt >= sentAt || _balancePending);
+        if (typeof b === 'number' && !stale) stars(b);
         return d;
       }
       showToast(d.error || 'Ошибка');
     } catch (e) { showToast('Нет связи с сервером'); }
+    finally { if (!readOnly) _balancePending--; }
     return null;
   };
-  play({}).then(d => { const b = pickStars(d); if (typeof b === 'number') stars(b); });
+  play({});
 
   let waiting = false;
   window.dropPlinkoBall = async () => {
@@ -12904,7 +12912,6 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
   };
   window.finishPlinkoBall = ball => {
     plinkoFlash[ball.slotIndex] = performance.now();
-    stars(ball.after);
     showToast(`x${plinkoMultipliers[ball.slotIndex]}: +${ball.win} ⭐`);
   };
 
@@ -12917,7 +12924,6 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     document.getElementById('coin3d').style.transform = `rotateX(${-currentCoinRotation}deg)`;
     setTimeout(() => {
       isFlippingCoin = false;
-      const b = pickStars(d); if (typeof b === 'number') stars(b);
       showToast(`${d.side === 'heads' ? 'ОРЕЛ' : 'РЕШКА'}: ${d.win ? '+' + d.win + ' ⭐' : 'мимо'}`);
     }, 3000);
   };
@@ -12932,7 +12938,6 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     document.getElementById('rouletteCircle').style.transform = `rotate(${currentWheelAngle}deg)`;
     setTimeout(() => {
       isSpinning = false;
-      const b = pickStars(d); if (typeof b === 'number') stars(b);
       showToast(d.win ? `Выигрыш +${d.win} ⭐` : 'Мимо');
     }, 4500);
   };
@@ -13034,11 +13039,13 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
           rocket.style.bottom = Math.min(130, 32 + sec * 11) + 'px';
           rocket.style.left = Math.min(235, 26 + sec * 22) + 'px';
           if (++polls % 5 === 0) {
+            const sentAt = Date.now();
             const s = await fetch(API_BASE + '/api/round', { method: 'POST',
               headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true',
                          'X-Telegram-Init-Data': window.Telegram?.WebApp?.initData || '' },
               body: JSON.stringify({ game: 'rocket', action: 'tick' }) }).then(r => r.json()).catch(() => null);
-            const b = pickStars(s); if (typeof b === 'number') stars(b);
+            const b = pickStars(s);
+            if (typeof b === 'number' && _lastBalanceChangeAt < sentAt && !_balancePending) stars(b);
             if (s?.crashed && flying) finishRocket(false, s.crash);
           }
         }, 100);
@@ -13100,7 +13107,6 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
       document.getElementById('upgradePointer').style.transform = `rotate(${turn}deg)`;
       setTimeout(() => {
         btn.disabled = false;
-        const b = pickStars(d); if (typeof b === 'number') stars(b);
         document.getElementById('upgradeStatus').textContent = d.win ? `Успех! +${d.win} ⭐` : 'Мимо';
       }, 2650);
     });
@@ -13110,7 +13116,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
   window.claimDailyLoginBonus = async () => {
     const d = await round_({ game: 'daily' });
     if (!d) return;
-    showToast('+10 ⭐ за вход');
+    showToast('+1 ⭐ за вход');
     const b = document.getElementById('claimDailyBtn'); b?.classList.add('claimed');
   };
   window.trySpinRefRoulette = async () => {
@@ -13125,3 +13131,6 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
   };
 })();
 
+</script>
+</body>
+</html>
