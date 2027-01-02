@@ -13181,5 +13181,27 @@ html #profile .profile-stats-grid>*,html #profile .xo-nav button{border:0!import
   num.parentElement.classList.add('xs-tap');num.parentElement.addEventListener('click',open);
 })();
 </script>
+<script>
+(function(){
+  const NAMES={PLINKO:'ПЛИНКО',COIN:'МОНЕТА',ROULETTE:'РУЛЕТКА',ROCKET:'РАКЕТА',FISHING:'РЫБАЛКА',MINES:'МИНЫ',UPGRADE:'АПГРЕЙД'};
+  let last='';
+  const paint=()=>{if(last)document.querySelectorAll('[data-game-stats]').forEach(b=>{
+    if(b.dataset.live===last)return;const x=b.scrollLeft;b.innerHTML=last;b.scrollLeft=x;b.dataset.live=last;});};
+  async function live(){
+    if(document.hidden)return;
+    try{
+      const r=await fetch(API_BASE+'/api/live_feed',{headers:{'ngrok-skip-browser-warning':'true'}});
+      const d=await r.json();
+      if(!d.ok)return;
+      last=(d.items||[]).map(i=>renderLiveFeedRow({...i,game:NAMES[i.game]||i.game})).join('')
+        ||'<div class="live-feed-chip"><span class="live-feed-nick">Пока нет игр</span></div>';
+      paint();
+    }catch(e){console.warn('[live]',e);}
+  }
+  // личная история больше не должна затирать общую ленту
+  window.renderGameStatsBoxes=()=>{document.querySelectorAll('[data-game-stats]').forEach(b=>delete b.dataset.live);paint();};
+  live();setInterval(live,4000);
+})();
+</script>
 </body>
 </html>
