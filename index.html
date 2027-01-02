@@ -12865,8 +12865,9 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
 <style>html body #casino .games-container .game-card-row #lobbyRefBadge{font-size:8px!important;line-height:1.2!important;padding:1px 5px!important;min-height:0!important;height:auto!important;gap:3px;border-radius:5px;opacity:.8}html body #casino #lobbyRefBadge i{font-size:7px!important}</style>
 <script>
 (() => {
+    let hold = 0; // выигрыш, который ещё «летит» на экране
     const stars = v => {
-    const n = Number(v);
+    const n = Number(v) - hold;
     if (!Number.isFinite(n)) return;
     starsBalance = Math.round(n * 10) / 10;
     if (typeof updateBalanceUI === 'function') updateBalanceUI();
@@ -12888,6 +12889,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
       if (d.ok) {
         const b = pickStars(d);
         const stale = readOnly && (_lastBalanceChangeAt >= sentAt || _balancePending);
+        if (body.game === 'plinko' || body.game === 'coin') { hold += Number(d.win) || 0; _balancePending++; }
         if (typeof b === 'number' && !stale) stars(b);
         return d;
       }
@@ -12897,21 +12899,40 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     return null;
   };
   play({});
+  const reveal = win => { // зачислить на экране, когда анимация закончилась
+    hold -= Number(win) || 0; _balancePending--;
+    starsBalance = Math.round((starsBalance + (Number(win) || 0)) * 10) / 10;
+    updateBalanceUI();
+  };
 
   let waiting = false;
-  window.dropPlinkoBall = async () => {
-    if (waiting || activePlinkoBalls.length) return;
-    waiting = true;
+  let queue = Promise.resolve(), queued = 0; // запросы идут по очереди, чтобы баланс не путался
+  window.dropPlinkoBall = (count = 1) => {
     const bet = Math.floor(Number(currentBetPlinko)) || 1;
-    const d = await play({ game: 'plinko', bet });
-    waiting = false;
-    if (!d) return;
-    const after = pickStars(d) ?? starsBalance;
-    activePlinkoBalls.push({ bet, slotIndex: d.slot, win: d.win, after,
-      path: buildPlinkoPathToSlot(d.slot, PLINKO_W, PLINKO_H), start: performance.now() });
+    if (queued + activePlinkoBalls.length + count > 20) return;
+    if (bet * (queued + count) > Number(starsBalance)) return showToast('Недостаточно звёзд');
+    for (let i = 0; i < count; i++) {
+      queued++;
+      queue = queue.then(async () => {
+        const d = await play({ game: 'plinko', bet });
+        queued--;
+        if (!d) return;
+        activePlinkoBalls.push({ bet, slotIndex: d.slot, win: d.win,
+          path: buildPlinkoPathToSlot(d.slot, PLINKO_W, PLINKO_H), start: performance.now() });
+        await new Promise(r => setTimeout(r, 200));
+      }).catch(e => console.warn(e));
+    }
   };
+  const one = document.getElementById('plinkoBtn');
+  if (one) {
+    const five = document.createElement('button');
+    five.type = 'button'; five.className = one.className; five.textContent = 'БРОСИТЬ 5 ШАРИКОВ';
+    five.style.marginTop = '8px'; five.onclick = () => window.dropPlinkoBall(5);
+    one.after(five);
+  }
   window.finishPlinkoBall = ball => {
     plinkoFlash[ball.slotIndex] = performance.now();
+    reveal(ball.win);
     showToast(`x${plinkoMultipliers[ball.slotIndex]}: +${ball.win} ⭐`);
   };
 
@@ -12924,6 +12945,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
     document.getElementById('coin3d').style.transform = `rotateX(${-currentCoinRotation}deg)`;
     setTimeout(() => {
       isFlippingCoin = false;
+      reveal(d.win);
       showToast(`${d.side === 'heads' ? 'ОРЕЛ' : 'РЕШКА'}: ${d.win ? '+' + d.win + ' ⭐' : 'мимо'}`);
     }, 3000);
   };
@@ -13033,11 +13055,11 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
         timer = setInterval(async () => {
           if (cashing) return;
           const sec = (performance.now() - startAt) / 1000;
-          currentMultiplier = Math.round((1 + 0.3 * sec) * 100) / 100;
+          currentMultiplier = Math.round((1 + 0.12 * sec) * 100) / 100;
           text.innerText = 'x' + currentMultiplier.toFixed(2);
           btn.innerText = `ЗАБРАТЬ (${Math.floor(bet * currentMultiplier)})`;
-          rocket.style.bottom = Math.min(130, 32 + sec * 11) + 'px';
-          rocket.style.left = Math.min(235, 26 + sec * 22) + 'px';
+          rocket.style.bottom = Math.min(130, 32 + sec * 4.4) + 'px';
+          rocket.style.left = Math.min(235, 26 + sec * 8.8) + 'px';
           if (++polls % 5 === 0) {
             const sentAt = Date.now();
             const s = await fetch(API_BASE + '/api/round', { method: 'POST',
