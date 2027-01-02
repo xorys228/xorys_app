@@ -9482,8 +9482,12 @@ async function syncBalanceFromServer() {
 }
 
 async function saveBalanceToServer() {
-    const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
-        ? window.Telegram.WebApp.initDataUnsafe.user
+    const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    const initData = tgWebApp ? (tgWebApp.initData || '') : '';
+    if (!initData) return;
+
+    const activeTgUser = (tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user)
+        ? tgWebApp.initDataUnsafe.user
         : null;
     const currentId = activeTgUser ? activeTgUser.id : userId;
     const cleanBalance = Number(starsBalance.toFixed(1));
@@ -9491,10 +9495,15 @@ async function saveBalanceToServer() {
     try {
         const res = await fetch(`${API_BASE}/api/save_balance`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true',
+                'X-Telegram-Init-Data': initData
+            },
             body: JSON.stringify({
                 user_id: currentId,
-                stars_balance: cleanBalance
+                stars_balance: cleanBalance,
+                initData: initData
             })
         });
         if (!res.ok) {
@@ -9527,7 +9536,8 @@ function installBalanceSyncHook() {
             localStorage.setItem('xorys_saved_stars_' + currentId, starsBalance.toString());
         } catch (e) {}
 
-        if (!options || !options.skipServerSave) {
+        // Не затираем серверный баланс при обычном рендере UI; сохраняем только по явному флагу
+        if (options && options.saveToServer) {
             scheduleSaveBalance();
         }
     };
