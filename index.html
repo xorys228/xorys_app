@@ -9754,7 +9754,13 @@ async function loadReviewsData(category = 'all') {
         const query = category && category !== 'all'
             ? `?category=${encodeURIComponent(category)}`
             : '';
-        const res = await fetch(`${REVIEWS_API_BASE}/api/reviews${query}`);
+        const initData = window.Telegram?.WebApp?.initData || '';
+        const res = await fetch(`${REVIEWS_API_BASE}/api/reviews${query}`, {
+            headers: {
+                'ngrok-skip-browser-warning': 'true',
+                ...(initData ? { 'X-Telegram-Init-Data': initData } : {})
+            }
+        });
         const data = await res.json();
 
         if (!data || !data.ok) {
@@ -9818,7 +9824,9 @@ async function submitNewReview() {
         return;
     }
 
-    const activeTgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const tgWebApp = window.Telegram?.WebApp;
+    const initData = tgWebApp?.initData || '';
+    const activeTgUser = tgWebApp?.initDataUnsafe?.user;
     const uid = activeTgUser?.id || (typeof userId !== 'undefined' ? userId : 0);
     const uname = activeTgUser?.username || '';
     const fname = [activeTgUser?.first_name, activeTgUser?.last_name].filter(Boolean).join(' ') || '';
@@ -9831,8 +9839,13 @@ async function submitNewReview() {
     try {
         const res = await fetch(`${REVIEWS_API_BASE}/api/reviews`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true',
+                'X-Telegram-Init-Data': initData
+            },
             body: JSON.stringify({
+                initData: initData,
                 user_id: uid,
                 username: uname,
                 first_name: fname,
