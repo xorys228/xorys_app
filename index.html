@@ -9450,31 +9450,70 @@ fetch(`${API_BASE}/api/user_purchases`, {
 }
 
 
-async function syncBalanceFromServer() {
-    const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
-        ? window.Telegram.WebApp.initDataUnsafe.user
+let _lastBalanceChangeAt = 0;
+let _lastServerSyncAt = 0;
+let _saveBalanceTimer = null;
+
+function getTelegramBalanceContext() {
+    const tgWebApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    const initData = tgWebApp ? (tgWebApp.initData || '') : '';
+    const activeTgUser = (tgWebApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user)
+        ? tgWebApp.initDataUnsafe.user
         : null;
     const currentId = activeTgUser ? activeTgUser.id : userId;
+    return { tgWebApp, initData, currentId };
+}
+
+function normalizeStarsBalance(value) {
+    const num = Number(value);
+    if (!Number.isFinite(num) || num < 0) return 0;
+    return Number(num.toFixed(1));
+}
+
+async function syncBalanceFromServer() {
+    const { initData, currentId } = getTelegramBalanceContext();
+    const syncStartedAt = Date.now();
 
     try {
         const res = await fetch(`${API_BASE}/api/balance`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ user_id: currentId, init_data: window.Telegram?.WebApp?.initData || '' })
+            headers: {
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true',
+                ...(initData ? { 'X-Telegram-Init-Data': initData } : {})
+            },
+            body: JSON.stringify({
+                user_id: currentId,
+                init_data: initData,
+                initData
+            })
         });
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+        }
+
         const data = await res.json();
         if (data && data.ok && typeof data.stars_balance === 'number') {
-            starsBalance = Number(data.stars_balance.toFixed(1));
+            // Если пользователь изменил баланс пока шёл запрос — не затираем свежий стейт старым ответом
+            if (_lastBalanceChangeAt > syncStartedAt) {
+                scheduleSaveBalance();
+                return;
+            }
+
+            starsBalance = normalizeStarsBalance(data.stars_balance);
+            _lastServerSyncAt = Date.now();
             try {
                 localStorage.setItem('xorys_saved_stars_' + currentId, starsBalance.toString());
             } catch (e) {}
             updateBalanceUI({ skipServerSave: true });
         }
     } catch (err) {
+        console.warn('[syncBalanceFromServer] failed:', err);
+        // Не затираем баланс в 0 при обрыве сети или 502/ngrok-ошибке
         try {
             const cached = localStorage.getItem('xorys_saved_stars_' + currentId);
-            if (cached !== null && !isNaN(parseFloat(cached))) {
-                starsBalance = 0; // старый кэш не показываем: баланс только с сервера
+            if (cached !== null && Number.isFinite(parseFloat(cached)) && _lastServerSyncAt === 0) {
+                starsBalance = normalizeStarsBalance(cached);
                 updateBalanceUI({ skipServerSave: true });
             }
         } catch (e) {}
@@ -9482,15 +9521,10 @@ async function syncBalanceFromServer() {
 }
 
 async function saveBalanceToServer() {
-    const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    const initData = tgWebApp ? (tgWebApp.initData || '') : '';
+    const { initData, currentId } = getTelegramBalanceContext();
     if (!initData) return;
 
-    const activeTgUser = (tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user)
-        ? tgWebApp.initDataUnsafe.user
-        : null;
-    const currentId = activeTgUser ? activeTgUser.id : userId;
-    const cleanBalance = Number(starsBalance.toFixed(1));
+    const cleanBalance = normalizeStarsBalance(starsBalance);
 
     try {
         const res = await fetch(`${API_BASE}/api/save_balance`, {
@@ -9503,16 +9537,30 @@ async function saveBalanceToServer() {
             body: JSON.stringify({
                 user_id: currentId,
                 stars_balance: cleanBalance,
-                initData: initData
+                init_data: initData,
+                initData
             })
         });
         if (!res.ok) {
             throw new Error(`HTTP ${res.status}`);
         }
-    } catch (e) {}
+
+        const data = await res.json().catch(() => null);
+        if (data && typeof data.stars_balance === 'number') {
+            const serverBalance = normalizeStarsBalance(data.stars_balance);
+            if (_lastBalanceChangeAt <= Date.now() - 300) {
+                starsBalance = serverBalance;
+                try {
+                    localStorage.setItem('xorys_saved_stars_' + currentId, starsBalance.toString());
+                } catch (e) {}
+                updateBalanceUI({ skipServerSave: true });
+            }
+        }
+    } catch (e) {
+        console.warn('[saveBalanceToServer] failed:', e);
+    }
 }
 
-let _saveBalanceTimer = null;
 function scheduleSaveBalance() {
     clearTimeout(_saveBalanceTimer);
     _saveBalanceTimer = setTimeout(() => {
@@ -9528,16 +9576,18 @@ function installBalanceSyncHook() {
 
     const wrappedUpdateBalanceUI = function(options = {}) {
         _origUpdateBalanceUI.apply(this, arguments);
+        const { currentId } = getTelegramBalanceContext();
+
         try {
-            const activeTgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
-                ? window.Telegram.WebApp.initDataUnsafe.user
-                : null;
-            const currentId = activeTgUser ? activeTgUser.id : userId;
-            localStorage.setItem('xorys_saved_stars_' + currentId, starsBalance.toString());
+            localStorage.setItem('xorys_saved_stars_' + currentId, normalizeStarsBalance(starsBalance).toString());
         } catch (e) {}
 
-        // Не затираем серверный баланс при обычном рендере UI; сохраняем только по явному флагу
+        // Сохраняем на сервер при явном saveToServer или если это не служебный рендер после синка
         if (options && options.saveToServer) {
+            _lastBalanceChangeAt = Date.now();
+            scheduleSaveBalance();
+        } else if (!options || !options.skipServerSave) {
+            _lastBalanceChangeAt = Date.now();
             scheduleSaveBalance();
         }
     };
@@ -9547,7 +9597,11 @@ function installBalanceSyncHook() {
 }
 
 installBalanceSyncHook();
-document.addEventListener('DOMContentLoaded', installBalanceSyncHook);
+document.addEventListener('DOMContentLoaded', () => {
+    installBalanceSyncHook();
+    syncBalanceFromServer();
+});
+
 
 const XORYS_GAME_ICONS = {
     rocket: {
