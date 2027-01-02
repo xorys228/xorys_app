@@ -5977,6 +5977,8 @@ img.xorys-game-pointer {
             <button class="modal-buy-btn" onclick="requestWithdrawFromProfile()">
                 <i class="fa-solid fa-paper-plane" style="margin-right: 6px;"></i> ВЫВЕСТИ ЗВЁЗДЫ
             </button>
+<div class="star-rules"><details><summary>Как получить звёзды</summary><p>Ежедневный вход: +1 ★ раз в день.<br>Приглашённый друг: +1.5 ★.<br>Покупки друга в маркете: 2.4% вам (с 50 ★ это 1.2 ★).<br>Также баланс растёт от пополнений и выигрышей в играх.</p></details><details><summary>Как вывести звёзды</summary><p>Минимум 50 ★, только целое число и не больше вашего баланса.<br>Нажмите «Вывести»: звёзды спишутся и появится заявка.<br>Статусы заявки: «На проверке», «Выплачено» или «Отклонено».</p></details></div>
+
         </div>
         <div class="profile-feature-card">
     <div class="feature-card-header">
@@ -6281,8 +6283,10 @@ img.xorys-game-pointer {
                 <span class="stars-wallet-dot"></span>
                 <span class="stars-wallet-head-title">XORYS • КОШЕЛЁК</span>
             </div>
+            <button type="button" class="stars-wallet-help" aria-label="Правила звёзд" aria-expanded="false" onclick="const p=document.getElementById('starRulesPanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',!p.hidden)">?</button>
             <button type="button" class="stars-wallet-close" onclick="closeStarsWalletModal()">✕</button>
         </div>
+        <div id="starRulesPanel" class="star-rules-panel" hidden><h4>Как получить звёзды</h4><p>Ежедневный вход: +1 ★ раз в день.<br>Приглашённый друг: +1.5 ★.<br>Покупки друга в маркете: 2.4% вам (с 50 ★ это 1.2 ★).<br>Также баланс растёт от пополнений и выигрышей в играх.</p><h4>Как вывести звёзды</h4><p>Минимум 50 ★, только целое число и не больше вашего баланса.<br>Нажмите «Вывести»: звёзды спишутся и появится заявка.<br>Статусы заявки: «На проверке», «Выплачено» или «Отклонено».</p></div>
 
         <div class="stars-wallet-card">
             <div class="stars-wallet-card-row">
@@ -12650,6 +12654,21 @@ html body .bottom-nav .nav-item.active{color:#fff}
 #casino #liveFeedBox{flex:1;min-height:24px;padding:0}
 #casino .live-feed-chip{padding-top:2px;padding-bottom:2px}
 #casino .live-feed-avatar{width:18px;height:18px}
+</style>
+<style>
+.star-rules{display:grid;gap:6px;margin:10px 0;text-align:left}
+.star-rules details{border-radius:12px;background:#38bdf814;padding:0 12px}
+.star-rules summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 0;font-size:12px;font-weight:700;color:#cfe4ff}
+.star-rules summary::-webkit-details-marker{display:none}
+.star-rules summary::before{content:"?";width:17px;height:17px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:#2563eb;color:#fff;font-size:11px}
+.star-rules p{margin:0;padding:0 0 10px;font-size:11.5px;line-height:1.6;color:#ffffffb3}
+</style>
+<style>
+.stars-wallet-help{margin-left:auto;margin-right:8px;width:32px;height:32px;flex-shrink:0;border:0;border-radius:50%;background:#2563eb;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.star-rules-panel{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#38bdf814;text-align:left}
+.star-rules-panel h4{margin:0 0 4px;font-size:12px;color:#cfe4ff}
+.star-rules-panel p{margin:0;font-size:11.5px;line-height:1.6;color:#ffffffb3}
+.star-rules-panel p+h4{margin-top:10px}
 </style>
 </body>
 </html>
