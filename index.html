@@ -12276,7 +12276,14 @@ html #profile .xo-nav button::after{content:"›";font-size:22px;color:#60a5fa}
   sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-x]'))sheet.style.display='none';});
   function showFriends(){
     friendsBox.textContent='';
-    for(const f of friends){const r=document.createElement('div');r.className='xs-row';r.textContent=f&&f!=='отсутствует'?'@'+f:'Друг без ника';friendsBox.append(r);}
+    for(const f of friends){
+      const r=document.createElement('div');r.className='xf-row';
+      const av=document.createElement('span');av.className='xf-av';av.textContent=(f.name||'?').replace('@','').charAt(0).toUpperCase();
+      if(f.avatar){const img=new Image();img.alt='';img.onerror=()=>img.remove();
+        const src=(typeof getApiBaseUrl==='function'?getApiBaseUrl():'')+f.avatar;
+        fetch(src,{headers:{'ngrok-skip-browser-warning':'true'}}).then(x=>x.ok?x.blob():Promise.reject()).then(x=>{img.src=URL.createObjectURL(x);av.append(img);}).catch(()=>{img.src=src;av.append(img);});}
+      const n=document.createElement('b');n.textContent=f.name;r.append(av,n);friendsBox.append(r);
+    }
     if(!friends.length)friendsBox.innerHTML='<div class="xs-row">Список пока пуст</div>';
     const inv=document.createElement('button');inv.type='button';inv.className='xs-row';inv.textContent='Пригласить и получить бонусы';
     inv.style.cssText='width:100%;justify-content:center;border:0;background:#2563eb;color:#fff';
@@ -12293,6 +12300,9 @@ html #profile .xo-nav button::after{content:"›";font-size:22px;color:#60a5fa}
   const base=typeof getApiBaseUrl==='function'?getApiBaseUrl():'';
   fetch(base+'/api/my_profile',{headers:{'ngrok-skip-browser-warning':'true','X-Telegram-Init-Data':window.Telegram?.WebApp?.initData||''}})
     .then(r=>r.json()).then(d=>{if(!d.ok)return;friends=d.friends||[];
+      const num=document.getElementById('statReferralsCount');
+      if(num){const fix=()=>{if(num.textContent!==String(friends.length))num.textContent=friends.length;};
+        new MutationObserver(fix).observe(num,{childList:true,characterData:true,subtree:true});fix();}
       if(d.registered_at)date.firstChild.textContent=new Date(d.registered_at*1000).toLocaleDateString('ru-RU');}).catch(()=>{});
 })();
 </script>
@@ -12919,7 +12929,7 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
         if (!d) return;
         activePlinkoBalls.push({ bet, slotIndex: d.slot, win: d.win,
           path: buildPlinkoPathToSlot(d.slot, PLINKO_W, PLINKO_H), start: performance.now() });
-        await new Promise(r => setTimeout(r, 200));
+        await new Promise(r => setTimeout(r, 80));
       }).catch(e => console.warn(e));
     }
   };
@@ -13153,6 +13163,23 @@ html body #casino .games-container>:is(.game-card-rocket,[onclick*="upgradePage"
   };
 })();
 
+</script>
+<style id="xf-style">
+#xoSheet,#xoSheet>div{background:radial-gradient(90% 40% at 0 0,#2563eb55,transparent 70%),radial-gradient(80% 40% at 100% 35%,#7c3aed40,transparent 70%),#080b13!important}
+.xf-row{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:10px;border-radius:20px;background:linear-gradient(110deg,#17305c,#1d1f4a 60%,#121626);color:#fff;font-size:14px;overflow:hidden}
+.xf-row:nth-child(even){background:linear-gradient(110deg,#2a2058,#16284f 60%,#121626)}
+.xf-row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xf-av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:18px;background:linear-gradient(135deg,#38bdf8,#7c3aed)}
+.xf-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#xoSheet button.xs-row{border-radius:18px;min-height:52px;background:linear-gradient(120deg,#17c3f5,#2a7bff 55%,#7c4dff)!important}
+html #profile .profile-stats-grid>*,html #profile .xo-nav button{border:0!important;background:linear-gradient(140deg,#15264a,#10162a)!important}
+</style>
+<script>
+(function(){
+  const num=document.getElementById('statReferralsCount');if(!num)return;
+  const open=()=>[...document.querySelectorAll('#profile .xo-nav button')].find(b=>b.textContent==='Мои друзья')?.click();
+  num.parentElement.classList.add('xs-tap');num.parentElement.addEventListener('click',open);
+})();
 </script>
 </body>
 </html>
